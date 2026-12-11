@@ -110,18 +110,27 @@
 
   function updateThermalVisuals(celsius) {
     thermalBadge.className = "thermal-badge";
+    let themeState = "mild";
     if (celsius <= -273.14) {
       thermalBadge.classList.add("cold");
       thermalBadge.textContent = "Absolute zero";
+      themeState = "cold";
     } else if (celsius <= 0) {
       thermalBadge.classList.add("cold");
       thermalBadge.textContent = "Freezing or below";
+      themeState = "cold";
     } else if (celsius < 30) {
       thermalBadge.classList.add("mild");
       thermalBadge.textContent = "Moderate range";
+      themeState = "mild";
     } else {
       thermalBadge.classList.add("hot");
       thermalBadge.textContent = "Warm / High heat";
+      themeState = "hot";
+    }
+
+    if (document.body && typeof document.body.setAttribute === "function") {
+      document.body.setAttribute("data-temp-state", themeState);
     }
 
     if (gaugeMarker) {
@@ -160,18 +169,24 @@
 
     if (conversionHistory[0] && conversionHistory[0].summary === summary) return;
 
-    conversionHistory.unshift({ summary, outputs });
+    conversionHistory.unshift({ inputVal, fromUnit, summary, outputs });
     if (conversionHistory.length > 5) conversionHistory.pop();
 
     historyList.innerHTML = "";
     conversionHistory.forEach((entry) => {
       const li = document.createElement("li");
       li.className = "history-item";
+      li.title = "Click to reload this conversion";
       const left = document.createElement("strong");
       left.textContent = entry.summary;
       const right = document.createElement("span");
       right.textContent = entry.outputs;
       li.append(left, right);
+      li.addEventListener("click", () => {
+        setFromUnit(entry.fromUnit);
+        tempInput.value = String(entry.inputVal);
+        handleConversion(null, false);
+      });
       historyList.appendChild(li);
     });
   }
@@ -230,6 +245,9 @@
     thermalBadge.className = "thermal-badge";
     thermalBadge.textContent = "Awaiting input";
     if (gaugeMarker) gaugeMarker.classList.remove("is-visible");
+    if (document.body && typeof document.body.removeAttribute === "function") {
+      document.body.removeAttribute("data-temp-state");
+    }
     if (gaugeCaption) gaugeCaption.textContent = "Thermal Spectrum";
     if (formulaText) {
       formulaText.textContent = "Converted values and exact step-by-step equations will appear here.";
