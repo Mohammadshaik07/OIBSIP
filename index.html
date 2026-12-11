@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OIBSIP — Web Development Showcase Launcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,600;1,700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-panel: rgba(15, 23, 42, 0.86);
+      --bg-card: rgba(17, 25, 44, 0.94);
+      --border: rgba(148, 163, 184, 0.18);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-sky: #38bdf8;
+      --accent-emerald: #34d399;
+      --accent-gold: #fbbf24;
+      --accent-tomato: #e85d3f;
+
+      --font-display: "Syne", "Outfit", system-ui, sans-serif;
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-sans: "Outfit", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at 14% 14%, rgba(56, 189, 248, 0.18), transparent 36%),
+        radial-gradient(circle at 86% 18%, rgba(232, 93, 63, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.12), transparent 40%),
+        var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2.25rem 1.25rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      width: min(1160px, 100%);
+      background: var(--bg-panel);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 2.4rem;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+      display: grid;
+      gap: 2rem;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent-sky);
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 10px var(--accent-emerald);
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.6vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.4rem;
+    }
+
+    .h1-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 700;
+      background: linear-gradient(135deg, #7dd3fc, #38bdf8 52%, #fbbf24);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .level-pill {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: var(--accent-emerald);
+    }
+
+    .level-pill.l2 {
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.3);
+      color: var(--accent-gold);
+    }
+
+    .level-pill.l3 {
+      background: rgba(232, 93, 63, 0.16);
+      border-color: rgba(232, 93, 63, 0.4);
+      color: #ff9c86;
+    }
+
+    .subtitle { color: var(--text-muted); font-size: 0.96rem; }
+    .subtitle code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      color: #e2e8f0;
+      background: rgba(148, 163, 184, 0.14);
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+    }
+
+    .top-links { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; }
+
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .pill-link:hover { border-color: var(--accent-sky); color: var(--accent-sky); }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .level-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    .tab-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.is-active, .tab-btn:hover {
+      border-color: var(--accent-sky);
+      color: var(--accent-sky);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .search-box {
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      min-width: 240px;
+    }
+
+    .search-box:focus { outline: none; border-color: var(--accent-sky); }
+
+    .level-section[hidden] { display: none; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1.15rem;
+    }
+
+    a.card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: inherit;
+      text-decoration: none;
+      padding: 1.35rem;
+      gap: 0.65rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    a.card[hidden] { display: none; }
+
+    a.card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 18px 36px rgba(2, 6, 23, 0.45);
+    }
+
+    a.card.featured-l3 {
+      background: linear-gradient(135deg, rgba(232, 93, 63, 0.14), rgba(251, 191, 36, 0.08) 45%, var(--bg-card));
+      border-color: rgba(232, 93, 63, 0.42);
+    }
+
+    a.card.featured-l3:hover {
+      border-color: rgba(251, 191, 36, 0.72);
+      box-shadow: 0 20px 42px rgba(232, 93, 63, 0.18);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .thumb-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 1.5px solid rgba(251, 191, 36, 0.6);
+    }
+
+    .tag {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent-sky);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .featured-l3 .tag { color: #ff9c86; }
+
+    .title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-pulse-inline {
+      font-style: italic;
+      background: linear-gradient(135deg, #fde68a, #f59e0b 55%, #e85d3f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; flex: 1; }
+
+    .tech-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tech-chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.18rem 0.52rem;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.1);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #cbd5e1;
+    }
+
+    .card-cta {
+      margin-top: 0.45rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-sky);
+    }
+
+    .featured-l3 .card-cta { color: var(--accent-gold); }
+
+    .footer-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .badge-complete { color: var(--accent-emerald); font-weight: 600; }
+
+    @media (max-width: 640px) {
+      .shell { padding: 1.5rem; }
+      .search-box { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <span class="eyebrow"><span class="live-dot"></span> Oasis Infobyte · Web Development &amp; Designing</span>
+        <h1>OIBSIP <span class="h1-italic">Showcase</span> Launcher</h1>
+        <p class="subtitle">Shaik Mohammad &middot; Reference ID: <code>OIB/D2/IP6396</code> &middot; 8 Interactive Projects (Levels 1, 2 &amp; 3)</p>
+      </div>
+      <div class="top-links">
+        <a class="pill-link" href="https://github.com/Mohammadshaik07/OIBSIP" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a>
+        <a class="pill-link" href="https://www.linkedin.com/in/shaik-mohammad-3bb760307" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+      </div>
+    </header>
+
+    <div class="controls-bar">
+      <div class="level-tabs" role="group" aria-label="Filter projects by level">
+        <button type="button" class="tab-btn is-active" data-level="all">All Projects (8)</button>
+        <button type="button" class="tab-btn" data-level="l1">Level 1 (3)</button>
+        <button type="button" class="tab-btn" data-level="l2">Level 2 (4)</button>
+        <button type="button" class="tab-btn" data-level="l3">Level 3 (1)</button>
+      </div>
+      <input type="search" id="hub-search" class="search-box" placeholder="Search projects..." aria-label="Search projects" />
+    </div>
+
+    <section class="level-section" data-section-level="l1" aria-label="Level 1 Projects">
+      <h2>Level 1 <span class="level-pill">3 / 3 Complete</span></h2>
+      <div class="cards">
+        <a class="card" href="./WebDev-L1-LandingPage/" data-keywords="kairo landing page acoustic configurator nodejs">
+          <div class="card-head">
+            <div class="tag">L1 · Task 1</div>
+          </div>
+          <div class="title">Kairo Acoustic Workspace</div>
+          <p class="desc">Architectural pod landing page with finish swatches, acoustic estimator, configurator, and Node.js API.</p>
+          <div class="card-cta"><span>Launch App</span><span>&rarr;</span></div>
+        </a>
+
+        <a class="card" href="./WebDev-L1-PersonalPortfolio/" data-keywords="portfolio shaik mohammad resume skills">
+          <div class="card-head">
+            <div class="tag">L1 · Task 2</div>
+            <img src="./WebDev-L1-PersonalPortfolio/profile.jpg" alt="Shaik Mohammad" class="thumb-avatar" />
+          </div>
+          <div class="title">Personal Portfolio</div>
+          <p class="desc">Digital r&eacute;sum&eacute; with scroll-spy nav, dark/light mode, timeline, filterable skills, and modal.</p>
+          <div class="card-cta"><span>Launch App</span><span>&rarr;</span></div>
+        </a>
+
+        <a class="card" href="./WebDev-L1-TemperatureConverter/" data-keywords="temperature converter celsius fahrenheit kelvin slider">
+          <div class="card-head">
+            <div class="tag">L1 · Task 3</div>
+          </div>
+          <div class="title">Temperature Converter</div>
+          <p class="desc">Thermal studio converting Celsius, Fahrenheit &amp; Kelvin with live slider, reactive gauge, and history.</p>
+          <div class="card-cta"><span>Launch App</span><span>&rarr;</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="level-section" data-section-level="l2" aria-label="Level 2 Projects">
+      <h2>Level 2 <span class="level-pill l2">4 / 4 Complete</span></h2>
+      <div class="cards">
+        <a class="card" href="./WebDev-L2-Calculator/" data-keywords="calculator math grid scientific history">
+          <div class="card-head">
+            <div class="tag">L2 · Task 1</div>
+          </div>
+          <div class="title">Studio Calculator</div>
+          <p class="desc">CSS Grid calculator with theme switcher, scientific quick keys, precedence parser, and history tape.</p>
+          <div class="card-cta"><span>Launch App</span><span>&rarr;</span></div>
+        </a>
+
+        <a class="card" href="./WebDev-L2-TributePage/" data-keywords="tribute apj abdul kalam missile president timeline">
+          <div class="card-head">
+            <div class="tag">L2 · Task 2</div>
+            <img src="./WebDev-L2-TributePage/abdul-kalam.jpg" alt="Dr. A. P. J. Abdul Kalam" class="thumb-avatar" />
+          </div>
+          <div class="title">Tribute Page — Dr. Kalam</div>
+          <p class="desc">Historical tribute to Dr. A. P. J. Abdul Kalam with portrait, mission pillars, 9-era timeline, and reflection wall.</p>
+          <div class="card-cta"><span>Launch App</span><span>&rarr;</span></div>
+        </a>
+
+        <a class="card" href="./WebDev-L2-ToDoApp/" data-keywords="todo taskflow tasks pending completed export">
+          <div class="card-head">
+            <div class="tag">L2 · Task 3</div>
+          </div>
+          <div class="title">TaskFlow To-Do App</div>
+          <p class="desc">Pending &amp; completed lists with dark/light mode, inline edit, demo loader, JSON export, and timestamps.</p>
+          <div class="card-cta"><span>Launch App</span><span>&rarr;</span></div>
+        </a>
+
+        <a class="card" href="./WebDev-L2-LoginAuth/" data-keywords="login auth sha256 dashboard security">
+          <div class="card-head">
+            <div class="tag">L2 · Task 4</div>
+          </div>
+          <div class="title">VaultAuth Login System</div>
+          <p class="desc">Registration with strength meter, SHA-256 hashing, route-guarded dashboard, and workspace notes.</p>
+          <div class="card-cta"><span>Launch App</span><span>&rarr;</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="level-section" data-section-level="l3" aria-label="Level 3 Full-Stack Project">
+      <h2>Level 3 <span class="level-pill l3">Full-Stack · 1 / 1 Complete</span></h2>
+      <div class="cards">
+        <a class="card featured-l3" href="http://127.0.0.1:4000/" target="_blank" rel="noopener noreferrer" data-keywords="pie pulse pizza delivery react express mongodb razorpay cron admin fullstack">
+          <div class="card-head">
+            <div class="tag">L3 · Task 1 (Full-Stack App)</div>
+            <span class="thumb-avatar" style="display:grid;place-items:center;background:linear-gradient(135deg,#e85d3f,#f59e0b);font-size:1.1rem;" aria-hidden="true">&#127829;</span>
+          </div>
+          <div class="title">Pie <span class="brand-pulse-inline">Pulse</span> Pizza</div>
+          <p class="desc">Full-stack artisan pizza delivery platform with Customer &amp; Admin portals, 4-step SVG builder, password strength + email verification, Razorpay Test Mode, KPI cards, inventory filter tabs, node-cron stock alerts, and real-time SSE tracking.</p>
+          <div class="tech-chips">
+            <span class="tech-chip">React 18</span>
+            <span class="tech-chip">Express</span>
+            <span class="tech-chip">MongoDB</span>
+            <span class="tech-chip">Razorpay</span>
+            <span class="tech-chip">SSE</span>
+          </div>
+          <div class="card-cta"><span>Launch Pie Pulse Pizza (Port 4000)</span><span>&nearr;</span></div>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer-strip">
+      <span class="badge-complete">&#10003; 8 / 8 Projects Ready (Levels 1, 2 &amp; 3)</span>
+      <span>Served from OIBSIP workspace &middot; Port 4000 for Level 3 Full-Stack Server</span>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const tabBtns = document.querySelectorAll("[data-level]");
+      const sections = document.querySelectorAll("[data-section-level]");
+      const searchBox = document.getElementById("hub-search");
+      let activeLevel = "all";
+
+      function applyFilters() {
+        const q = (searchBox.value || "").trim().toLowerCase();
+        sections.forEach((sec) => {
+          const level = sec.dataset.sectionLevel;
+          const levelMatch = activeLevel === "all" || activeLevel === level;
+          let visibleCount = 0;
+          sec.querySelectorAll("a.card").forEach((card) => {
+            const text = (card.textContent + " " + (card.dataset.keywords || "")).toLowerCase();
+            const show = levelMatch && (q === "" || text.includes(q));
+            card.hidden = !show;
+            if (show) visibleCount += 1;
+          });
+          sec.hidden = !levelMatch || visibleCount === 0;
+        });
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabBtns.forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          activeLevel = btn.dataset.level;
+          applyFilters();
+        });
+      });
+
+      searchBox.addEventListener("input", applyFilters);
+    })();
+  </script>
+</body>
+</html>
