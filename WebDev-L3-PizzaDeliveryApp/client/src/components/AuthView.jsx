@@ -6,17 +6,32 @@ export default function AuthView({ portalMode, onAuthSuccess, onSwitchPortal }) 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPw, setShowPw] = useState(false);
   const [tokenInput, setTokenInput] = useState("");
   const [newPassword, setNewPassword] = useState("");
-  const [feedback, setFeedback] = useState({ text: "", error: false });
+  const [feedback, setFeedback] = useState({ text: "", error: false, needsVerification: false });
   const [devInboxMsg, setDevInboxMsg] = useState(null);
   const [busy, setBusy] = useState(false);
 
   const isAdminPortal = portalMode === "admin";
 
   function clearFeedback() {
-    setFeedback({ text: "", error: false });
+    setFeedback({ text: "", error: false, needsVerification: false });
   }
+
+  function getStrength(pw) {
+    if (!pw) return { pct: 0, label: "Enter a password", color: "#64748b" };
+    let score = 0;
+    if (pw.length >= 8) score += 1;
+    if (/\d/.test(pw)) score += 1;
+    if (/[A-Z]/.test(pw) && /[^A-Za-z0-9]/.test(pw)) score += 1;
+    if (score <= 1) return { pct: 35, label: "Weak", color: "#f87171" };
+    if (score === 2) return { pct: 70, label: "Medium", color: "#f59e0b" };
+    return { pct: 100, label: "Strong", color: "#10b981" };
+  }
+
+  const pwStrength = getStrength(password);
 
   async function handleLogin(e) {
     e.preventDefault();
@@ -30,7 +45,34 @@ export default function AuthView({ portalMode, onAuthSuccess, onSwitchPortal }) 
       });
       onAuthSuccess(data.token, data.user);
     } catch (err) {
-      setFeedback({ text: err.message, error: true });
+      setFeedback({
+        text: err.message,
+        error: true,
+        needsVerification: Boolean(err.data && err.data.needsVerification),
+      });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleResendVerification() {
+    clearFeedback();
+    setBusy(true);
+    try {
+      const data = await apiRequest("/api/auth/resend-verification", {
+        method: "POST",
+        body: { email },
+      });
+      setFeedback({ text: data.message, error: false, needsVerification: false });
+      if (data.verificationToken) {
+        setDevInboxMsg({
+          subject: "Verify your Pie Pulse Pizza account",
+          token: data.verificationToken,
+          type: "verify",
+        });
+      }
+    } catch (err) {
+      setFeedback({ text: err.message, error: true, needsVerification: false });
     } finally {
       setBusy(false);
     }
@@ -39,20 +81,24 @@ export default function AuthView({ portalMode, onAuthSuccess, onSwitchPortal }) 
   async function handleRegister(e) {
     e.preventDefault();
     clearFeedback();
+    if (password !== confirmPassword) {
+      setFeedback({ text: "Passwords do not match.", error: true, needsVerification: false });
+      return;
+    }
     setBusy(true);
     try {
       const data = await apiRequest("/api/auth/register", {
         method: "POST",
         body: { name, email, password },
       });
-      setFeedback({ text: data.message, error: false });
+      setFeedback({ text: data.message, error: false, needsVerification: false });
       setDevInboxMsg({
         subject: "Verify your Pie Pulse Pizza account",
         token: data.verificationToken,
         type: "verify",
       });
     } catch (err) {
-      setFeedback({ text: err.message, error: true });
+      setFeedback({ text: err.message, error: true, needsVerification: false });
     } finally {
       setBusy(false);
     }
@@ -66,11 +112,11 @@ export default function AuthView({ portalMode, onAuthSuccess, onSwitchPortal }) 
         method: "POST",
         body: { token },
       });
-      setFeedback({ text: data.message, error: false });
+      setFeedback({ text: data.message, error: false, needsVerification: false });
       setDevInboxMsg(null);
       setUserTab("login");
     } catch (err) {
-      setFeedback({ text: err.message, error: true });
+      setFeedback({ text: err.message, error: true, needsVerification: false });
     } finally {
       setBusy(false);
     }
@@ -85,7 +131,7 @@ export default function AuthView({ portalMode, onAuthSuccess, onSwitchPortal }) 
         method: "POST",
         body: { email },
       });
-      setFeedback({ text: data.message, error: false });
+      setFeedback({ text: data.message, error: false, needsVerification: false });
       if (data.resetToken) {
         setTokenInput(data.resetToken);
         setDevInboxMsg({
@@ -95,7 +141,7 @@ export default function AuthView({ portalMode, onAuthSuccess, onSwitchPortal }) 
         });
       }
     } catch (err) {
-      setFeedback({ text: err.message, error: true });
+      setFeedback({ text: err.message, error: true, needsVerification: false });
     } finally {
       setBusy(false);
     }
@@ -110,11 +156,11 @@ export default function AuthView({ portalMode, onAuthSuccess, onSwitchPortal }) 
         method: "POST",
         body: { token: tokenInput, newPassword },
       });
-      setFeedback({ text: data.message, error: false });
+      setFeedback({ text: data.message, error: false, needsVerification: false });
       setDevInboxMsg(null);
       setUserTab("login");
     } catch (err) {
-      setFeedback({ text: err.message, error: true });
+      setFeedback({ text: err.message, error: true, needsVerification: false });
     } finally {
       setBusy(false);
     }
@@ -122,20 +168,39 @@ export default function AuthView({ portalMode, onAuthSuccess, onSwitchPortal }) 
 
   return (
     <div className="container auth-grid">
-      <section className="panel">
-        <span className="eyebrow">
-          {isAdminPortal ? "Restricted Admin Kitchen Portal" : "Customer Portal · JWT Authenticated"}
-        </span>
+      <section className="panel hero-showcase-panel">
+        <div className="hero-badge-row">
+          <span className="eyebrow">
+            {isAdminPortal ? "Restricted Admin Kitchen Portal" : "Customer Portal · JWT Authenticated"}
+          </span>
+        </div>
+
         <h1>
           {isAdminPortal
-            ? "Admin Inventory & Order Control"
-            : "Hand-Tossed Artisan Pizza, Live to Your Door"}
+            ? "Pie Pulse Kitchen & Inventory Control"
+            : "Wood-Fired Artisan Pizza, Crafted Your Way"}
         </h1>
+
         <p className="muted">
           {isAdminPortal
-            ? "Separate administrator authentication (not accessible from customer signup). Manage base, sauce, cheese, and vegetable inventory, review node-cron low-stock alerts, and update live kitchen order statuses."
-            : "Register with an authorized email ID, build your custom 4-step artisan pizza, pay via Razorpay Test Mode, and track kitchen status updates in real time."}
+            ? "Separate administrator portal (isolated from customer signup). Monitor base, sauce, cheese, and vegetable inventory, review automated node-cron low-stock email alerts, and update live kitchen orders."
+            : "Sign up with an authorized email ID, customize your 4-step artisan pizza with live SVG preview, complete Razorpay Test Mode checkout, and track your order live."}
         </p>
+
+        <div className="feature-highlights">
+          <div className="highlight-pill">
+            <strong>4-Step Builder</strong>
+            <span>5 Bases · 5 Sauces · 4 Cheeses · Multi Veggies</span>
+          </div>
+          <div className="highlight-pill">
+            <strong>Razorpay Test Mode</strong>
+            <span>Instant HMAC verification &amp; stock sync</span>
+          </div>
+          <div className="highlight-pill">
+            <strong>Real-Time SSE</strong>
+            <span>Order Received &rarr; Kitchen &rarr; Delivery</span>
+          </div>
+        </div>
 
         <div className="tabs-row">
           <button
@@ -162,15 +227,30 @@ export default function AuthView({ portalMode, onAuthSuccess, onSwitchPortal }) 
 
         {isAdminPortal && (
           <div className="inbox-card">
-            <strong style={{ fontSize: "0.86rem" }}>Demo Admin Credentials</strong>
-            <span className="muted" style={{ fontSize: "0.82rem" }}>
-              Email: <code>admin@piepulse.local</code> &middot; Password: <code>AdminPizza#2026</code>
-            </span>
+            <div className="section-top">
+              <div>
+                <strong style={{ fontSize: "0.86rem" }}>Demo Admin Credentials</strong>
+                <div className="muted" style={{ fontSize: "0.82rem", marginTop: "0.2rem" }}>
+                  Email: <code>admin@piepulse.local</code> &middot; Password: <code>AdminPizza#2026</code>
+                </div>
+              </div>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => {
+                  setEmail("admin@piepulse.local");
+                  setPassword("AdminPizza#2026");
+                  clearFeedback();
+                }}
+              >
+                Fill Admin Demo
+              </button>
+            </div>
           </div>
         )}
       </section>
 
-      <section className="panel">
+      <section className="panel auth-form-panel">
         {!isAdminPortal && (
           <div className="tabs-row">
             <button
@@ -222,17 +302,36 @@ export default function AuthView({ portalMode, onAuthSuccess, onSwitchPortal }) 
             </div>
             <div className="field">
               <label htmlFor="auth-password">Password</label>
-              <input
-                id="auth-password"
-                type="password"
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
+              <div className="pw-input-wrap">
+                <input
+                  id="auth-password"
+                  type={showPw ? "text" : "password"}
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+                <button
+                  type="button"
+                  className="pw-toggle-btn"
+                  onClick={() => setShowPw((s) => !s)}
+                >
+                  {showPw ? "Hide" : "Show"}
+                </button>
+              </div>
             </div>
             {feedback.text && (
               <p className={`feedback ${feedback.error ? "is-error" : "is-success"}`}>{feedback.text}</p>
+            )}
+            {feedback.needsVerification && (
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={handleResendVerification}
+                disabled={busy}
+              >
+                Resend Verification Link
+              </button>
             )}
             <button type="submit" className="btn btn-primary btn-full" disabled={busy}>
               {busy ? "Signing in..." : isAdminPortal ? "Sign In as Admin" : "Login"}
@@ -265,17 +364,49 @@ export default function AuthView({ portalMode, onAuthSuccess, onSwitchPortal }) 
                 required
               />
             </div>
-            <div className="field">
-              <label htmlFor="reg-pw">Password (8+ chars, 1+ number)</label>
-              <input
-                id="reg-pw"
-                type="password"
-                placeholder="Create a strong password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
+            <div className="two-col-auth">
+              <div className="field">
+                <label htmlFor="reg-pw">Password (8+ chars, 1+ num)</label>
+                <div className="pw-input-wrap">
+                  <input
+                    id="reg-pw"
+                    type={showPw ? "text" : "password"}
+                    placeholder="Create password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="pw-toggle-btn"
+                    onClick={() => setShowPw((s) => !s)}
+                  >
+                    {showPw ? "Hide" : "Show"}
+                  </button>
+                </div>
+              </div>
+              <div className="field">
+                <label htmlFor="reg-confirm">Confirm Password</label>
+                <input
+                  id="reg-confirm"
+                  type={showPw ? "text" : "password"}
+                  placeholder="Re-enter password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  required
+                />
+              </div>
             </div>
+
+            <div className="strength-row">
+              <div className="strength-track">
+                <span style={{ width: `${pwStrength.pct}%`, backgroundColor: pwStrength.color }} />
+              </div>
+              <span className="muted" style={{ fontSize: "0.76rem" }}>
+                Strength: {pwStrength.label}
+              </span>
+            </div>
+
             {feedback.text && (
               <p className={`feedback ${feedback.error ? "is-error" : "is-success"}`}>{feedback.text}</p>
             )}
@@ -325,7 +456,7 @@ export default function AuthView({ portalMode, onAuthSuccess, onSwitchPortal }) 
               <label htmlFor="reset-newpw">New Password</label>
               <input
                 id="reset-newpw"
-                type="password"
+                type={showPw ? "text" : "password"}
                 placeholder="8+ chars & 1+ number"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}

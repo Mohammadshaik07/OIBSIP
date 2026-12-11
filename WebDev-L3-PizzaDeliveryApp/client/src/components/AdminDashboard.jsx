@@ -1,16 +1,31 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { apiRequest } from "../api";
 
 const ORDER_STATUSES = ["Order Received", "In Kitchen", "Sent to Delivery"];
+const INV_TABS = [
+  { id: "all", label: "All Items" },
+  { id: "base", label: "Bases" },
+  { id: "sauce", label: "Sauces" },
+  { id: "cheese", label: "Cheeses" },
+  { id: "vegetable", label: "Vegetables" },
+];
 
 export default function AdminDashboard({ token, sseEvent }) {
   const [inventory, setInventory] = useState([]);
+  const [invCategory, setInvCategory] = useState("all");
   const [threshold, setThreshold] = useState(20);
   const [orders, setOrders] = useState([]);
   const [alerts, setAlerts] = useState([]);
   const [stockDrafts, setStockDrafts] = useState({});
-  const [notice, setNotice] = useState("");
+  const [toastMsg, setToastMsg] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
+  const toastTimerRef = useRef(null);
+
+  function showToast(msg) {
+    setToastMsg(msg);
+    clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToastMsg(""), 3500);
+  }
 
   async function loadAdminData() {
     try {
@@ -36,14 +51,36 @@ export default function AdminDashboard({ token, sseEvent }) {
 
   useEffect(() => {
     loadAdminData();
+    return () => clearTimeout(toastTimerRef.current);
   }, [token]);
 
   useEffect(() => {
     if (!sseEvent) return;
-    if (sseEvent.type === "order_created" || sseEvent.type === "inventory_updated" || sseEvent.type === "low_stock_alert") {
+    if (
+      sseEvent.type === "order_created" ||
+      sseEvent.type === "inventory_updated" ||
+      sseEvent.type === "low_stock_alert"
+    ) {
       loadAdminData();
     }
   }, [sseEvent]);
+
+  const kpis = useMemo(() => {
+    const revenue = orders.reduce((sum, o) => sum + Number(o.totalAmount || 0), 0);
+    const activeKitchen = orders.filter((o) => o.status !== "Sent to Delivery").length;
+    const lowStockCount = inventory.filter((i) => i.stock < threshold).length;
+    return {
+      totalOrders: orders.length,
+      revenue,
+      activeKitchen,
+      lowStockCount,
+    };
+  }, [orders, inventory, threshold]);
+
+  const filteredInventory = useMemo(() => {
+    if (invCategory === "all") return inventory;
+    return inventory.filter((item) => item.category === invCategory);
+  }, [inventory, invCategory]);
 
   async function handleStockUpdate(code, nextStock) {
     setErrorMsg("");
@@ -53,7 +90,7 @@ export default function AdminDashboard({ token, sseEvent }) {
         token,
         body: { stock: Number(nextStock) },
       });
-      setNotice(`Updated stock for ${code} to ${nextStock} units.`);
+      showToast(`Updated stock for ${code} to ${nextStock} units.`);
       await loadAdminData();
     } catch (err) {
       setErrorMsg(err.message);
@@ -68,7 +105,7 @@ export default function AdminDashboard({ token, sseEvent }) {
         token,
         body: { lowStockThreshold: Number(threshold) },
       });
-      setNotice(`Low-stock threshold updated to < ${threshold} units.`);
+      showToast(`Low-stock threshold saved (< ${threshold} units).`);
       await loadAdminData();
     } catch (err) {
       setErrorMsg(err.message);
@@ -78,9 +115,7 @@ export default function AdminDashboard({ token, sseEvent }) {
   async function handleManualCronRun() {
     try {
       const res = await apiRequest("/api/admin/stock-check", { method: "POST", token });
-      setNotice(
-        `Cron stock check ran: ${res.lowItems.length} item(s) below ${res.threshold} units.`
-      );
+      showToast(`Cron check complete: ${res.lowItems.length} item(s) below ${res.threshold} units.`);
       await loadAdminData();
     } catch (err) {
       setErrorMsg(err.message);
@@ -94,7 +129,7 @@ export default function AdminDashboard({ token, sseEvent }) {
         token,
         body: { status },
       });
-      setNotice(`Order status updated to "${status}" (broadcasted live to customer).`);
+      showToast(`Order moved to "${status}" (live update sent to customer).`);
       await loadAdminData();
     } catch (err) {
       setErrorMsg(err.message);
@@ -103,8 +138,34 @@ export default function AdminDashboard({ token, sseEvent }) {
 
   return (
     <div className="container main-workspace">
-      {notice && <div className="status-pill">{notice}</div>}
+      {toastMsg && (
+        <div className="floating-toast" role="status" aria-live="polite">
+          &#10003; {toastMsg}
+        </div>
+      )}
       {errorMsg && <p className="feedback is-error">{errorMsg}</p>}
+
+      {/* KPI Metrics Row */}
+      <section className="kpi-grid" aria-label="Kitchen Performance Overview">
+        <article className="kpi-card">
+          <span className="muted">Total Orders</span>
+          <strong>{kpis.totalOrders}</strong>
+        </article>
+        <article className="kpi-card">
+          <span className="muted">Total Revenue</span>
+          <strong style={{ color: "#f59e0b" }}>&#8377;{kpis.revenue.toLocaleString("en-IN")}</strong>
+        </article>
+        <article className="kpi-card">
+          <span className="muted">Active Kitchen Queue</span>
+          <strong style={{ color: "#38bdf8" }}>{kpis.activeKitchen}</strong>
+        </article>
+        <article className="kpi-card">
+          <span className="muted">Low-Stock Ingredients</span>
+          <strong style={{ color: kpis.lowStockCount > 0 ? "#f87171" : "#34d399" }}>
+            {kpis.lowStockCount}
+          </strong>
+        </article>
+      </section>
 
       {/* Order Management Panel */}
       <section className="section-card">
@@ -127,8 +188,20 @@ export default function AdminDashboard({ token, sseEvent }) {
                 <div className="order-head">
                   <div>
                     <strong>{ord.orderNumber}</strong> &middot; {ord.customerName} ({ord.customerEmail})
-                    <div className="muted" style={{ fontSize: "0.82rem" }}>
-                      {ord.pizzaTitle} &times;{ord.quantity} &middot; &#8377;{ord.totalAmount} &middot; {ord.deliveryAddress}
+                    <div className="muted" style={{ fontSize: "0.84rem", marginTop: "0.2rem" }}>
+                      <strong>{ord.pizzaTitle}</strong> (&times;{ord.quantity}) &middot; &#8377;{ord.totalAmount}
+                    </div>
+                    {ord.customization && (
+                      <div className="muted" style={{ fontSize: "0.8rem" }}>
+                        {ord.customization.base?.name} · {ord.customization.sauce?.name} ·{" "}
+                        {ord.customization.cheese?.name}
+                        {ord.customization.vegetables?.length
+                          ? ` · ${ord.customization.vegetables.map((v) => v.name).join(", ")}`
+                          : ""}
+                      </div>
+                    )}
+                    <div className="muted" style={{ fontSize: "0.78rem" }}>
+                      Deliver to: {ord.deliveryAddress}
                     </div>
                   </div>
                   <div className="tabs-row">
@@ -155,9 +228,12 @@ export default function AdminDashboard({ token, sseEvent }) {
         <div className="section-top">
           <div>
             <span className="eyebrow">Automated Stock Tracking</span>
-            <h2>Inventory Dashboard</h2>
+            <h2>Inventory Dashboard ({filteredInventory.length})</h2>
           </div>
-          <form onSubmit={handleSaveThreshold} style={{ display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap" }}>
+          <form
+            onSubmit={handleSaveThreshold}
+            style={{ display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap" }}
+          >
             <label htmlFor="threshold-input" className="muted" style={{ fontSize: "0.84rem" }}>
               Alert Threshold &lt;
             </label>
@@ -177,15 +253,30 @@ export default function AdminDashboard({ token, sseEvent }) {
                 color: "var(--text-main)",
               }}
             />
-            <button type="submit" className="btn btn-secondary btn-sm">Save Threshold</button>
+            <button type="submit" className="btn btn-secondary btn-sm">
+              Save Threshold
+            </button>
             <button type="button" className="btn btn-primary btn-sm" onClick={handleManualCronRun}>
               Run Cron Check
             </button>
           </form>
         </div>
 
+        <div className="tabs-row" role="group" aria-label="Filter inventory by category">
+          {INV_TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              className={`tab-pill ${invCategory === t.id ? "is-active" : ""}`}
+              onClick={() => setInvCategory(t.id)}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+
         <div className="inv-grid">
-          {inventory.map((item) => {
+          {filteredInventory.map((item) => {
             const isLow = item.stock < threshold;
             return (
               <article key={item.code} className={`inv-card ${isLow ? "is-low" : ""}`}>
@@ -245,7 +336,10 @@ export default function AdminDashboard({ token, sseEvent }) {
                     To: {alert.to}
                   </span>
                 </div>
-                <pre className="muted" style={{ whiteSpace: "pre-wrap", fontFamily: "inherit", fontSize: "0.86rem" }}>
+                <pre
+                  className="muted"
+                  style={{ whiteSpace: "pre-wrap", fontFamily: "inherit", fontSize: "0.86rem" }}
+                >
                   {alert.previewText}
                 </pre>
               </article>

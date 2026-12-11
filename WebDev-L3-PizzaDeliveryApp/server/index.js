@@ -245,6 +245,37 @@ async function createPizzaApp({ dataDir, enableCron = true } = {}) {
     return res.json({ message: "Email verified successfully! You can now log in." });
   });
 
+  app.post("/api/auth/resend-verification", async (req, res) => {
+    const email = String((req.body && req.body.email) || "").trim().toLowerCase();
+    if (!email) return res.status(400).json({ error: "Email address is required." });
+
+    const user = await store.findUserByEmail(email);
+    if (!user || user.role !== "user") {
+      return res.status(404).json({ error: "No customer account found for that email." });
+    }
+    if (user.verified) {
+      return res.json({ message: "Your email is already verified. Please log in." });
+    }
+
+    const verificationToken = crypto.randomBytes(20).toString("hex");
+    await store.updateUser(user.email, { verificationToken });
+
+    const verifyUrl = `/verify-email?token=${verificationToken}`;
+    await dispatchEmail(store, {
+      to: user.email,
+      subject: "Verify your Pie Pulse Pizza account",
+      category: "verification",
+      text: `Click the verification link to activate your account: ${verifyUrl}`,
+      actionUrl: verifyUrl,
+    });
+
+    return res.json({
+      message: "A fresh verification link has been sent to your inbox.",
+      verificationToken,
+      verifyUrl,
+    });
+  });
+
   app.post("/api/auth/login", async (req, res) => {
     const { email, password } = req.body || {};
     if (!email || !password) {

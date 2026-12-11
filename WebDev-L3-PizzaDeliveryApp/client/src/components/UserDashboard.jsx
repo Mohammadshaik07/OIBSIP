@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { apiRequest } from "../api";
 
 const ORDER_STAGES = ["Order Received", "In Kitchen", "Sent to Delivery"];
@@ -20,11 +20,20 @@ export default function UserDashboard({ token, user, sseEvent }) {
   const [quantity, setQuantity] = useState(1);
   const [deliveryAddress, setDeliveryAddress] = useState("42 Indiranagar 100ft Road, Bengaluru");
   const [errorMsg, setErrorMsg] = useState("");
-  const [statusNotice, setStatusNotice] = useState("");
+  const [toastMsg, setToastMsg] = useState("");
 
   const [rzpSession, setRzpSession] = useState(null);
   const [payMethod, setPayMethod] = useState("upi");
   const [paying, setPaying] = useState(false);
+
+  const summaryRef = useRef(null);
+  const toastTimerRef = useRef(null);
+
+  function showToast(msg) {
+    setToastMsg(msg);
+    clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToastMsg(""), 3500);
+  }
 
   async function loadCatalogAndOrders() {
     try {
@@ -49,6 +58,7 @@ export default function UserDashboard({ token, user, sseEvent }) {
 
   useEffect(() => {
     loadCatalogAndOrders();
+    return () => clearTimeout(toastTimerRef.current);
   }, [token]);
 
   useEffect(() => {
@@ -59,7 +69,7 @@ export default function UserDashboard({ token, user, sseEvent }) {
           o._id === sseEvent.payload.orderId ? { ...o, status: sseEvent.payload.status } : o
         )
       );
-      setStatusNotice(`Order ${sseEvent.payload.orderNumber} updated to "${sseEvent.payload.status}"!`);
+      showToast(`Live Update: Order ${sseEvent.payload.orderNumber} is now "${sseEvent.payload.status}"!`);
     } else if (sseEvent.type === "inventory_updated") {
       loadCatalogAndOrders();
     }
@@ -111,15 +121,17 @@ export default function UserDashboard({ token, user, sseEvent }) {
       cheese: sig.recipe.cheese,
       vegetables: [...sig.recipe.vegetables],
     });
-    setStatusNotice(`Selected "${sig.name}". Review summary and proceed to Razorpay Test Checkout.`);
+    showToast(`Loaded "${sig.name}" into Order Summary!`);
+    if (summaryRef.current) {
+      summaryRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   }
 
   async function openRazorpayCheckout(e) {
     e.preventDefault();
     setErrorMsg("");
-    setStatusNotice("");
     if (!deliveryAddress.trim() || deliveryAddress.trim().length < 5) {
-      setErrorMsg("Please enter a valid delivery address.");
+      setErrorMsg("Please enter a valid delivery address (at least 5 characters).");
       return;
     }
 
@@ -159,7 +171,7 @@ export default function UserDashboard({ token, user, sseEvent }) {
         },
       });
       setRzpSession(null);
-      setStatusNotice(`Payment confirmed! Order ${data.order.orderNumber} is now Order Received.`);
+      showToast(`Order ${data.order.orderNumber} confirmed! Sent to Pie Pulse Kitchen.`);
       await loadCatalogAndOrders();
     } catch (err) {
       setRzpSession(null);
@@ -169,6 +181,15 @@ export default function UserDashboard({ token, user, sseEvent }) {
     }
   }
 
+  const crustColor =
+    custom.base === "base-wheat"
+      ? "#a47148"
+      : custom.base === "base-cheeseburst"
+      ? "#e09f3e"
+      : custom.base === "base-glutenfree"
+      ? "#eab676"
+      : "#d9a05b";
+
   const sauceFill =
     custom.sauce === "sauce-alfredo"
       ? "#f3e8d2"
@@ -176,12 +197,53 @@ export default function UserDashboard({ token, user, sseEvent }) {
       ? "#3f7d3a"
       : custom.sauce === "sauce-bbq"
       ? "#7c2d12"
+      : custom.sauce === "sauce-periperi"
+      ? "#ea580c"
       : "#d9483b";
+
+  const cheeseFill =
+    custom.cheese === "cheese-cheddar"
+      ? "#fbbf24"
+      : custom.cheese === "cheese-gouda"
+      ? "#f59e0b"
+      : custom.cheese === "cheese-vegan"
+      ? "#fef3c7"
+      : "#fde68a";
 
   return (
     <div className="container main-workspace">
-      {statusNotice && <div className="status-pill">{statusNotice}</div>}
+      {toastMsg && (
+        <div className="floating-toast" role="status" aria-live="polite">
+          &#10003; {toastMsg}
+        </div>
+      )}
+
       {errorMsg && <p className="feedback is-error">{errorMsg}</p>}
+
+      {/* Welcome Hero Strip */}
+      <section className="welcome-banner">
+        <div>
+          <span className="eyebrow">Pie Pulse Kitchen · Customer Studio</span>
+          <h1>Welcome back, {user.name}</h1>
+          <p className="muted">
+            Choose a chef-crafted signature pie or build your own 4-step wood-fired pizza below.
+          </p>
+        </div>
+        <div className="quick-stats">
+          <div className="mini-stat">
+            <strong>{signatures.length}</strong>
+            <span>Signature Pies</span>
+          </div>
+          <div className="mini-stat">
+            <strong>{orders.length}</strong>
+            <span>Your Orders</span>
+          </div>
+          <div className="mini-stat">
+            <strong>~25m</strong>
+            <span>Avg Delivery</span>
+          </div>
+        </div>
+      </section>
 
       {/* Available Signature Pizza Varieties */}
       <section className="section-card">
@@ -190,26 +252,31 @@ export default function UserDashboard({ token, user, sseEvent }) {
             <span className="eyebrow">Chef Curated Menu</span>
             <h2>Available Pizza Varieties</h2>
           </div>
-          <span className="muted">Signed in as {user.name}</span>
+          <span className="muted">Click any pizza to load into checkout</span>
         </div>
 
         <div className="pizzas-grid">
-          {signatures.map((sig) => (
-            <article key={sig.id} className="pizza-card">
-              <span className="pizza-badge">{sig.badge}</span>
-              <h3>{sig.name}</h3>
-              <p className="muted">{sig.tagline}</p>
-              <div className="pizza-price">&#8377;{sig.price}</div>
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                style={{ marginTop: "auto" }}
-                onClick={() => pickSignature(sig)}
-              >
-                Load into Order Summary
-              </button>
-            </article>
-          ))}
+          {signatures.map((sig) => {
+            const isSelected = orderType === "signature" && selectedSignature?.id === sig.id;
+            return (
+              <article key={sig.id} className={`pizza-card ${isSelected ? "is-chosen" : ""}`}>
+                <div className="pizza-card-top">
+                  <span className="pizza-badge">{sig.badge}</span>
+                  <span className="pizza-price">&#8377;{sig.price}</span>
+                </div>
+                <h3>{sig.name}</h3>
+                <p className="muted">{sig.tagline}</p>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${isSelected ? "btn-primary" : "btn-secondary"}`}
+                  style={{ marginTop: "auto" }}
+                  onClick={() => pickSignature(sig)}
+                >
+                  {isSelected ? "✓ Selected in Summary" : "Order / Customize →"}
+                </button>
+              </article>
+            );
+          })}
         </div>
       </section>
 
@@ -226,9 +293,10 @@ export default function UserDashboard({ token, user, sseEvent }) {
             onClick={() => {
               setOrderType("custom");
               setSelectedSignature(null);
+              showToast("Switched to Custom Builder mode.");
             }}
           >
-            Custom Mode ({orderType === "custom" ? "Active" : "Switch"})
+            {orderType === "custom" ? "✓ Custom Mode Active" : "Switch to Custom Mode"}
           </button>
         </div>
 
@@ -236,10 +304,10 @@ export default function UserDashboard({ token, user, sseEvent }) {
           <div style={{ display: "grid", gap: "1rem" }}>
             <div className="steps-bar">
               {[
-                { id: 1, label: "1. Base (5)" },
-                { id: 2, label: "2. Sauce (5)" },
-                { id: 3, label: "3. Cheese" },
-                { id: 4, label: "4. Veggies" },
+                { id: 1, label: "1. Base (5)", done: Boolean(custom.base) },
+                { id: 2, label: "2. Sauce (5)", done: Boolean(custom.sauce) },
+                { id: 3, label: "3. Cheese", done: Boolean(custom.cheese) },
+                { id: 4, label: `4. Veggies (${custom.vegetables.length})`, done: custom.vegetables.length > 0 },
               ].map((s) => (
                 <button
                   key={s.id}
@@ -247,7 +315,7 @@ export default function UserDashboard({ token, user, sseEvent }) {
                   className={`step-chip ${builderStep === s.id ? "is-active" : ""}`}
                   onClick={() => setBuilderStep(s.id)}
                 >
-                  {s.label}
+                  {s.done ? "✓ " : ""}{s.label}
                 </button>
               ))}
             </div>
@@ -267,7 +335,7 @@ export default function UserDashboard({ token, user, sseEvent }) {
                     }}
                   >
                     <div className="option-top">
-                      <span>{item.name}</span>
+                      <span>{custom.base === item.code ? "✓ " : ""}{item.name}</span>
                       <span>&#8377;{item.price}</span>
                     </div>
                     <span className="muted" style={{ fontSize: "0.8rem" }}>{item.description}</span>
@@ -294,7 +362,7 @@ export default function UserDashboard({ token, user, sseEvent }) {
                     }}
                   >
                     <div className="option-top">
-                      <span>{item.name}</span>
+                      <span>{custom.sauce === item.code ? "✓ " : ""}{item.name}</span>
                       <span>&#8377;{item.price}</span>
                     </div>
                     <span className="muted" style={{ fontSize: "0.8rem" }}>{item.description}</span>
@@ -321,7 +389,7 @@ export default function UserDashboard({ token, user, sseEvent }) {
                     }}
                   >
                     <div className="option-top">
-                      <span>{item.name}</span>
+                      <span>{custom.cheese === item.code ? "✓ " : ""}{item.name}</span>
                       <span>&#8377;{item.price}</span>
                     </div>
                     <span className="muted" style={{ fontSize: "0.8rem" }}>{item.description}</span>
@@ -380,18 +448,32 @@ export default function UserDashboard({ token, user, sseEvent }) {
           </div>
 
           {/* Order Summary Before Payment */}
-          <form className="summary-box" onSubmit={openRazorpayCheckout}>
-            <h3>Order Summary</h3>
+          <form ref={summaryRef} className="summary-box" onSubmit={openRazorpayCheckout}>
+            <div className="section-top">
+              <h3>Order Summary</h3>
+              <span className="pizza-badge">{orderType === "signature" ? "Signature" : "Custom"}</span>
+            </div>
 
             <svg viewBox="0 0 180 180" className="pizza-svg" aria-hidden="true">
-              <circle cx="90" cy="90" r="82" fill="#d9a05b" stroke="#b97b38" strokeWidth="6" />
+              <circle cx="90" cy="90" r="82" fill={crustColor} stroke="#9c6631" strokeWidth="6" />
+              {custom.base === "base-cheeseburst" && (
+                <circle cx="90" cy="90" r="76" fill="none" stroke="#fde68a" strokeWidth="4" strokeDasharray="8 4" />
+              )}
               <circle cx="90" cy="90" r="68" fill={sauceFill} />
-              <circle cx="90" cy="90" r="60" fill="#fde68a" opacity="0.88" />
+              <circle cx="90" cy="90" r="60" fill={cheeseFill} opacity="0.9" />
+              {/* Slice guide lines */}
+              <g stroke="#b45309" strokeOpacity="0.18" strokeWidth="1.5">
+                <line x1="90" y1="22" x2="90" y2="158" />
+                <line x1="22" y1="90" x2="158" y2="90" />
+              </g>
               {custom.vegetables.includes("veg-peppers") && (
                 <g fill="#ef4444"><circle cx="65" cy="70" r="6" /><circle cx="118" cy="82" r="6" /><circle cx="84" cy="122" r="6" /></g>
               )}
+              {custom.vegetables.includes("veg-onions") && (
+                <g fill="none" stroke="#9333ea" strokeWidth="3"><circle cx="66" cy="108" r="6" /><circle cx="108" cy="60" r="6" /></g>
+              )}
               {custom.vegetables.includes("veg-olives") && (
-                <g fill="#1e1b18"><circle cx="105" cy="60" r="5" /><circle cx="62" cy="108" r="5" /><circle cx="114" cy="116" r="5" /></g>
+                <g fill="#1e1b18"><circle cx="105" cy="72" r="5" /><circle cx="60" cy="88" r="5" /><circle cx="114" cy="116" r="5" /></g>
               )}
               {custom.vegetables.includes("veg-spinach") && (
                 <g fill="#15803d"><ellipse cx="88" cy="66" rx="7" ry="4" /><ellipse cx="76" cy="92" rx="7" ry="4" /><ellipse cx="106" cy="98" rx="7" ry="4" /></g>
@@ -400,7 +482,10 @@ export default function UserDashboard({ token, user, sseEvent }) {
                 <g fill="#f59e0b"><circle cx="92" cy="86" r="4" /><circle cx="72" cy="84" r="4" /><circle cx="98" cy="112" r="4" /></g>
               )}
               {custom.vegetables.includes("veg-jalapenos") && (
-                <g fill="#22c55e"><circle cx="116" cy="68" r="4.5" /><circle cx="58" cy="90" r="4.5" /></g>
+                <g fill="#22c55e"><circle cx="116" cy="68" r="4.5" /><circle cx="58" cy="96" r="4.5" /></g>
+              )}
+              {custom.vegetables.includes("veg-mushrooms") && (
+                <g fill="#78350f"><rect x="78" y="106" width="9" height="7" rx="3" /><rect x="112" y="96" width="9" height="7" rx="3" /></g>
               )}
             </svg>
 
@@ -411,15 +496,15 @@ export default function UserDashboard({ token, user, sseEvent }) {
               </div>
               <div className="summary-row">
                 <span>Base</span>
-                <span>{selectedBase ? selectedBase.name : "—"}</span>
+                <span>{selectedBase ? `${selectedBase.name} (₹${selectedBase.price})` : "—"}</span>
               </div>
               <div className="summary-row">
                 <span>Sauce</span>
-                <span>{selectedSauce ? selectedSauce.name : "—"}</span>
+                <span>{selectedSauce ? `${selectedSauce.name} (₹${selectedSauce.price})` : "—"}</span>
               </div>
               <div className="summary-row">
                 <span>Cheese</span>
-                <span>{selectedCheese ? selectedCheese.name : "—"}</span>
+                <span>{selectedCheese ? `${selectedCheese.name} (₹${selectedCheese.price})` : "—"}</span>
               </div>
               <div className="summary-row">
                 <span>Veggies</span>
@@ -467,9 +552,16 @@ export default function UserDashboard({ token, user, sseEvent }) {
         <div className="section-top">
           <div>
             <span className="eyebrow">Live SSE Updates</span>
-            <h2>Your Orders &amp; Kitchen Status</h2>
+            <h2>Your Orders &amp; Kitchen Status ({orders.length})</h2>
           </div>
-          <button type="button" className="btn btn-secondary btn-sm" onClick={loadCatalogAndOrders}>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={async () => {
+              await loadCatalogAndOrders();
+              showToast("Order statuses refreshed.");
+            }}
+          >
             Refresh
           </button>
         </div>
@@ -497,7 +589,12 @@ export default function UserDashboard({ token, user, sseEvent }) {
 
                   <div className="tracker-steps">
                     {ORDER_STAGES.map((stage, i) => (
-                      <div key={stage} className={`tracker-step ${i <= stageIdx ? "is-done" : ""}`}>
+                      <div
+                        key={stage}
+                        className={`tracker-step ${i <= stageIdx ? "is-done" : ""} ${
+                          i === stageIdx ? "is-current" : ""
+                        }`}
+                      >
                         {i <= stageIdx ? "✓ " : ""}{stage}
                       </div>
                     ))}
