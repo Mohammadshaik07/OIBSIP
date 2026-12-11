@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kairo — Architectural Focus Pods &amp; Desk Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Announcement Strip -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span>Batch 04 Open: Free white-glove delivery &amp; 30-day home trial across India &amp; EU</span>
+      <a href="#editions">Compare Editions &rarr;</a>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#hero" class="brand" aria-label="Kairo Home">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-name">Kairo</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#features">Features</a>
+        <a href="#about">Engineering</a>
+        <a href="#editions">Editions</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="#cta" class="btn btn-primary btn-nav">Reserve Now</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section with Pure-CSS Interactive Finish Switcher -->
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Modular Acoustic Workspace · Gen 2</span>
+          <h1>Quiet the noise. Reclaim your deep work.</h1>
+          <p class="hero-subheadline">
+            Kairo blends FSC-certified timber, whisper-quiet laminar ventilation, and glare-free
+            circadian lighting into a compact desk sanctuary engineered for modern homes and
+            creative studios.
+          </p>
+          <div class="hero-actions">
+            <a href="#editions" class="btn btn-primary">Explore Editions</a>
+            <a href="#about" class="btn btn-secondary">Inspect Specs</a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div>
+              <dt>34 dB</dt>
+              <dd>Acoustic isolation</dd>
+            </div>
+            <div>
+              <dt>15 min</dt>
+              <dd>Tool-free assembly</dd>
+            </div>
+            <div>
+              <dt>97+ CRI</dt>
+              <dd>Circadian task light</dd>
+            </div>
+            <div>
+              <dt>5 yr</dt>
+              <dd>Full warranty</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Pure CSS Finish Preview Switcher -->
+        <div class="hero-visual">
+          <div class="finish-switcher">
+            <input type="radio" name="pod-finish" id="finish-pine" class="finish-radio" checked />
+            <input type="radio" name="pod-finish" id="finish-slate" class="finish-radio" />
+            <input type="radio" name="pod-finish" id="finish-terracotta" class="finish-radio" />
+
+            <div class="visual-card">
+              <div class="visual-topbar">
+                <span class="status-pill"><span class="pulse-dot"></span> Interactive Preview</span>
+                <div class="finish-controls" role="group" aria-label="Select Kairo finish">
+                  <label for="finish-pine" class="swatch swatch-pine" title="Walnut &amp; Pine"></label>
+                  <label for="finish-slate" class="swatch swatch-slate" title="Ash &amp; Slate"></label>
+                  <label for="finish-terracotta" class="swatch swatch-terracotta" title="Oak &amp; Clay"></label>
+                </div>
+              </div>
+
+              <div class="pod-stage" aria-hidden="true">
+                <svg viewBox="0 0 420 320" class="hero-svg" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="lightCone" x1="50%" y1="0%" x2="50%" y2="100%">
+                      <stop offset="0%" stop-color="#FFF4D8" stop-opacity="0.65" />
+                      <stop offset="100%" stop-color="#FFF4D8" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+
+                  <rect class="svg-shell" x="26" y="18" width="368" height="284" rx="24" />
+                  <rect class="svg-inner" x="44" y="36" width="332" height="248" rx="16" stroke-width="2" />
+
+                  <g class="svg-ribs" stroke-width="3" stroke-linecap="round">
+                    <line x1="68" y1="54" x2="68" y2="202" />
+                    <line x1="86" y1="54" x2="86" y2="202" />
+                    <line x1="104" y1="54" x2="104" y2="202" />
+                    <line x1="316" y1="54" x2="316" y2="202" />
+                    <line x1="334" y1="54" x2="334" y2="202" />
+                    <line x1="352" y1="54" x2="352" y2="202" />
+                  </g>
+
+                  <rect x="135" y="50" width="150" height="8" rx="4" fill="#FFF3D6" />
+                  <polygon points="140,58 280,58 318,204 102,204" fill="url(#lightCone)" />
+
+                  <rect x="148" y="96" width="124" height="78" rx="8" fill="#101815" stroke="#ECE6DA" stroke-width="3" />
+                  <rect x="158" y="106" width="104" height="58" rx="4" fill="#FAF8F5" />
+                  <rect class="svg-accent" x="170" y="118" width="46" height="8" rx="4" />
+                  <rect x="170" y="133" width="76" height="6" rx="3" fill="#C86D44" opacity="0.85" />
+                  <rect x="170" y="145" width="60" height="6" rx="3" fill="#D8D2C5" />
+
+                  <rect class="svg-wood" x="202" y="174" width="16" height="24" />
+                  <rect class="svg-wood-dark" x="184" y="196" width="52" height="6" rx="3" />
+
+                  <rect class="svg-wood" x="62" y="202" width="296" height="18" rx="6" />
+                  <rect class="svg-wood-dark" x="84" y="220" width="14" height="64" rx="4" />
+                  <rect class="svg-wood-dark" x="322" y="220" width="14" height="64" rx="4" />
+
+                  <rect x="284" y="182" width="20" height="20" rx="4" fill="#C86D44" />
+                  <rect x="104" y="194" width="42" height="8" rx="2" fill="#FAF8F5" />
+                </svg>
+              </div>
+
+              <div class="visual-caption">
+                <div class="finish-label-group">
+                  <strong class="label-pine">Walnut Veneer &middot; Pine Acoustic Felt</strong>
+                  <strong class="label-slate">Smoked Ash &middot; Midnight Slate Felt</strong>
+                  <strong class="label-terracotta">Natural Oak &middot; Warm Clay Felt</strong>
+                  <span>Click colour swatches above to preview finish</span>
+                </div>
+                <span class="price-pill">From &#8377;48,500</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trusted Strip -->
+    <section class="trust-strip" aria-label="Featured studio partners">
+      <div class="container trust-inner">
+        <span class="trust-title">Trusted by teams at</span>
+        <div class="trust-logos">
+          <span>Studio Neev</span>
+          <span>Northwind Labs</span>
+          <span>Arbor Architecture</span>
+          <span>Veloce Audio</span>
+          <span>Monolith Press</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Engineered Details</span>
+          <h2>Everything you need for uninterrupted focus</h2>
+          <p>
+            Every millimetre of Kairo is tuned to strip away visual noise, cable clutter, and
+            ambient distraction from your daily workflow.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="card-top-row">
+              <div class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
+              </div>
+              <span class="card-metric">NRC 0.85</span>
+            </div>
+            <h3>Acoustic Felt Shell</h3>
+            <p>
+              High-density recycled PET felt panels absorb up to 34 dB of mid-frequency chatter,
+              street traffic, and keyboard echo.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="card-top-row">
+              <div class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                </svg>
+              </div>
+              <span class="card-metric">2700K–5000K</span>
+            </div>
+            <h3>Circadian Task Lighting</h3>
+            <p>
+              CRI 97+ asymmetric LED bar shifts smoothly from crisp morning daylight to warm evening
+              amber with zero monitor reflection.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="card-top-row">
+              <div class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="12" rx="2" />
+                  <path d="M7 20h10M12 16v4" />
+                </svg>
+              </div>
+              <span class="card-metric">200W PD</span>
+            </div>
+            <h3>Zero-Clutter Power Spine</h3>
+            <p>
+              Concealed rear power trough integrates dual 100W USB-C PD ports, four AC sockets, and
+              magnetic cable ties out of sight.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="card-top-row">
+              <div class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                  <path d="M2 17l10 5 10-5" />
+                  <path d="M2 12l10 5 10-5" />
+                </svg>
+              </div>
+              <span class="card-metric">6 Add-Ons</span>
+            </div>
+            <h3>Modular Magnetic Rail</h3>
+            <p>
+              Snap on walnut monitor risers, headphone hooks, tablet docks, or acoustic privacy
+              wings along the anodised aluminium rail.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="card-top-row">
+              <div class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" />
+                </svg>
+              </div>
+              <span class="card-metric">18 dBA</span>
+            </div>
+            <h3>Silent Laminar Airflow</h3>
+            <p>
+              Dual baffled low-RPM fans gently refresh warm air inside the hood every 90 seconds
+              with practically zero audible hum.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="card-top-row">
+              <div class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                </svg>
+              </div>
+              <span class="card-metric">Tool-Free</span>
+            </div>
+            <h3>Flat-Pack Interlock</h3>
+            <p>
+              Precision CNC brass-and-oak cam joinery locks together in under 15 minutes — easy to
+              disassemble whenever you relocate.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pure-CSS Interactive Engineering Tabs & Craft Section -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div class="spec-tabs">
+          <input type="radio" name="spec-tab" id="tab-acoustics" class="tab-radio" checked />
+          <input type="radio" name="spec-tab" id="tab-dimensions" class="tab-radio" />
+          <input type="radio" name="spec-tab" id="tab-power" class="tab-radio" />
+
+          <div class="tab-buttons" role="tablist" aria-label="Technical specifications">
+            <label for="tab-acoustics" role="tab">Acoustics &amp; Materials</label>
+            <label for="tab-dimensions" role="tab">Dimensions &amp; Fit</label>
+            <label for="tab-power" role="tab">Power &amp; Lighting</label>
+          </div>
+
+          <div class="about-panel">
+            <div class="tab-panel panel-acoustics">
+              <div class="spec-row">
+                <span class="spec-label">Noise Reduction</span>
+                <span class="spec-value">Up to 34 dB attenuation (500 Hz – 4 kHz speech band)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Core Shell</span>
+                <span class="spec-value">18 mm FSC European Oak &amp; Walnut veneer ply</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Acoustic Liner</span>
+                <span class="spec-value">12 mm fluted recycled PET felt (65% post-consumer bottles)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Surface Finish</span>
+                <span class="spec-value">Zero-VOC matte plant-oil seal, stain resistant</span>
+              </div>
+            </div>
+
+            <div class="tab-panel panel-dimensions">
+              <div class="spec-row">
+                <span class="spec-label">External Footprint</span>
+                <span class="spec-value">140 cm W &times; 75 cm D &times; 155 cm H</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Desk Surface Depth</span>
+                <span class="spec-value">72 cm usable depth — fits dual 27" monitors or 38" ultrawide</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Total Weight</span>
+                <span class="spec-value">46 kg (ships in 2 flat-pack cartons)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Load Capacity</span>
+                <span class="spec-value">120 kg static desk load with steel cross-bracing</span>
+              </div>
+            </div>
+
+            <div class="tab-panel panel-power">
+              <div class="spec-row">
+                <span class="spec-label">Integrated Power Hub</span>
+                <span class="spec-value">2 &times; 100W USB-C PD + 4 &times; Universal AC Surge Outlets</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Lighting Bar</span>
+                <span class="spec-value">18W stepless dimmer (2700K warm to 5000K daylight, CRI 97+)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Ventilation Draw</span>
+                <span class="spec-value">4W ultra-quiet dual-intake fans (18 dBA @ 1 metre)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Single Wall Plug</span>
+                <span class="spec-value">3 m braided power cord exits cleanly from either rear leg</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-copy">
+          <span class="eyebrow">Our Philosophy</span>
+          <h2>Built like fine furniture, tuned like a studio</h2>
+          <p>
+            Most home desks force an awkward compromise between sterile office partitions and open
+            tables that leave every household distraction in your peripheral vision. Kairo bridges
+            both worlds.
+          </p>
+          <p>
+            Developed alongside industrial acousticians and cabinetmakers, each pod frames your
+            sightline cleanly while bringing warm timber, tactile felt, and balanced illumination into
+            your living space.
+          </p>
+          <ul class="check-list">
+            <li>Zero-VOC finishes safe for bedrooms and compact apartments</li>
+            <li>Compatible with ergonomic monitor arms and sit-stand frames</li>
+            <li>Carbon-neutral delivery in 100% plastic-free recyclable packaging</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editions / Pricing Comparison -->
+    <section id="editions" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Choose Your Setup</span>
+          <h2>Three configurations for solo creators and teams</h2>
+          <p>Every edition includes our 5-year warranty, integrated power spine, and free delivery.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <span class="edition-tag">Compact</span>
+            <h3>Kairo Desk Hood</h3>
+            <p class="price">&#8377;29,900 <span>one-time</span></p>
+            <p class="edition-desc">Clamps onto any existing 120–160 cm desk for instant acoustic framing.</p>
+            <ul class="edition-list">
+              <li>3-sided acoustic PET felt hood</li>
+              <li>Integrated 2700K–5000K task light</li>
+              <li>Magnetic accessory rail included</li>
+            </ul>
+            <a href="#cta" class="btn btn-secondary btn-full">Select Desk Hood</a>
+          </article>
+
+          <article class="pricing-card pricing-featured">
+            <span class="edition-tag">Most Popular</span>
+            <h3>Kairo One Studio</h3>
+            <p class="price">&#8377;48,500 <span>one-time</span></p>
+            <p class="edition-desc">Complete standalone acoustic desk sanctuary with full power hub.</p>
+            <ul class="edition-list">
+              <li>Full FSC timber desk + acoustic shell</li>
+              <li>2 &times; 100W USB-C PD + 4 AC outlets</li>
+              <li>Silent laminar airflow fans + light bar</li>
+              <li>Monitor riser &amp; headphone hook included</li>
+            </ul>
+            <a href="#cta" class="btn btn-primary btn-full">Reserve Kairo One</a>
+          </article>
+
+          <article class="pricing-card">
+            <span class="edition-tag">Dual Team</span>
+            <h3>Kairo Studio Pro</h3>
+            <p class="price">&#8377;74,000 <span>one-time</span></p>
+            <p class="edition-desc">Extended 165 cm studio bay with dual acoustic wings and monitor arm.</p>
+            <ul class="edition-list">
+              <li>Everything in Kairo One Studio</li>
+              <li>Extra-deep 165 cm workstation top</li>
+              <li>Dual swing acoustic privacy wings</li>
+              <li>Custom team branding plaque</li>
+            </ul>
+            <a href="#cta" class="btn btn-secondary btn-full">Select Studio Pro</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section section-dark">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow eyebrow-light">Early Adopters</span>
+          <h2>Trusted by builders, writers, and remote teams</h2>
+          <p>See how Kairo transforms noisy apartments and open studios into calm work zones.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <blockquote class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">&starf;&starf;&starf;&starf;&starf;</div>
+            <p>
+              &ldquo;My desk sits three metres from a busy street. Inside Kairo One, client calls
+              sound like I am in a soundproof booth and my afternoon focus doubled.&rdquo;
+            </p>
+            <footer>
+              <strong>Ananya Rao</strong>
+              <span>Staff Product Designer, Bengaluru</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">&starf;&starf;&starf;&starf;&starf;</div>
+            <p>
+              &ldquo;Assembly took twelve minutes by myself. The hidden power channel cured my cable
+              mess instantly, and the overhead circadian light makes evening reading effortless.&rdquo;
+            </p>
+            <footer>
+              <strong>Daniel Mercer</strong>
+              <span>Software Architect, Manchester</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">&starf;&starf;&starf;&starf;&starf;</div>
+            <p>
+              &ldquo;We outfitted six corners of our architecture office with Kairo pods. Clients
+              always ask where they came from — they look and feel like bespoke joinery.&rdquo;
+            </p>
+            <footer>
+              <strong>Meera Krishnan</strong>
+              <span>Studio Director, Studio Neev</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Native HTML5 FAQ Accordion -->
+    <section id="faq" class="section">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <span class="eyebrow">Common Questions</span>
+          <h2>Everything you might want to know before ordering</h2>
+          <p>
+            Can&rsquo;t find the answer you need? Reach out to our studio specialists via the contact
+            section below.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How much noise does Kairo actually block?</summary>
+            <p>
+              Kairo reduces mid-to-high frequency ambient noise (voices, traffic hum, appliances) by
+              up to 34 dB inside your seated listening zone while keeping microphone audio crisp and
+              echo-free.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I mount a dual-monitor arm inside the pod?</summary>
+            <p>
+              Yes. The rear steel cross-channel supports standard C-clamp and grommet monitor arms
+              and easily accommodates dual 27-inch displays or a single 38-inch ultrawide screen.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What happens if it doesn&rsquo;t fit my apartment space?</summary>
+            <p>
+              Every order comes with a 30-day home trial. If Kairo isn&rsquo;t right for your space,
+              we arrange flat-pack pickup and issue a full refund with zero restocking fees.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does it require any power tools to assemble?</summary>
+            <p>
+              No power tools needed. All timber panels interlock using pre-installed brass cam locks
+              and a single included hex key, taking around 15 minutes.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section id="cta" class="section section-alt">
+      <div class="container">
+        <div class="cta-box">
+          <div class="cta-copy">
+            <span class="eyebrow">Spring 2027 Batch</span>
+            <h2>Reserve your Kairo workspace today</h2>
+            <p>
+              Lock in launch pricing with complimentary delivery and a 30-day trial. Enter your
+              email to receive the interactive sizing guide and batch slot notification.
+            </p>
+          </div>
+          <form class="cta-form" action="#cta" method="get">
+            <label for="reserve-email" class="sr-only">Email address</label>
+            <input
+              id="reserve-email"
+              type="email"
+              required
+              placeholder="Enter your work or personal email"
+            />
+            <button type="submit" class="btn btn-primary">Claim Early Access</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="brand brand-light">
+          <span class="brand-mark" aria-hidden="true">K</span>
+          <span class="brand-name">Kairo</span>
+        </a>
+        <p>
+          Architectural acoustic desk sanctuaries crafted for calm, sustainable deep work at home
+          or in the studio.
+        </p>
+      </div>
+
+      <div>
+        <h3>Navigation</h3>
+        <ul class="footer-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#about">Engineering</a></li>
+          <li><a href="#editions">Editions</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Contact</h3>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@kairoworkspace.example">hello@kairoworkspace.example</a></li>
+          <li><span>+91 80 0000 1234</span></li>
+          <li><span>Indiranagar, Bengaluru 560038</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Social</h3>
+        <ul class="footer-links">
+          <li><a href="#contact">Instagram</a></li>
+          <li><a href="#contact">LinkedIn</a></li>
+          <li><a href="#contact">GitHub</a></li>
+          <li><a href="#contact">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Kairo Workspace Systems. Built for Oasis Infobyte Web Development Level 1 — Task 1.</p>
+    </div>
+  </footer>
+</body>
+</html>

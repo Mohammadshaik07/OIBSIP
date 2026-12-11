@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shaik Mohammad — Web Developer &amp; UI Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#profile" class="logo">
+        <span class="logo-dot" aria-hidden="true"></span>
+        <span>Shaik Mohammad</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Portfolio Navigation">
+        <a href="#profile">Home</a>
+        <a href="#about">About</a>
+        <a href="#journey">Journey</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button
+        id="theme-toggle"
+        type="button"
+        class="theme-toggle"
+        aria-label="Toggle dark and light theme"
+      >
+        <span id="theme-icon" aria-hidden="true">&#9788;</span>
+        <span id="theme-label">Light</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Profile / Hero Section -->
+    <section id="profile" class="hero">
+      <div class="container hero-layout">
+        <div class="hero-text">
+          <span class="badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            Open to Internships &amp; Front-End Collaborations
+          </span>
+          <h1>Shaik Mohammad</h1>
+          <p class="role-title">
+            <span id="typed-role">Web Developer &amp; UI Designer</span>
+            <span class="cursor" aria-hidden="true">|</span>
+          </p>
+          <p class="hero-summary">
+            Building fast, accessible, and visually balanced web experiences with semantic HTML5,
+            modern CSS3 layouts, and thoughtful vanilla JavaScript interactions.
+          </p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
+
+          <dl class="hero-stats">
+            <div>
+              <dt>3+</dt>
+              <dd>OIBSIP Level 1 Builds</dd>
+            </div>
+            <div>
+              <dt>100%</dt>
+              <dd>Responsive Viewports</dd>
+            </div>
+            <div>
+              <dt>Clean</dt>
+              <dd>Zero-Dependency Code</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="avatar-card" aria-label="Profile avatar placeholder">
+          <svg viewBox="0 0 260 260" class="avatar-svg" role="img" aria-label="Shaik Mohammad Avatar">
+            <defs>
+              <linearGradient id="avatarBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0F172A" />
+                <stop offset="100%" stop-color="#1E3A8A" />
+              </linearGradient>
+              <linearGradient id="ringAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38BDF8" />
+                <stop offset="100%" stop-color="#818CF8" />
+              </linearGradient>
+            </defs>
+            <rect width="260" height="260" rx="28" fill="url(#avatarBg)" />
+            <circle cx="130" cy="130" r="96" fill="none" stroke="url(#ringAccent)" stroke-width="3" opacity="0.65" />
+            <circle cx="130" cy="96" r="36" fill="#E2E8F0" />
+            <path d="M64 212c8-38 35-58 66-58s58 20 66 58" fill="#38BDF8" />
+            <text
+              x="130"
+              y="242"
+              text-anchor="middle"
+              fill="#CBD5E1"
+              font-family="Space Grotesk, sans-serif"
+              font-size="13"
+              font-weight="600"
+              letter-spacing="2"
+            >
+              OIB/D2/IP6396
+            </text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="section section-surface">
+      <div class="container about-grid">
+        <div>
+          <span class="section-tag">About Me</span>
+          <h2>Designing for clarity, engineering for the web</h2>
+          <div class="highlight-box">
+            <strong>Current Focus:</strong> Responsive CSS Architecture, Accessible Forms &amp;
+            Interactive UI Components.
+          </div>
+        </div>
+        <div class="about-body">
+          <p>
+            I am a Web Development and Designing intern focused on turning product concepts into
+            clean, responsive, and user-centred interfaces. I care deeply about visual hierarchy,
+            predictable spacing, and accessible markup.
+          </p>
+          <p>
+            Through my Oasis Infobyte fellowship, I have built static brand experiences, digital
+            résumés, and interactive JavaScript utilities from scratch—strengthening both my
+            front-end fundamentals and UI craft.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journey / Timeline Section -->
+    <section id="journey" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">Experience &amp; Milestones</span>
+          <h2>My Learning Journey</h2>
+          <p>Key steps shaping my front-end engineering and design foundations.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <span class="timeline-date">Dec 2026 – Present</span>
+            <div class="timeline-content">
+              <h3>Web Development &amp; Designing Intern · Oasis Infobyte</h3>
+              <p>
+                Delivering Level 1 front-end applications covering semantic landing pages,
+                responsive portfolios, and interactive vanilla JavaScript validation tools.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-date">2025 – 2026</span>
+            <div class="timeline-content">
+              <h3>Front-End &amp; UI Systems Practice</h3>
+              <p>
+                Mastered CSS Grid, Flexbox, custom properties, SVG graphics, and WCAG contrast
+                guidelines through hands-on personal UI challenges.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-date">2024 – 2025</span>
+            <div class="timeline-content">
+              <h3>Core Web &amp; Programming Foundations</h3>
+              <p>
+                Built strong problem-solving fundamentals in JavaScript, HTML5 document structure,
+                and version control workflows with Git and GitHub.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Skills Section -->
+    <section id="skills" class="section section-surface">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-heading">
+            <span class="section-tag">Technical Toolkit</span>
+            <h2>Skills &amp; Technologies</h2>
+            <p>Filter by category to inspect my core engineering and design capabilities.</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter skills by category">
+            <button type="button" class="filter-btn is-active" data-skill-filter="all">All</button>
+            <button type="button" class="filter-btn" data-skill-filter="frontend">Frontend</button>
+            <button type="button" class="filter-btn" data-skill-filter="design">UI / Design</button>
+            <button type="button" class="filter-btn" data-skill-filter="tools">Tools</button>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <div class="skill-card" data-category="frontend">
+            <div class="skill-top">
+              <h3>HTML5 &amp; Semantics</h3>
+              <span>95%</span>
+            </div>
+            <p>Accessible document structure, native forms, ARIA landmarks, and SEO markup.</p>
+            <div class="skill-bar"><span style="width: 95%"></span></div>
+          </div>
+
+          <div class="skill-card" data-category="frontend">
+            <div class="skill-top">
+              <h3>CSS3, Flexbox &amp; Grid</h3>
+              <span>92%</span>
+            </div>
+            <p>Responsive layouts, custom properties, fluid typography, and smooth transitions.</p>
+            <div class="skill-bar"><span style="width: 92%"></span></div>
+          </div>
+
+          <div class="skill-card" data-category="frontend">
+            <div class="skill-top">
+              <h3>JavaScript (ES6+)</h3>
+              <span>84%</span>
+            </div>
+            <p>DOM manipulation, form validation, event-driven UI state, and localStorage.</p>
+            <div class="skill-bar"><span style="width: 84%"></span></div>
+          </div>
+
+          <div class="skill-card" data-category="design">
+            <div class="skill-top">
+              <h3>UI / UX &amp; Responsive Design</h3>
+              <span>88%</span>
+            </div>
+            <p>Mobile-first wireframing, colour contrast systems, and visual hierarchy.</p>
+            <div class="skill-bar"><span style="width: 88%"></span></div>
+          </div>
+
+          <div class="skill-card" data-category="design">
+            <div class="skill-top">
+              <h3>SVG &amp; Visual Polish</h3>
+              <span>82%</span>
+            </div>
+            <p>Lightweight custom vector illustrations, iconography, and micro-interactions.</p>
+            <div class="skill-bar"><span style="width: 82%"></span></div>
+          </div>
+
+          <div class="skill-card" data-category="tools">
+            <div class="skill-top">
+              <h3>Git &amp; GitHub Workflow</h3>
+              <span>82%</span>
+            </div>
+            <p>Structured repositories, clean commit history, and clear technical READMEs.</p>
+            <div class="skill-bar"><span style="width: 82%"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-heading">
+            <span class="section-tag">Selected Work</span>
+            <h2>Featured Projects</h2>
+            <p>Click any project card to inspect highlights, or filter by technology stack.</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects by stack">
+            <button type="button" class="filter-btn is-active" data-project-filter="all">All</button>
+            <button type="button" class="filter-btn" data-project-filter="html-css">HTML &amp; CSS</button>
+            <button type="button" class="filter-btn" data-project-filter="javascript">JavaScript</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card" data-stack="html-css">
+            <div class="project-tag">HTML5 · CSS3 (Zero JS)</div>
+            <h3>Kairo Acoustic Workspace Landing Page</h3>
+            <p>
+              Responsive product landing page with a pure-CSS finish colour switcher, tabbed
+              technical specs, pricing cards, and FAQ accordion.
+            </p>
+            <div class="project-actions">
+              <button
+                type="button"
+                class="btn-link project-detail-btn"
+                data-title="Kairo Acoustic Workspace Landing Page"
+                data-stack="HTML5, CSS3 (Pure CSS Interactivity)"
+                data-summary="Designed and built a multi-section product landing page for an architectural acoustic desk sanctuary without relying on JavaScript."
+                data-highlights="Pure CSS radio finish switcher (Pine, Slate, Clay)|Tabbed engineering specifications &amp; pricing tiers|Native HTML5 FAQ accordion &amp; responsive Grid layout"
+                data-repo="https://github.com/Mohammadshaik07/OIBSIP/tree/main/WebDev-L1-LandingPage"
+              >
+                Inspect Details
+              </button>
+              <a
+                href="https://github.com/Mohammadshaik07/OIBSIP/tree/main/WebDev-L1-LandingPage"
+                class="project-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card" data-stack="javascript">
+            <div class="project-tag">HTML5 · CSS3 · Vanilla JS</div>
+            <h3>Precision Temperature Converter</h3>
+            <p>
+              Interactive thermal utility with live gauge visualization, quick benchmark presets,
+              step-by-step math formula breakdown, and conversion history.
+            </p>
+            <div class="project-actions">
+              <button
+                type="button"
+                class="btn-link project-detail-btn"
+                data-title="Precision Temperature Converter"
+                data-stack="HTML5, CSS3, Vanilla JavaScript"
+                data-summary="Interactive scientific &amp; everyday temperature converter supporting Celsius, Fahrenheit, and Kelvin with real-time numeric validation."
+                data-highlights="Live thermal spectrum gauge &amp; benchmark presets|Absolute zero edge-case validation (-273.15 °C / -459.67 °F / 0 K)|Formula breakdown &amp; recent conversion history log"
+                data-repo="https://github.com/Mohammadshaik07/OIBSIP/tree/main/WebDev-L1-TemperatureConverter"
+              >
+                Inspect Details
+              </button>
+              <a
+                href="https://github.com/Mohammadshaik07/OIBSIP/tree/main/WebDev-L1-TemperatureConverter"
+                class="project-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card" data-stack="html-css javascript">
+            <div class="project-tag">HTML5 · CSS3 · JS</div>
+            <h3>Interactive Developer Portfolio</h3>
+            <p>
+              Personal digital résumé featuring dark/light theming, skill &amp; project filters,
+              project detail modal, and an interactive contact form.
+            </p>
+            <div class="project-actions">
+              <button
+                type="button"
+                class="btn-link project-detail-btn"
+                data-title="Interactive Developer Portfolio"
+                data-stack="HTML5, CSS3, Vanilla JavaScript"
+                data-summary="Responsive portfolio site engineered to showcase internship milestones, filterable skills, and interactive project breakdowns."
+                data-highlights="Dark &amp; Light mode persisted with localStorage|Filterable skill &amp; project grids with detail modal|One-click copy email &amp; validated inquiry form"
+                data-repo="https://github.com/Mohammadshaik07/OIBSIP/tree/main/WebDev-L1-PersonalPortfolio"
+              >
+                Inspect Details
+              </button>
+              <a
+                href="https://github.com/Mohammadshaik07/OIBSIP/tree/main/WebDev-L1-PersonalPortfolio"
+                class="project-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub &rarr;
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section section-surface">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-info">
+            <span class="section-tag">Contact</span>
+            <h2>Let&rsquo;s build something together</h2>
+            <p>
+              Open to front-end opportunities, internship collaborations, and UI reviews. Copy my
+              email directly or send a quick message using the form.
+            </p>
+
+            <div class="contact-details">
+              <div class="contact-item">
+                <span class="contact-label">Name</span>
+                <strong>Shaik Mohammad</strong>
+              </div>
+              <div class="contact-item">
+                <span class="contact-label">Email</span>
+                <div class="email-row">
+                  <a id="email-text" href="mailto:mohammadshaik5810@gmail.com">mohammadshaik5810@gmail.com</a>
+                  <button type="button" id="copy-email-btn" class="copy-btn">Copy</button>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span class="contact-label">Phone</span>
+                <a href="tel:6302674184">6302674184</a>
+              </div>
+              <div class="social-row">
+                <a
+                  href="https://www.linkedin.com/in/shaik-mohammad-3bb760307"
+                  class="social-pill"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn Profile"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+
+                <a
+                  href="https://github.com/Mohammadshaik07"
+                  class="social-pill"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub Profile"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <h3>Send a Quick Message</h3>
+            <div class="form-field">
+              <label for="sender-name">Your Name</label>
+              <input id="sender-name" type="text" placeholder="e.g. Ayesha Khan" required />
+            </div>
+            <div class="form-field">
+              <label for="sender-email">Email Address</label>
+              <input id="sender-email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-field">
+              <label for="sender-msg">Message</label>
+              <textarea id="sender-msg" rows="3" placeholder="Tell me about your project or role..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Send Inquiry</button>
+            <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Details Modal -->
+  <div id="project-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <span id="modal-stack" class="project-tag"></span>
+        <button type="button" id="modal-close" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <h3 id="modal-title"></h3>
+      <p id="modal-summary" class="modal-summary"></p>
+      <ul id="modal-highlights" class="modal-list"></ul>
+      <div class="modal-footer">
+        <a id="modal-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Open GitHub Repository &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Shaik Mohammad &middot; Oasis Infobyte Web Development Level 1 — Task 2</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

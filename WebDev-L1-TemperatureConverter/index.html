@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temperature Converter — Precision Thermal Utility</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <div class="app-layout">
+      <!-- Left Column: Input & Controls -->
+      <section class="converter-card" aria-labelledby="app-title">
+        <header class="card-header">
+          <span class="eyebrow">Oasis Infobyte · Level 1 Task 3</span>
+          <h1 id="app-title">Temperature Converter</h1>
+          <p class="subtitle">
+            Convert between Celsius, Fahrenheit, and Kelvin with instant validation, benchmark
+            presets, and step-by-step formulas.
+          </p>
+        </header>
+
+        <!-- Quick Benchmark Presets -->
+        <div class="presets-block">
+          <span class="field-label">Quick Benchmarks</span>
+          <div class="preset-chips" role="group" aria-label="Temperature presets">
+            <button type="button" class="preset-chip" data-value="-273.15" data-unit="C">Absolute Zero</button>
+            <button type="button" class="preset-chip" data-value="0" data-unit="C">Water Freezes</button>
+            <button type="button" class="preset-chip" data-value="22" data-unit="C">Room Temp</button>
+            <button type="button" class="preset-chip" data-value="98.6" data-unit="F">Body Temp</button>
+            <button type="button" class="preset-chip" data-value="100" data-unit="C">Water Boils</button>
+            <button type="button" class="preset-chip" data-value="473.15" data-unit="K">Baking Oven</button>
+          </div>
+        </div>
+
+        <form id="converter-form" class="converter-form" novalidate>
+          <!-- Numeric Input -->
+          <div class="field-group">
+            <div class="label-row">
+              <label for="temp-input" class="field-label">Temperature Value</label>
+              <label class="toggle-inline">
+                <input type="checkbox" id="live-toggle" checked />
+                <span>Live Auto-Convert</span>
+              </label>
+            </div>
+            <div class="input-wrapper">
+              <input
+                id="temp-input"
+                name="temperature"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                placeholder="e.g. 25, -40, or 310.15"
+                aria-describedby="input-error"
+              />
+              <span id="input-unit-badge" class="unit-badge" aria-hidden="true">&deg;C</span>
+            </div>
+            <p id="input-error" class="error-message" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- Input Unit Radio Selector -->
+          <fieldset class="field-group">
+            <legend class="field-label">From (Input Unit)</legend>
+            <div class="radio-grid">
+              <label class="radio-pill">
+                <input type="radio" name="fromUnit" value="C" checked />
+                <span>Celsius (&deg;C)</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="fromUnit" value="F" />
+                <span>Fahrenheit (&deg;F)</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="fromUnit" value="K" />
+                <span>Kelvin (K)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Output Unit Selector + Swap -->
+          <div class="field-group">
+            <label for="to-unit" class="field-label">To (Output Display)</label>
+            <div class="select-row">
+              <select id="to-unit" name="toUnit" class="select-input">
+                <option value="ALL">All Units Simultaneously (&deg;C, &deg;F, K)</option>
+                <option value="C">Celsius (&deg;C)</option>
+                <option value="F">Fahrenheit (&deg;F)</option>
+                <option value="K">Kelvin (K)</option>
+              </select>
+              <button
+                type="button"
+                id="swap-btn"
+                class="btn-icon"
+                title="Swap input and output units"
+                aria-label="Swap input and output units"
+              >
+                &#8644;
+              </button>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="actions-row">
+            <button type="submit" id="convert-btn" class="btn btn-primary">Convert</button>
+            <button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Column: Results, Gauge, Formulas & History -->
+      <section class="insights-card" aria-labelledby="results-heading" aria-live="polite">
+        <div class="results-header">
+          <h2 id="results-heading">Converted Output</h2>
+          <span id="thermal-badge" class="thermal-badge">Awaiting input</span>
+        </div>
+
+        <!-- Thermal Spectrum Gauge -->
+        <div class="gauge-box">
+          <div class="gauge-labels">
+            <span>-273.15 &deg;C (0 K)</span>
+            <span id="gauge-caption">Thermal Spectrum</span>
+            <span>200+ &deg;C</span>
+          </div>
+          <div class="gauge-track">
+            <div id="gauge-fill" class="gauge-fill"></div>
+            <div id="gauge-marker" class="gauge-marker"></div>
+          </div>
+        </div>
+
+        <!-- Result Tiles -->
+        <div id="results-grid" class="results-grid">
+          <div class="result-placeholder">
+            Enter a temperature value or pick a benchmark to inspect conversions.
+          </div>
+        </div>
+
+        <!-- Formula Breakdown -->
+        <div class="formula-box">
+          <span class="box-title">Formula Breakdown</span>
+          <p id="formula-text" class="formula-text">
+            Converted values and exact step-by-step equations will appear here.
+          </p>
+        </div>
+
+        <!-- Recent History -->
+        <div class="history-box">
+          <div class="history-header">
+            <span class="box-title">Recent Conversions</span>
+            <button type="button" id="clear-history-btn" class="text-btn">Clear</button>
+          </div>
+          <ul id="history-list" class="history-list">
+            <li class="history-empty">No conversions recorded yet.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
