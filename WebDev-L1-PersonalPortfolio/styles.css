@@ -361,10 +361,10 @@ section { scroll-margin-top: 72px; }
   margin-top: 0.75rem;
   text-align: center;
   font-family: var(--font-heading);
-  font-size: 0.8rem;
+  font-size: 0.98rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--text-secondary);
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
 }
 
 /* About */
