@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kairo — Architectural Focus Pods &amp; Desk Systems</title>
+  <title>Kairo — Architectural Focus Pods &amp; Desk Systems | Shaik Mohammad</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -16,8 +16,10 @@
   <!-- Announcement Strip -->
   <div class="announcement-bar">
     <div class="container announcement-inner">
-      <span>Batch 04 Open: Free white-glove delivery &amp; 30-day home trial across India &amp; EU</span>
-      <a href="#editions">Compare Editions &rarr;</a>
+      <span>
+        Batch 04 Open: <strong id="announcement-slots">48</strong> of 50 studio slots remaining · Free delivery &amp; 30-day home trial
+      </span>
+      <a href="#cta">Configure &amp; Reserve &rarr;</a>
     </div>
   </div>
 
@@ -29,24 +31,43 @@
         <span class="brand-name">Kairo</span>
       </a>
 
-      <nav class="main-nav" aria-label="Primary Navigation">
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="primary-nav" class="main-nav" aria-label="Primary Navigation">
         <a href="#features">Features</a>
         <a href="#about">Engineering</a>
         <a href="#editions">Editions</a>
         <a href="#testimonials">Reviews</a>
         <a href="#faq">FAQ</a>
-        <a href="#contact">Contact</a>
+        <a href="#contact">Studio &amp; Contact</a>
       </nav>
 
-      <a href="#cta" class="btn btn-primary btn-nav">Reserve Now</a>
+      <div class="nav-actions">
+        <span id="backend-status-pill" class="backend-pill" title="Backend connection status">
+          <span class="backend-dot" aria-hidden="true"></span>
+          <span id="backend-status-text">Checking server...</span>
+        </span>
+        <a href="#cta" class="btn btn-primary btn-nav">Reserve Now</a>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero Section with Pure-CSS Interactive Finish Switcher -->
+    <!-- Hero Section with Finish Switcher -->
     <section id="hero" class="hero">
       <div class="container hero-grid">
-        <div class="hero-content">
+        <div class="hero-content reveal">
           <span class="eyebrow">Modular Acoustic Workspace · Gen 2</span>
           <h1>Quiet the noise. Reclaim your deep work.</h1>
           <p class="hero-subheadline">
@@ -55,8 +76,8 @@
             creative studios.
           </p>
           <div class="hero-actions">
-            <a href="#editions" class="btn btn-primary">Explore Editions</a>
-            <a href="#about" class="btn btn-secondary">Inspect Specs</a>
+            <a href="#cta" class="btn btn-primary">Configure Your Pod</a>
+            <a href="#about" class="btn btn-secondary">Test Acoustic Lab</a>
           </div>
 
           <dl class="hero-metrics">
@@ -79,16 +100,16 @@
           </dl>
         </div>
 
-        <!-- Pure CSS Finish Preview Switcher -->
-        <div class="hero-visual">
+        <!-- Interactive Finish Preview Switcher -->
+        <div class="hero-visual reveal">
           <div class="finish-switcher">
-            <input type="radio" name="pod-finish" id="finish-pine" class="finish-radio" checked />
-            <input type="radio" name="pod-finish" id="finish-slate" class="finish-radio" />
-            <input type="radio" name="pod-finish" id="finish-terracotta" class="finish-radio" />
+            <input type="radio" name="pod-finish" id="finish-pine" value="pine" class="finish-radio" checked />
+            <input type="radio" name="pod-finish" id="finish-slate" value="slate" class="finish-radio" />
+            <input type="radio" name="pod-finish" id="finish-terracotta" value="terracotta" class="finish-radio" />
 
             <div class="visual-card">
               <div class="visual-topbar">
-                <span class="status-pill"><span class="pulse-dot"></span> Interactive Preview</span>
+                <span class="status-pill"><span class="pulse-dot"></span> Interactive Studio Preview</span>
                 <div class="finish-controls" role="group" aria-label="Select Kairo finish">
                   <label for="finish-pine" class="swatch swatch-pine" title="Walnut &amp; Pine"></label>
                   <label for="finish-slate" class="swatch swatch-slate" title="Ash &amp; Slate"></label>
@@ -143,9 +164,9 @@
                   <strong class="label-pine">Walnut Veneer &middot; Pine Acoustic Felt</strong>
                   <strong class="label-slate">Smoked Ash &middot; Midnight Slate Felt</strong>
                   <strong class="label-terracotta">Natural Oak &middot; Warm Clay Felt</strong>
-                  <span>Click colour swatches above to preview finish</span>
+                  <span>Click colour swatches to preview &amp; sync finish</span>
                 </div>
-                <span class="price-pill">From &#8377;48,500</span>
+                <span class="price-pill" id="hero-finish-price">From &#8377;48,500</span>
               </div>
             </div>
           </div>
@@ -170,7 +191,7 @@
     <!-- Features Section -->
     <section id="features" class="section section-alt">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <span class="eyebrow">Engineered Details</span>
           <h2>Everything you need for uninterrupted focus</h2>
           <p>
@@ -180,7 +201,7 @@
         </div>
 
         <div class="features-grid">
-          <article class="feature-card">
+          <article class="feature-card reveal">
             <div class="card-top-row">
               <div class="icon-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -198,7 +219,7 @@
             </p>
           </article>
 
-          <article class="feature-card">
+          <article class="feature-card reveal">
             <div class="card-top-row">
               <div class="icon-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -215,7 +236,7 @@
             </p>
           </article>
 
-          <article class="feature-card">
+          <article class="feature-card reveal">
             <div class="card-top-row">
               <div class="icon-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -232,7 +253,7 @@
             </p>
           </article>
 
-          <article class="feature-card">
+          <article class="feature-card reveal">
             <div class="card-top-row">
               <div class="icon-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -250,7 +271,7 @@
             </p>
           </article>
 
-          <article class="feature-card">
+          <article class="feature-card reveal">
             <div class="card-top-row">
               <div class="icon-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -266,7 +287,7 @@
             </p>
           </article>
 
-          <article class="feature-card">
+          <article class="feature-card reveal">
             <div class="card-top-row">
               <div class="icon-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -285,10 +306,10 @@
       </div>
     </section>
 
-    <!-- Pure-CSS Interactive Engineering Tabs & Craft Section -->
+    <!-- Engineering Specs + Interactive Acoustic Simulator -->
     <section id="about" class="section">
       <div class="container about-grid">
-        <div class="spec-tabs">
+        <div class="spec-tabs reveal">
           <input type="radio" name="spec-tab" id="tab-acoustics" class="tab-radio" checked />
           <input type="radio" name="spec-tab" id="tab-dimensions" class="tab-radio" />
           <input type="radio" name="spec-tab" id="tab-power" class="tab-radio" />
@@ -357,9 +378,48 @@
               </div>
             </div>
           </div>
+
+          <!-- Interactive Acoustic Estimator -->
+          <div class="acoustic-lab">
+            <div class="acoustic-lab-head">
+              <div>
+                <span class="spec-label">Live Acoustic Estimator</span>
+                <h3>Test Kairo in your room</h3>
+              </div>
+              <span id="acoustic-badge" class="card-metric">Library Quiet</span>
+            </div>
+
+            <label for="ambient-slider" class="slider-label">
+              Room noise outside pod: <strong id="ambient-db-value">68 dB</strong>
+              <span id="ambient-env-label">(Busy Home / Street)</span>
+            </label>
+            <input
+              id="ambient-slider"
+              type="range"
+              min="45"
+              max="88"
+              value="68"
+              class="acoustic-slider"
+            />
+
+            <div class="acoustic-readout">
+              <div>
+                <span>Inside Kairo Pod</span>
+                <strong id="pod-db-value">34 dB</strong>
+              </div>
+              <div>
+                <span>Noise Reduction</span>
+                <strong>-34 dB</strong>
+              </div>
+              <div>
+                <span>Call Clarity</span>
+                <strong id="call-clarity-value">Studio Crisp</strong>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="about-copy">
+        <div class="about-copy reveal">
           <span class="eyebrow">Our Philosophy</span>
           <h2>Built like fine furniture, tuned like a studio</h2>
           <p>
@@ -377,6 +437,21 @@
             <li>Compatible with ergonomic monitor arms and sit-stand frames</li>
             <li>Carbon-neutral delivery in 100% plastic-free recyclable packaging</li>
           </ul>
+
+          <!-- Quick Sizing Guide / Early Access Newsletter -->
+          <form id="newsletter-form" class="mini-guide-form" novalidate>
+            <label for="newsletter-email">Get the PDF Room Sizing Guide &amp; Batch Alerts</label>
+            <div class="mini-guide-row">
+              <input
+                id="newsletter-email"
+                type="email"
+                placeholder="Enter your email address"
+                required
+              />
+              <button type="submit" class="btn btn-primary btn-sm">Send Guide</button>
+            </div>
+            <p id="newsletter-feedback" class="inline-feedback" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
@@ -384,14 +459,14 @@
     <!-- Editions / Pricing Comparison -->
     <section id="editions" class="section section-alt">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <span class="eyebrow">Choose Your Setup</span>
           <h2>Three configurations for solo creators and teams</h2>
-          <p>Every edition includes our 5-year warranty, integrated power spine, and free delivery.</p>
+          <p>Select any edition below to load it directly into the live configurator and reserve your slot.</p>
         </div>
 
         <div class="pricing-grid">
-          <article class="pricing-card">
+          <article class="pricing-card reveal">
             <span class="edition-tag">Compact</span>
             <h3>Kairo Desk Hood</h3>
             <p class="price">&#8377;29,900 <span>one-time</span></p>
@@ -401,10 +476,12 @@
               <li>Integrated 2700K–5000K task light</li>
               <li>Magnetic accessory rail included</li>
             </ul>
-            <a href="#cta" class="btn btn-secondary btn-full">Select Desk Hood</a>
+            <button type="button" class="btn btn-secondary btn-full select-edition-btn" data-edition="desk-hood">
+              Select Desk Hood
+            </button>
           </article>
 
-          <article class="pricing-card pricing-featured">
+          <article class="pricing-card pricing-featured reveal">
             <span class="edition-tag">Most Popular</span>
             <h3>Kairo One Studio</h3>
             <p class="price">&#8377;48,500 <span>one-time</span></p>
@@ -415,10 +492,12 @@
               <li>Silent laminar airflow fans + light bar</li>
               <li>Monitor riser &amp; headphone hook included</li>
             </ul>
-            <a href="#cta" class="btn btn-primary btn-full">Reserve Kairo One</a>
+            <button type="button" class="btn btn-primary btn-full select-edition-btn" data-edition="kairo-one">
+              Reserve Kairo One
+            </button>
           </article>
 
-          <article class="pricing-card">
+          <article class="pricing-card reveal">
             <span class="edition-tag">Dual Team</span>
             <h3>Kairo Studio Pro</h3>
             <p class="price">&#8377;74,000 <span>one-time</span></p>
@@ -429,74 +508,211 @@
               <li>Dual swing acoustic privacy wings</li>
               <li>Custom team branding plaque</li>
             </ul>
-            <a href="#cta" class="btn btn-secondary btn-full">Select Studio Pro</a>
+            <button type="button" class="btn btn-secondary btn-full select-edition-btn" data-edition="studio-pro">
+              Select Studio Pro
+            </button>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Testimonials Section -->
+    <!-- Live Configurator & Backend Reservation Studio -->
+    <section id="cta" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Batch 04 · Live Configurator</span>
+          <h2>Configure &amp; reserve your Kairo workspace</h2>
+          <p>
+            Customize your edition, wood finish, and modular accessories below. Submissions generate an
+            instant booking reference and persist to the Kairo backend.
+          </p>
+        </div>
+
+        <div class="configurator-layout reveal">
+          <!-- Left: Interactive Product Builder -->
+          <div class="configurator-panel">
+            <div class="config-block">
+              <div class="config-title-row">
+                <h3>1. Edition</h3>
+                <span class="slot-badge"><strong id="batch-remaining">48</strong> slots left</span>
+              </div>
+              <div class="option-pills" id="cfg-editions" role="radiogroup" aria-label="Select Kairo edition">
+                <button type="button" class="option-pill" data-edition-id="desk-hood">
+                  <strong>Kairo Desk Hood</strong>
+                  <span>&#8377;29,900</span>
+                </button>
+                <button type="button" class="option-pill is-selected" data-edition-id="kairo-one">
+                  <strong>Kairo One Studio</strong>
+                  <span>&#8377;48,500</span>
+                </button>
+                <button type="button" class="option-pill" data-edition-id="studio-pro">
+                  <strong>Kairo Studio Pro</strong>
+                  <span>&#8377;74,000</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="config-block">
+              <h3>2. Timber &amp; Felt Finish</h3>
+              <div class="option-pills" id="cfg-finishes" role="radiogroup" aria-label="Select timber finish">
+                <button type="button" class="option-pill is-selected" data-finish-id="pine">
+                  <strong>Walnut &amp; Pine</strong>
+                  <span>Included</span>
+                </button>
+                <button type="button" class="option-pill" data-finish-id="slate">
+                  <strong>Ash &amp; Slate</strong>
+                  <span>+&#8377;2,500</span>
+                </button>
+                <button type="button" class="option-pill" data-finish-id="terracotta">
+                  <strong>Oak &amp; Clay</strong>
+                  <span>+&#8377;1,500</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="config-block">
+              <h3>3. Modular Rail Add-Ons</h3>
+              <div class="addons-grid" id="cfg-addons">
+                <label class="addon-check">
+                  <input type="checkbox" value="monitor-riser" />
+                  <span>Walnut Monitor Riser</span>
+                  <strong>+&#8377;3,400</strong>
+                </label>
+                <label class="addon-check">
+                  <input type="checkbox" value="privacy-wings" />
+                  <span>Dual Acoustic Wings</span>
+                  <strong>+&#8377;6,500</strong>
+                </label>
+                <label class="addon-check">
+                  <input type="checkbox" value="headphone-dock" />
+                  <span>Magnetic Headphone Dock</span>
+                  <strong>+&#8377;1,800</strong>
+                </label>
+                <label class="addon-check">
+                  <input type="checkbox" value="cable-tray" />
+                  <span>Concealed Cable Tray</span>
+                  <strong>+&#8377;2,200</strong>
+                </label>
+              </div>
+            </div>
+
+            <div class="summary-bar">
+              <div>
+                <span class="summary-label">Configured Total (Free Delivery &amp; 5-Yr Warranty)</span>
+                <div class="summary-price" id="cfg-total">&#8377;48,500</div>
+                <small id="cfg-breakdown" class="summary-breakdown">Kairo One Studio · Walnut &amp; Pine · Ships in ~10 days</small>
+              </div>
+            </div>
+
+            <!-- Live Recent Reservations Feed -->
+            <div class="recent-bookings">
+              <div class="recent-head">
+                <h4>Recent Batch 04 Reservations</h4>
+                <span id="recent-count-pill">2 booked</span>
+              </div>
+              <ul id="recent-bookings-list" class="recent-list">
+                <li class="recent-empty">Loading live reservations...</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right: Reservation Submission Form -->
+          <form id="reservation-form" class="booking-form" novalidate>
+            <h3>Complete Your Reservation</h3>
+            <p class="form-sub">No upfront payment required — reserve your Batch 04 build slot.</p>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="res-name">Full Name</label>
+                <input id="res-name" type="text" placeholder="e.g. Shaik Mohammad" required />
+              </div>
+              <div class="field">
+                <label for="res-phone">Phone Number</label>
+                <input id="res-phone" type="tel" placeholder="e.g. 6302674184" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="res-email">Email Address</label>
+                <input id="res-email" type="email" placeholder="you@example.com" required />
+              </div>
+              <div class="field">
+                <label for="res-city">Delivery City</label>
+                <input id="res-city" type="text" placeholder="e.g. Bengaluru / Hyderabad" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="res-notes">Workspace Notes (Optional)</label>
+              <textarea
+                id="res-notes"
+                rows="3"
+                placeholder="Mention dual-monitor arm setup, elevator access, or preferred delivery week..."
+              ></textarea>
+            </div>
+
+            <button type="submit" id="res-submit-btn" class="btn btn-primary btn-full">
+              Confirm Batch 04 Reservation
+            </button>
+            <p id="res-feedback" class="inline-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials + Live Review Submission Section -->
     <section id="testimonials" class="section section-dark">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <span class="eyebrow eyebrow-light">Early Adopters</span>
           <h2>Trusted by builders, writers, and remote teams</h2>
-          <p>See how Kairo transforms noisy apartments and open studios into calm work zones.</p>
+          <p>Real workspace feedback from verified users — add your own review below.</p>
         </div>
 
-        <div class="testimonials-grid">
-          <blockquote class="testimonial-card">
-            <div class="stars" aria-label="5 out of 5 stars">&starf;&starf;&starf;&starf;&starf;</div>
-            <p>
-              &ldquo;My desk sits three metres from a busy street. Inside Kairo One, client calls
-              sound like I am in a soundproof booth and my afternoon focus doubled.&rdquo;
-            </p>
-            <footer>
-              <strong>Ananya Rao</strong>
-              <span>Staff Product Designer, Bengaluru</span>
-            </footer>
-          </blockquote>
-
-          <blockquote class="testimonial-card">
-            <div class="stars" aria-label="5 out of 5 stars">&starf;&starf;&starf;&starf;&starf;</div>
-            <p>
-              &ldquo;Assembly took twelve minutes by myself. The hidden power channel cured my cable
-              mess instantly, and the overhead circadian light makes evening reading effortless.&rdquo;
-            </p>
-            <footer>
-              <strong>Daniel Mercer</strong>
-              <span>Software Architect, Manchester</span>
-            </footer>
-          </blockquote>
-
-          <blockquote class="testimonial-card">
-            <div class="stars" aria-label="5 out of 5 stars">&starf;&starf;&starf;&starf;&starf;</div>
-            <p>
-              &ldquo;We outfitted six corners of our architecture office with Kairo pods. Clients
-              always ask where they came from — they look and feel like bespoke joinery.&rdquo;
-            </p>
-            <footer>
-              <strong>Meera Krishnan</strong>
-              <span>Studio Director, Studio Neev</span>
-            </footer>
-          </blockquote>
+        <div id="reviews-grid" class="testimonials-grid">
+          <!-- Populated dynamically from /api/reviews with seeded fallback -->
         </div>
+
+        <form id="review-form" class="review-form reveal" novalidate>
+          <div class="review-form-head">
+            <div>
+              <h3>Share Your Kairo Experience</h3>
+              <p>Published live to the studio review board.</p>
+            </div>
+            <div class="rating-picker" role="radiogroup" aria-label="Select star rating">
+              <button type="button" class="star-btn is-active" data-rating="1" aria-label="1 star">&#9733;</button>
+              <button type="button" class="star-btn is-active" data-rating="2" aria-label="2 stars">&#9733;</button>
+              <button type="button" class="star-btn is-active" data-rating="3" aria-label="3 stars">&#9733;</button>
+              <button type="button" class="star-btn is-active" data-rating="4" aria-label="4 stars">&#9733;</button>
+              <button type="button" class="star-btn is-active" data-rating="5" aria-label="5 stars">&#9733;</button>
+            </div>
+          </div>
+
+          <div class="review-inputs">
+            <input id="rev-name" type="text" placeholder="Your Name" required />
+            <input id="rev-role" type="text" placeholder="Role &amp; City (e.g. UI Designer, Pune)" required />
+            <input id="rev-comment" type="text" placeholder="How has Kairo improved your focus?" required />
+            <button type="submit" class="btn btn-primary">Post Review</button>
+          </div>
+          <p id="rev-feedback" class="inline-feedback inline-feedback-light" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
 
     <!-- Interactive Native HTML5 FAQ Accordion -->
     <section id="faq" class="section">
       <div class="container faq-layout">
-        <div class="faq-intro">
+        <div class="faq-intro reveal">
           <span class="eyebrow">Common Questions</span>
           <h2>Everything you might want to know before ordering</h2>
           <p>
-            Can&rsquo;t find the answer you need? Reach out to our studio specialists via the contact
-            section below.
+            Can&rsquo;t find the answer you need? Message Shaik Mohammad directly in the Studio &amp;
+            Contact section below.
           </p>
         </div>
 
-        <div class="faq-list">
+        <div class="faq-list reveal">
           <details class="faq-item" open>
             <summary>How much noise does Kairo actually block?</summary>
             <p>
@@ -533,35 +749,134 @@
       </div>
     </section>
 
-    <!-- Call to Action Section -->
-    <section id="cta" class="section section-alt">
+    <!-- Creator Profile & Direct Contact Studio Section -->
+    <section id="contact" class="section section-alt">
       <div class="container">
-        <div class="cta-box">
-          <div class="cta-copy">
-            <span class="eyebrow">Spring 2027 Batch</span>
-            <h2>Reserve your Kairo workspace today</h2>
-            <p>
-              Lock in launch pricing with complimentary delivery and a 30-day trial. Enter your
-              email to receive the interactive sizing guide and batch slot notification.
+        <div class="section-header reveal">
+          <span class="eyebrow">Creator &amp; Studio Contact</span>
+          <h2>Designed &amp; engineered by Shaik Mohammad</h2>
+          <p>
+            Have questions about custom studio deployments, pricing, or web architecture? Reach out
+            directly or send an inquiry below.
+          </p>
+        </div>
+
+        <div class="creator-contact-grid reveal">
+          <!-- Creator Profile Card -->
+          <article class="creator-card">
+            <div class="creator-top">
+              <img src="profile.jpg" alt="Shaik Mohammad" class="creator-photo" />
+              <div class="creator-meta">
+                <span class="edition-tag">Project Lead · OIB/D2/IP6396</span>
+                <h3>Shaik Mohammad</h3>
+                <p>Web Developer &amp; Product UI Designer</p>
+              </div>
+            </div>
+
+            <p class="creator-bio">
+              Building clean, accessible, full-stack web experiences for the Oasis Infobyte
+              fellowship — combining architectural aesthetics with responsive UI and Node.js backend
+              APIs.
             </p>
-          </div>
-          <form class="cta-form" action="#cta" method="get">
-            <label for="reserve-email" class="sr-only">Email address</label>
-            <input
-              id="reserve-email"
-              type="email"
-              required
-              placeholder="Enter your work or personal email"
-            />
-            <button type="submit" class="btn btn-primary">Claim Early Access</button>
+
+            <div class="creator-links-list">
+              <div class="creator-detail-row">
+                <span class="spec-label">Email</span>
+                <div class="copy-row">
+                  <a id="creator-email" href="mailto:mohammadshaik5810@gmail.com">mohammadshaik5810@gmail.com</a>
+                  <button type="button" id="copy-creator-email" class="copy-pill">Copy</button>
+                </div>
+              </div>
+
+              <div class="creator-detail-row">
+                <span class="spec-label">Phone</span>
+                <a href="tel:6302674184">+91 6302674184</a>
+              </div>
+            </div>
+
+            <div class="creator-social-row">
+              <a
+                href="https://github.com/Mohammadshaik07"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-btn"
+              >
+                GitHub Profile &rarr;
+              </a>
+              <a
+                href="https://www.linkedin.com/in/shaik-mohammad-3bb760307"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-btn"
+              >
+                LinkedIn &rarr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Direct Contact Form -->
+          <form id="contact-form" class="booking-form" novalidate>
+            <h3>Send a Studio Inquiry</h3>
+            <p class="form-sub">Messages are saved directly to the Kairo backend with a tracking ID.</p>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="contact-name">Your Name</label>
+                <input id="contact-name" type="text" placeholder="e.g. Ayesha Khan" required />
+              </div>
+              <div class="field">
+                <label for="contact-email">Your Email</label>
+                <input id="contact-email" type="email" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contact-topic">Inquiry Topic</label>
+              <select id="contact-topic">
+                <option value="Custom Studio Order">Custom Studio Order</option>
+                <option value="Home Trial &amp; Sizing">Home Trial &amp; Sizing</option>
+                <option value="Team / Bulk Pricing">Team / Bulk Pricing</option>
+                <option value="Collaboration with Shaik Mohammad">Collaboration with Shaik Mohammad</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="contact-message">Message</label>
+              <textarea
+                id="contact-message"
+                rows="4"
+                placeholder="Tell us about your room dimensions, team size, or question..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+            <p id="contact-feedback" class="inline-feedback" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Reservation Receipt Modal -->
+  <div id="receipt-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="receipt-title">
+      <div class="modal-head">
+        <span class="edition-tag">Reservation Confirmed</span>
+        <button type="button" id="receipt-close" class="modal-close" aria-label="Close receipt">&times;</button>
+      </div>
+      <h3 id="receipt-title">Your Kairo Batch 04 slot is locked</h3>
+      <p class="modal-sub">Keep this booking reference for white-glove delivery scheduling.</p>
+      <div id="receipt-details" class="receipt-box"></div>
+      <button type="button" id="receipt-done" class="btn btn-primary btn-full">Done</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
   <!-- Footer -->
-  <footer id="contact" class="site-footer">
+  <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
         <a href="#hero" class="brand brand-light">
@@ -580,33 +895,36 @@
           <li><a href="#features">Features</a></li>
           <li><a href="#about">Engineering</a></li>
           <li><a href="#editions">Editions</a></li>
+          <li><a href="#cta">Configurator</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
 
       <div>
-        <h3>Contact</h3>
+        <h3>Creator Contact</h3>
         <ul class="footer-links">
-          <li><a href="mailto:hello@kairoworkspace.example">hello@kairoworkspace.example</a></li>
-          <li><span>+91 80 0000 1234</span></li>
-          <li><span>Indiranagar, Bengaluru 560038</span></li>
+          <li><span>Shaik Mohammad (OIB/D2/IP6396)</span></li>
+          <li><a href="mailto:mohammadshaik5810@gmail.com">mohammadshaik5810@gmail.com</a></li>
+          <li><a href="tel:6302674184">+91 6302674184</a></li>
         </ul>
       </div>
 
       <div>
-        <h3>Social</h3>
+        <h3>Connect</h3>
         <ul class="footer-links">
-          <li><a href="#contact">Instagram</a></li>
+          <li><a href="https://github.com/Mohammadshaik07" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
+          <li><a href="https://github.com/Mohammadshaik07/OIBSIP/tree/main/WebDev-L1-LandingPage" target="_blank" rel="noopener noreferrer">Project Repository</a></li>
           <li><a href="https://www.linkedin.com/in/shaik-mohammad-3bb760307" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="https://github.com/Mohammadshaik07/OIBSIP/tree/main/WebDev-L1-LandingPage" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="#contact">YouTube</a></li>
+          <li><a href="#contact">Studio Inquiry Form</a></li>
         </ul>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <p>&copy; 2026 Kairo Workspace Systems. Built for Oasis Infobyte Web Development Level 1 — Task 1.</p>
+      <p>&copy; 2026 Kairo Workspace Systems &middot; Built by Shaik Mohammad for Oasis Infobyte Web Development Level 1 — Task 1.</p>
     </div>
   </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>

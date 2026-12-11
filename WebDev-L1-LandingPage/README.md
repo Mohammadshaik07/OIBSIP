@@ -1,33 +1,47 @@
-# WebDev-L1-LandingPage — Kairo Acoustic Workspace Landing Page
+# WebDev-L1-LandingPage — Kairo Acoustic Workspace Web App
 
 **Track:** Web Development & Designing (Level 1 — Task 1)  
-**Intern:** Shaik Mohammad (`OIB/D2/IP6396`)
+**Creator:** Shaik Mohammad (`OIB/D2/IP6396`)  
+**Email:** `mohammadshaik5810@gmail.com` · **Phone:** `6302674184`  
+**GitHub:** https://github.com/Mohammadshaik07
 
-## Objective
-Build a visually polished, responsive static landing page for a product or brand using foundational HTML5 and CSS3 layout techniques without JavaScript.
+## Overview
+An interactive, full-stack web application for **Kairo**, featuring a responsive architectural landing page, live acoustic room estimator, interactive pod configurator, persistent reservation studio, live reviews board, creator profile card, and a zero-dependency Node.js REST backend.
 
 ## Tech Stack
-- **HTML5** (semantic sections, accessible navigation, inline SVG product artwork)
-- **CSS3** (CSS Grid, Flexbox, custom properties, sticky positioning, responsive media queries)
+- **Frontend:** Semantic HTML5, modern CSS3 (Grid, Flexbox, custom properties, reveal animations), Vanilla JavaScript (`app.js`) with graceful `localStorage` fallback when viewed statically
+- **Backend:** Node.js built-in HTTP server (`server.js`) with JSON file persistence (`data/store.json`) and zero external dependencies
 
-## Feature Checklist Coverage
-- [x] Sticky navigation bar with 4 navigation links (`Features`, `Our Craft`, `Reviews`, `Contact`) plus a CTA button
-- [x] Hero section with headline, subheadline, dual CTA buttons, metrics strip, and custom SVG visual
-- [x] Multiple distinct content sections (`Features`, `Our Craft`, `Reviews`, and `Reserve CTA`)
-- [x] Footer with placeholder contact and social links
-- [x] Consistent colour palette (`#FAF8F5`, `#F2EDE4`, `#1F5E4B`, `#C86D44`, `#182420`)
-- [x] Responsive layout across desktop, tablet, and mobile viewports using CSS Grid & Flexbox
-- [x] Intentional `box-sizing: border-box`, spacing, and `scroll-margin-top` with zero element overlap
-- [x] Distinct display (`Fraunces`) and body (`Plus Jakarta Sans`) typography scale
+## Key Features
+- [x] Sticky navigation bar with live backend status indicator & mobile drawer menu
+- [x] Interactive hero finish switcher (`Walnut & Pine`, `Ash & Slate`, `Oak & Clay`) synced with the configurator
+- [x] Technical specification tabs + **Live Acoustic Estimator** slider (calculates seated dB reduction)
+- [x] Interactive **Workspace Configurator & Reservation Form** (`POST /api/reservations`) with server-side pricing, Batch 04 slot tracking, and booking receipt modal
+- [x] Dynamic **Reviews Board** (`GET /api/reviews`, `POST /api/reviews`) with interactive star rating picker
+- [x] **Creator & Studio Contact** section featuring Shaik Mohammad's profile photo, email copy button, phone, GitHub, LinkedIn, and inquiry form (`POST /api/contact`)
+- [x] Sizing Guide & Batch Alerts signup (`POST /api/newsletter`)
 
-## How to Run Locally
-1. Open `index.html` directly in any modern web browser, or serve the folder with any static server (e.g., VS Code Live Server or `python -m http.server`).
-2. Resize the browser window or use DevTools device toolbar to test mobile (`375px`), tablet (`768px`), and desktop (`1280px`) layouts.
+## How to Run Locally (Full Stack)
+```powershell
+cd WebDev-L1-LandingPage
+npm start
+```
+Then open **http://localhost:3000** in your browser.
+
+To run the automated backend & static serving tests:
+```powershell
+npm test
+```
 
 ## Project Structure
 ```text
 WebDev-L1-LandingPage/
 ├── index.html
 ├── styles.css
+├── app.js
+├── server.js
+├── test-api.js
+├── package.json
+├── profile.jpg
 └── README.md
 ```
