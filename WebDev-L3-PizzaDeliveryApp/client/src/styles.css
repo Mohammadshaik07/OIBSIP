@@ -18,8 +18,10 @@
   --accent-basil: #10b981;
   --danger-red: #f87171;
 
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Syne", "Outfit", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 *,
@@ -42,9 +44,38 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 {
+h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+h2 {
   font-family: var(--font-display);
+  font-size: clamp(1.32rem, 2.1vw, 1.72rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
   line-height: 1.18;
+}
+
+h3 {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.22;
+}
+
+.display-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  background: linear-gradient(135deg, #fde68a 0%, #f59e0b 52%, #e85d3f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .container {
@@ -76,8 +107,20 @@ h1, h2, h3 {
   align-items: center;
   gap: 0.65rem;
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.brand-pulse {
+  font-family: var(--font-serif);
+  font-style: italic;
   font-weight: 700;
+  font-size: 1.12em;
+  background: linear-gradient(135deg, #fde68a, #f59e0b 55%, #e85d3f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .brand-mark {
@@ -183,10 +226,11 @@ h1, h2, h3 {
 }
 
 .eyebrow {
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   color: var(--accent-gold);
 }
 
@@ -296,20 +340,48 @@ h1, h2, h3 {
 
 .pizza-badge {
   align-self: flex-start;
-  font-size: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
   font-weight: 700;
   text-transform: uppercase;
-  padding: 0.22rem 0.6rem;
+  letter-spacing: 0.08em;
+  padding: 0.24rem 0.65rem;
   border-radius: 999px;
   background: rgba(245, 158, 11, 0.16);
   color: var(--accent-gold);
 }
 
 .pizza-price {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-family: var(--font-serif);
+  font-size: 1.42rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--accent-gold);
+}
+
+.price-highlight {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-gold);
+}
+
+code,
+.order-code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  font-weight: 600;
+}
+
+.order-code {
+  display: inline-block;
+  padding: 0.16rem 0.5rem;
+  border-radius: 7px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  color: #fde68a;
+  letter-spacing: 0.02em;
 }
 
 /* Builder */
@@ -669,8 +741,10 @@ h1, h2, h3 {
 }
 
 .mini-stat strong {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--accent-gold);
 }
 
@@ -735,8 +809,10 @@ h1, h2, h3 {
 }
 
 .kpi-card strong {
-  font-family: var(--font-display);
-  font-size: 1.85rem;
+  font-family: var(--font-serif);
+  font-size: 1.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 900px) {

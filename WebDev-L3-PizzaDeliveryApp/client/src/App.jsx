@@ -78,7 +78,9 @@ export default function App() {
         <div className="container topbar-inner">
           <div className="brand">
             <span className="brand-mark" aria-hidden="true">&#127829;</span>
-            <span>Pie Pulse Pizza</span>
+            <span className="brand-text">
+              Pie <span className="brand-pulse">Pulse</span> Pizza
+            </span>
           </div>
 
           <div className="nav-right">

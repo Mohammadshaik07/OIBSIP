@@ -187,7 +187,7 @@ export default function AdminDashboard({ token, sseEvent }) {
               <article key={ord._id} className="order-card">
                 <div className="order-head">
                   <div>
-                    <strong>{ord.orderNumber}</strong> &middot; {ord.customerName} ({ord.customerEmail})
+                    <span className="order-code">{ord.orderNumber}</span> &middot; {ord.customerName} ({ord.customerEmail})
                     <div className="muted" style={{ fontSize: "0.84rem", marginTop: "0.2rem" }}>
                       <strong>{ord.pizzaTitle}</strong> (&times;{ord.quantity}) &middot; &#8377;{ord.totalAmount}
                     </div>

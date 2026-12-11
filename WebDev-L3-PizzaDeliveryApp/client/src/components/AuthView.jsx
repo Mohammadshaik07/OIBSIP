@@ -176,9 +176,15 @@ export default function AuthView({ portalMode, onAuthSuccess, onSwitchPortal }) 
         </div>
 
         <h1>
-          {isAdminPortal
-            ? "Pie Pulse Kitchen & Inventory Control"
-            : "Wood-Fired Artisan Pizza, Crafted Your Way"}
+          {isAdminPortal ? (
+            <>
+              Pie Pulse <span className="display-italic">Kitchen</span> &amp; Inventory Control
+            </>
+          ) : (
+            <>
+              Wood-Fired <span className="display-italic">Artisan Pizza</span>, Crafted Your Way
+            </>
+          )}
         </h1>
 
         <p className="muted">

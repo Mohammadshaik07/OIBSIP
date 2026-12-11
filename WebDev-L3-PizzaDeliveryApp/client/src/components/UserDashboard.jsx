@@ -224,7 +224,9 @@ export default function UserDashboard({ token, user, sseEvent }) {
       <section className="welcome-banner">
         <div>
           <span className="eyebrow">Pie Pulse Kitchen · Customer Studio</span>
-          <h1>Welcome back, {user.name}</h1>
+          <h1>
+            Welcome back, <span className="display-italic">{user.name}</span>
+          </h1>
           <p className="muted">
             Choose a chef-crafted signature pie or build your own 4-step wood-fired pizza below.
           </p>
@@ -537,7 +539,7 @@ export default function UserDashboard({ token, user, sseEvent }) {
 
             <div className="summary-row" style={{ borderBottom: "none", fontSize: "1.05rem" }}>
               <strong>Total Payable</strong>
-              <strong style={{ color: "#f59e0b" }}>&#8377;{totalPrice}</strong>
+              <strong className="price-highlight">&#8377;{totalPrice}</strong>
             </div>
 
             <button type="submit" className="btn btn-primary btn-full">
@@ -576,7 +578,7 @@ export default function UserDashboard({ token, user, sseEvent }) {
                 <article key={ord._id} className="order-card">
                   <div className="order-head">
                     <div>
-                      <strong>{ord.orderNumber}</strong> &middot; {ord.pizzaTitle} (&times;{ord.quantity})
+                      <span className="order-code">{ord.orderNumber}</span> &middot; {ord.pizzaTitle} (&times;{ord.quantity})
                       <div className="muted" style={{ fontSize: "0.82rem" }}>
                         {ord.customization.base?.name} · {ord.customization.sauce?.name} · {ord.customization.cheese?.name}
                         {ord.customization.vegetables?.length
@@ -584,7 +586,7 @@ export default function UserDashboard({ token, user, sseEvent }) {
                           : ""}
                       </div>
                     </div>
-                    <strong style={{ color: "#f59e0b" }}>&#8377;{ord.totalAmount}</strong>
+                    <strong className="price-highlight">&#8377;{ord.totalAmount}</strong>
                   </div>
 
                   <div className="tracker-steps">
@@ -615,7 +617,9 @@ export default function UserDashboard({ token, user, sseEvent }) {
                 <div style={{ fontSize: "0.75rem", opacity: 0.85 }}>RAZORPAY TEST MODE</div>
                 <strong>Pie Pulse Pizza</strong>
               </div>
-              <span>{rzpSession.razorpayOrderId}</span>
+              <span className="order-code" style={{ background: "rgba(255,255,255,0.16)", color: "#fff", borderColor: "rgba(255,255,255,0.28)" }}>
+                {rzpSession.razorpayOrderId}
+              </span>
             </div>
             <div className="rzp-body">
               <div>
