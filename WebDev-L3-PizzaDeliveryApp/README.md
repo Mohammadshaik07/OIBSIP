@@ -1,4 +1,4 @@
-# WebDev-L3-PizzaDeliveryApp — CrustCraft Full-Stack Pizza Platform
+# WebDev-L3-PizzaDeliveryApp — Pie Pulse Pizza Full-Stack Platform
 
 **Track:** Web Development & Designing (Level 3 — Task 1)  
 **Creator:** Shaik Mohammad (`OIB/D2/IP6396`)
@@ -43,7 +43,7 @@ npm start
 Then open **http://127.0.0.1:4000** in your browser.
 
 Default demo Admin credentials (configured in `.env.example`):
-- **Email:** `admin@crustcraft.local`
+- **Email:** `admin@piepulse.local`
 - **Password:** `AdminPizza#2026`
 
 To run the automated API & end-to-end integration tests:

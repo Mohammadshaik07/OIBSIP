@@ -137,9 +137,9 @@ function createDataStore({ dataDir }) {
   }
 
   async function seedAdminAndInventory() {
-    const adminEmail = (process.env.ADMIN_EMAIL || "admin@crustcraft.local").toLowerCase();
+    const adminEmail = (process.env.ADMIN_EMAIL || "admin@piepulse.local").toLowerCase();
     const adminPassword = process.env.ADMIN_PASSWORD || "AdminPizza#2026";
-    const adminName = process.env.ADMIN_NAME || "CrustCraft Manager";
+    const adminName = process.env.ADMIN_NAME || "Pie Pulse Manager";
 
     if (usingMongo) {
       const existingAdmin = await UserModel.findOne({ email: adminEmail });

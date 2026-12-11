@@ -516,7 +516,7 @@ export default function UserDashboard({ token, user, sseEvent }) {
             <div className="rzp-header">
               <div>
                 <div style={{ fontSize: "0.75rem", opacity: 0.85 }}>RAZORPAY TEST MODE</div>
-                <strong>CrustCraft Artisan Pizza</strong>
+                <strong>Pie Pulse Pizza</strong>
               </div>
               <span>{rzpSession.razorpayOrderId}</span>
             </div>

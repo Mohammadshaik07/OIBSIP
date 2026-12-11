@@ -63,9 +63,9 @@ async function validateCustomerEmail(rawEmail) {
 
 async function createPizzaApp({ dataDir, enableCron = true } = {}) {
   const resolvedDataDir = dataDir || path.join(__dirname, "..", "data");
-  const jwtSecret = process.env.JWT_SECRET || "crustcraft_dev_jwt_secret_key";
-  const razorpaySecret = process.env.RAZORPAY_KEY_SECRET || "crustcraft_test_rzp_secret";
-  const razorpayKeyId = process.env.RAZORPAY_KEY_ID || "rzp_test_crustcraft2026";
+  const jwtSecret = process.env.JWT_SECRET || "piepulse_dev_jwt_secret_key";
+  const razorpaySecret = process.env.RAZORPAY_KEY_SECRET || "piepulse_test_rzp_secret";
+  const razorpayKeyId = process.env.RAZORPAY_KEY_ID || "rzp_test_piepulse2026";
 
   const store = createDataStore({ dataDir: resolvedDataDir });
   const dbInfo = await store.init();
@@ -106,14 +106,14 @@ async function createPizzaApp({ dataDir, enableCron = true } = {}) {
     }
 
     if (newlyAlerted.length > 0) {
-      const adminEmail = (process.env.ADMIN_EMAIL || "admin@crustcraft.local").toLowerCase();
+      const adminEmail = (process.env.ADMIN_EMAIL || "admin@piepulse.local").toLowerCase();
       const summaryLines = newlyAlerted
         .map((i) => `• ${i.name} (${i.category}): ${i.stock} units remaining (threshold < ${threshold})`)
         .join("\n");
 
       const alertEmail = await dispatchEmail(store, {
         to: adminEmail,
-        subject: `[CrustCraft Alert] ${newlyAlerted.length} Inventory Item(s) Below ${threshold} Units`,
+        subject: `[Pie Pulse Alert] ${newlyAlerted.length} Inventory Item(s) Below ${threshold} Units`,
         category: "low_stock",
         text: `Automated Inventory Watchdog Alert:\n\n${summaryLines}\n\nPlease restock these ingredients from the Admin Inventory Dashboard.`,
       });
@@ -217,7 +217,7 @@ async function createPizzaApp({ dataDir, enableCron = true } = {}) {
     const verifyUrl = `/verify-email?token=${verificationToken}`;
     const mail = await dispatchEmail(store, {
       to: user.email,
-      subject: "Verify your CrustCraft Pizza account",
+      subject: "Verify your Pie Pulse Pizza account",
       category: "verification",
       text: `Welcome ${user.name}! Click the verification link to activate your account: ${verifyUrl}`,
       actionUrl: verifyUrl,
@@ -295,7 +295,7 @@ async function createPizzaApp({ dataDir, enableCron = true } = {}) {
     const resetUrl = `/reset-password?token=${resetToken}`;
     await dispatchEmail(store, {
       to: user.email,
-      subject: "Reset your CrustCraft password",
+      subject: "Reset your Pie Pulse Pizza password",
       category: "password_reset",
       text: `Use this link to reset your password (valid for 30 minutes): ${resetUrl}`,
       actionUrl: resetUrl,
@@ -701,14 +701,14 @@ async function startServer() {
   const ctx = await createPizzaApp();
   const server = ctx.app.listen(port, "127.0.0.1", () => {
     const addr = server.address();
-    console.log(`CrustCraft Pizza Delivery running at http://127.0.0.1:${addr.port}/`);
+    console.log(`Pie Pulse Pizza running at http://127.0.0.1:${addr.port}/`);
   });
 
   server.on("error", (err) => {
     if (err.code === "EADDRINUSE") {
       const fallback = ctx.app.listen(0, "127.0.0.1", () => {
         const addr = fallback.address();
-        console.log(`CrustCraft Pizza Delivery running at http://127.0.0.1:${addr.port}/`);
+        console.log(`Pie Pulse Pizza running at http://127.0.0.1:${addr.port}/`);
       });
     } else {
       throw err;

@@ -4,7 +4,7 @@ import AuthView from "./components/AuthView.jsx";
 import UserDashboard from "./components/UserDashboard.jsx";
 import AdminDashboard from "./components/AdminDashboard.jsx";
 
-const TOKEN_KEY = "crustcraft_jwt_token_v1";
+const TOKEN_KEY = "piepulse_jwt_token_v1";
 
 export default function App() {
   const [token, setToken] = useState(() => localStorage.getItem(TOKEN_KEY) || "");
@@ -78,7 +78,7 @@ export default function App() {
         <div className="container topbar-inner">
           <div className="brand">
             <span className="brand-mark" aria-hidden="true">&#127829;</span>
-            <span>CrustCraft Pizza</span>
+            <span>Pie Pulse Pizza</span>
           </div>
 
           <div className="nav-right">

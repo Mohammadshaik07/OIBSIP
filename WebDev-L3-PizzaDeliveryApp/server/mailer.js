@@ -18,7 +18,7 @@ function createTransporter() {
 
 async function dispatchEmail(store, { to, subject, text, html, category = "system", actionUrl = "" }) {
   const transporter = createTransporter();
-  const from = process.env.SMTP_FROM || '"CrustCraft Kitchen" <no-reply@crustcraft.local>';
+  const from = process.env.SMTP_FROM || '"Pie Pulse Kitchen" <no-reply@piepulse.local>';
 
   await transporter.sendMail({
     from,

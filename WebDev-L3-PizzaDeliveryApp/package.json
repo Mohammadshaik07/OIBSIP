@@ -1,5 +1,5 @@
 {
-  "name": "crustcraft-pizza-delivery",
+  "name": "pie-pulse-pizza-delivery",
   "version": "1.0.0",
   "description": "Oasis Infobyte Web Development Level 3 — Full-Stack Pizza Delivery & Inventory Platform",
   "main": "server/index.js",

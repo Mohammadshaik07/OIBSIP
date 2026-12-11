@@ -5,7 +5,7 @@ const path = require("path");
 const { createPizzaApp } = require("./index");
 
 async function runTests() {
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "crustcraft-test-"));
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "piepulse-test-"));
   const ctx = await createPizzaApp({ dataDir: tempDir, enableCron: false });
 
   const server = ctx.app.listen(0, "127.0.0.1");
@@ -161,7 +161,7 @@ async function runTests() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        email: process.env.ADMIN_EMAIL || "admin@crustcraft.local",
+        email: process.env.ADMIN_EMAIL || "admin@piepulse.local",
         password: process.env.ADMIN_PASSWORD || "AdminPizza#2026",
       }),
     });
@@ -199,7 +199,7 @@ async function runTests() {
     assert.strictEqual(restockRes.status, 200);
     assert.strictEqual((await restockRes.json()).item.stock, 45);
 
-    console.log("All CrustCraft Level 3 backend API & workflow tests passed!");
+    console.log("All Pie Pulse Pizza Level 3 backend API & workflow tests passed!");
   } finally {
     await ctx.stop();
     await new Promise((resolve) => server.close(resolve));

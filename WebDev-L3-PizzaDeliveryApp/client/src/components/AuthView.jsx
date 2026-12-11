@@ -47,7 +47,7 @@ export default function AuthView({ portalMode, onAuthSuccess, onSwitchPortal }) 
       });
       setFeedback({ text: data.message, error: false });
       setDevInboxMsg({
-        subject: "Verify your CrustCraft Pizza account",
+        subject: "Verify your Pie Pulse Pizza account",
         token: data.verificationToken,
         type: "verify",
       });
@@ -89,7 +89,7 @@ export default function AuthView({ portalMode, onAuthSuccess, onSwitchPortal }) 
       if (data.resetToken) {
         setTokenInput(data.resetToken);
         setDevInboxMsg({
-          subject: "Reset your CrustCraft password",
+          subject: "Reset your Pie Pulse Pizza password",
           token: data.resetToken,
           type: "reset",
         });
@@ -164,7 +164,7 @@ export default function AuthView({ portalMode, onAuthSuccess, onSwitchPortal }) 
           <div className="inbox-card">
             <strong style={{ fontSize: "0.86rem" }}>Demo Admin Credentials</strong>
             <span className="muted" style={{ fontSize: "0.82rem" }}>
-              Email: <code>admin@crustcraft.local</code> &middot; Password: <code>AdminPizza#2026</code>
+              Email: <code>admin@piepulse.local</code> &middot; Password: <code>AdminPizza#2026</code>
             </span>
           </div>
         )}
