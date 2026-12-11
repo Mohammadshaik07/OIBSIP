@@ -736,3 +736,39 @@ section { scroll-margin-top: 72px; }
   .projects-grid { grid-template-columns: 1fr; }
   .contact-card { padding: 1.5rem; }
 }
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-indigo));
+  z-index: 250;
+  pointer-events: none;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  z-index: 180;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--accent-blue);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.35);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.back-to-top:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-blue);
+}
+
+.back-to-top[hidden] { display: none; }

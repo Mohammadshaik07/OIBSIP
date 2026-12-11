@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 480" role="img" aria-label="Illustrated portrait of Dr. A. P. J. Abdul Kalam">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f1c2e" />
+      <stop offset="60%" stop-color="#1b3252" />
+      <stop offset="100%" stop-color="#2a476e" />
+    </linearGradient>
+    <linearGradient id="goldArc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d49b42" stop-opacity="0.2" />
+      <stop offset="50%" stop-color="#f3c677" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#d49b42" stop-opacity="0.2" />
+    </linearGradient>
+    <linearGradient id="suitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1d2b3f" />
+      <stop offset="100%" stop-color="#0c1522" />
+    </linearGradient>
+  </defs>
+
+  <rect width="420" height="480" rx="26" fill="url(#skyGrad)" />
+
+  <!-- Subtle stars & orbital trajectory -->
+  <g fill="#f3c677" opacity="0.65">
+    <circle cx="62" cy="68" r="2.2" />
+    <circle cx="352" cy="84" r="2.5" />
+    <circle cx="318" cy="146" r="1.6" />
+    <circle cx="88" cy="176" r="1.8" />
+    <circle cx="366" cy="212" r="2" />
+  </g>
+  <path d="M28 310 Q 210 55 392 140" fill="none" stroke="url(#goldArc)" stroke-width="2" stroke-dasharray="6 6" />
+
+  <!-- Halo ring -->
+  <circle cx="210" cy="204" r="118" fill="none" stroke="#f3c677" stroke-width="1.5" opacity="0.32" />
+
+  <!-- Bandhgala jacket & shoulders -->
+  <path d="M68 480 C 78 362, 126 322, 210 322 C 294 322, 342 362, 352 480 Z" fill="url(#suitGrad)" />
+  <path d="M174 324 L210 368 L246 324 Z" fill="#f8fafc" opacity="0.92" />
+  <rect x="206" y="360" width="8" height="120" fill="#0f172a" />
+
+  <!-- Neck & Head -->
+  <rect x="184" y="276" width="52" height="58" rx="18" fill="#c98b63" />
+  <ellipse cx="210" cy="210" rx="64" ry="76" fill="#d79971" />
+
+  <!-- Signature Silver Hair -->
+  <path
+    d="M140 202 C 136 144, 166 112, 210 112 C 254 112, 284 144, 280 202 C 272 168, 250 152, 210 152 C 170 152, 148 168, 140 202 Z"
+    fill="#e2e8f0"
+  />
+  <path
+    d="M142 198 C 132 216, 134 242, 148 254 C 148 228, 152 210, 158 194 Z"
+    fill="#cbd5e1"
+  />
+  <path
+    d="M278 198 C 288 216, 286 242, 272 254 C 272 228, 268 210, 262 194 Z"
+    fill="#cbd5e1"
+  />
+
+  <!-- Facial features (warm expression) -->
+  <g stroke="#291d17" stroke-linecap="round" fill="none">
+    <path d="M172 194 Q 184 188 196 194" stroke-width="3.2" />
+    <path d="M224 194 Q 236 188 248 194" stroke-width="3.2" />
+  </g>
+  <circle cx="184" cy="206" r="4.5" fill="#1e293b" />
+  <circle cx="236" cy="206" r="4.5" fill="#1e293b" />
+  <path d="M210 205 L205 228 L215 230" fill="none" stroke="#a86d49" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M188 248 Q 210 264 232 248" fill="none" stroke="#6d3b26" stroke-width="3.2" stroke-linecap="round" />
+
+  <!-- Miniature SLV rocket accent -->
+  <g transform="translate(332, 92) rotate(22)">
+    <path d="M0 -24 L7 -6 L7 18 L-7 18 L-7 -6 Z" fill="#f8fafc" />
+    <path d="M-7 12 L-13 22 L-7 18 Z" fill="#d49b42" />
+    <path d="M7 12 L13 22 L7 18 Z" fill="#d49b42" />
+    <circle cx="0" cy="2" r="2.5" fill="#1b3252" />
+  </g>
+
+  <!-- Caption banner -->
+  <rect x="44" y="416" width="332" height="40" rx="20" fill="#0b1422" opacity="0.88" stroke="#f3c677" stroke-opacity="0.35" />
+  <text
+    x="210"
+    y="441"
+    text-anchor="middle"
+    fill="#f8fafc"
+    font-family="Georgia, serif"
+    font-size="15"
+    letter-spacing="1.2"
+  >
+    DR. A. P. J. ABDUL KALAM · 1931–2015
+  </text>
+</svg>

@@ -138,6 +138,17 @@
             <span>100&deg;</span>
             <span>200&deg;C</span>
           </div>
+          <label for="temp-slider" class="sr-only">Interactive temperature slider in Celsius</label>
+          <input
+            id="temp-slider"
+            class="temp-slider"
+            type="range"
+            min="-273"
+            max="200"
+            value="22"
+            step="1"
+          />
+          <p id="ref-delta" class="ref-delta">Drag slider or type above to compare against water freezing &amp; boiling points.</p>
         </div>
 
         <!-- Result Tiles -->

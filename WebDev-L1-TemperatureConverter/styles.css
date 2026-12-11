@@ -403,6 +403,19 @@ h1 {
   color: var(--text-muted);
 }
 
+.temp-slider {
+  width: 100%;
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+  margin-top: 0.25rem;
+}
+
+.ref-delta {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
 /* Results Grid */
 .results-grid {
   display: grid;

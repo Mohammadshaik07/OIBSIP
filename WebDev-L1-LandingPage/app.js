@@ -706,8 +706,30 @@
     });
   }
 
+  // Scroll progress & Back-to-Top button
+  const scrollBar = document.getElementById("scroll-progress");
+  const backToTopBtn = document.getElementById("back-to-top");
+
+  function handleScrollUI() {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (scrollBar && docHeight > 0) {
+      scrollBar.style.width = `${Math.min(100, (window.scrollY / docHeight) * 100)}%`;
+    }
+    if (backToTopBtn) {
+      backToTopBtn.hidden = window.scrollY < 480;
+    }
+  }
+
+  window.addEventListener("scroll", handleScrollUI, { passive: true });
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
   // Initialize app
   async function init() {
+    handleScrollUI();
     renderConfigurator();
     await detectBackend();
     await Promise.all([loadReservations(), loadReviews()]);

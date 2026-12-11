@@ -34,6 +34,8 @@
   const clearHistoryBtn = document.getElementById("clear-history-btn");
   const unitRadios = document.querySelectorAll('input[name="fromUnit"]');
   const presetChips = document.querySelectorAll(".preset-chip");
+  const tempSlider = document.getElementById("temp-slider");
+  const refDelta = document.getElementById("ref-delta");
 
   const conversionHistory = [];
 
@@ -138,6 +140,7 @@
       const pct = ((clamped + 273.15) / 473.15) * 100;
       gaugeMarker.style.left = `${pct.toFixed(1)}%`;
       gaugeMarker.classList.add("is-visible");
+      if (tempSlider) tempSlider.value = String(Math.round(clamped));
     }
 
     if (gaugeCaption) {
@@ -145,6 +148,14 @@
       else if (Math.abs(celsius - 37) < 0.5) gaugeCaption.textContent = "Normal human body temp";
       else if (Math.abs(celsius - 100) < 0.01) gaugeCaption.textContent = "Water boiling point";
       else gaugeCaption.textContent = `${formatNumber(celsius)} °C on thermal scale`;
+    }
+
+    if (refDelta) {
+      const diffFreeze = formatNumber(Math.abs(celsius));
+      const freezeDir = celsius >= 0 ? "above" : "below";
+      const diffBoil = formatNumber(Math.abs(100 - celsius));
+      const boilDir = celsius >= 100 ? "above" : "below";
+      refDelta.textContent = `${diffFreeze} °C ${freezeDir} freezing (0 °C) · ${diffBoil} °C ${boilDir} boiling (100 °C)`;
     }
   }
 
@@ -249,6 +260,9 @@
       document.body.removeAttribute("data-temp-state");
     }
     if (gaugeCaption) gaugeCaption.textContent = "Thermal Spectrum";
+    if (refDelta) {
+      refDelta.textContent = "Drag slider or type above to compare against water freezing & boiling points.";
+    }
     if (formulaText) {
       formulaText.textContent = "Converted values and exact step-by-step equations will appear here.";
     }
@@ -355,6 +369,14 @@
     });
   }
 
+  if (tempSlider) {
+    tempSlider.addEventListener("input", () => {
+      setFromUnit("C");
+      tempInput.value = tempSlider.value;
+      handleConversion(null, false);
+    });
+  }
+
   form.addEventListener("submit", (e) => handleConversion(e, true));
 
   resetBtn.addEventListener("click", () => {
@@ -364,5 +386,11 @@
     setErrorState("");
     renderPlaceholder();
     tempInput.focus();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      resetBtn.click();
+    }
   });
 })();

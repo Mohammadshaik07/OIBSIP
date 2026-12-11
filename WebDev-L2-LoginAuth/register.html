@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaultAuth Pro — Register Authorized Email</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="register">
+  <main class="auth-shell auth-shell-wide">
+    <section class="auth-card" aria-labelledby="register-title">
+      <div class="auth-brand">
+        <span class="brand-badge">OIBSIP · Level 2 Task 4 · Authorized Signup</span>
+        <h1 id="register-title">Create Verified Account</h1>
+        <p class="subtitle">
+          Strict email authenticity enforced: disposable, fake, and dummy addresses are rejected.
+        </p>
+      </div>
+
+      <div class="policy-banner">
+        <strong>Authorized Email Policy:</strong> Use a real personal or institutional email
+        (e.g. <code>@gmail.com</code>, <code>@outlook.com</code>, <code>@yahoo.com</code>,
+        <code>.edu</code>, <code>.ac.in</code>, or domain with live MX records).
+      </div>
+
+      <!-- Step 1: Registration Form -->
+      <form id="register-form" class="auth-form" novalidate>
+        <div class="field-group">
+          <label for="reg-fullname">Full Name (Optional)</label>
+          <input
+            id="reg-fullname"
+            name="fullName"
+            type="text"
+            placeholder="Enter your full name"
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="reg-email">Original Email ID <span class="req">*</span></label>
+          <input
+            id="reg-email"
+            name="email"
+            type="email"
+            placeholder="Enter your original email address"
+            autocomplete="email"
+            required
+          />
+          <p id="email-live-status" class="email-status" aria-live="polite"></p>
+        </div>
+
+        <div class="two-col-fields">
+          <div class="field-group">
+            <label for="reg-password">Password <span class="req">*</span></label>
+            <div class="password-wrap">
+              <input
+                id="reg-password"
+                name="password"
+                type="password"
+                placeholder="8+ chars &amp; 1 number"
+                autocomplete="new-password"
+                required
+              />
+              <button type="button" class="toggle-pw" data-target="reg-password" aria-label="Show password">
+                Show
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="reg-confirm">Confirm Password <span class="req">*</span></label>
+            <div class="password-wrap">
+              <input
+                id="reg-confirm"
+                name="confirmPassword"
+                type="password"
+                placeholder="Re-enter password"
+                autocomplete="new-password"
+                required
+              />
+              <button type="button" class="toggle-pw" data-target="reg-confirm" aria-label="Show password">
+                Show
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="strength-meter" aria-label="Password strength">
+          <div class="strength-track"><span id="strength-bar"></span></div>
+          <span id="strength-label" class="strength-text">Enter a password</span>
+        </div>
+
+        <ul class="pw-rules" aria-label="Password requirements">
+          <li id="rule-length" class="rule-item">At least 8 characters</li>
+          <li id="rule-number" class="rule-item">Contains at least 1 number (0–9)</li>
+        </ul>
+
+        <p id="register-feedback" class="feedback-msg" role="alert" aria-live="polite"></p>
+
+        <button type="submit" id="register-btn" class="btn btn-primary btn-full">
+          Register &amp; Verify Email
+        </button>
+      </form>
+
+      <!-- Step 2: 6-Digit Email OTP Verification -->
+      <div id="otp-step" class="otp-panel" hidden>
+        <div class="otp-inbox-preview">
+          <span class="brand-badge badge-verified">Verification Code Sent</span>
+          <p class="subtitle">
+            Confirming authorized email <strong id="otp-target-email"></strong>.
+          </p>
+          <div class="otp-code-box">
+            <span>Demo Inbox OTP:</span>
+            <strong id="otp-demo-code">000000</strong>
+          </div>
+        </div>
+
+        <form id="otp-form" class="auth-form" novalidate>
+          <div class="field-group">
+            <label for="otp-code">Enter 6-Digit Verification Code</label>
+            <input
+              id="otp-code"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="e.g. 482910"
+              required
+            />
+          </div>
+          <p id="otp-feedback" class="feedback-msg" role="alert" aria-live="polite"></p>
+          <button type="submit" id="verify-otp-btn" class="btn btn-primary btn-full">
+            Verify &amp; Activate Account
+          </button>
+          <div class="row-between">
+            <button type="button" id="back-to-register" class="inline-link-btn">&larr; Edit Details</button>
+            <button type="button" id="resend-otp-btn" class="inline-link-btn">Resend OTP</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="auth-footer">
+        <p>Already verified? <a href="index.html">Sign in here</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

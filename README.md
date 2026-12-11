@@ -2,15 +2,25 @@
 
 **Intern:** Shaik Mohammad  
 **Reference ID:** `OIB/D2/IP6396`  
-**Track:** Web Development & Designing (Level 1)
+**Track:** Web Development & Designing (Level 1 & Level 2)  
+**GitHub:** https://github.com/Mohammadshaik07 · **LinkedIn:** https://www.linkedin.com/in/shaik-mohammad-3bb760307
 
 ## Completed Projects
 
+### Level 1
 | Task | Folder | Tech Stack | Description |
 | :--- | :--- | :--- | :--- |
-| Level 1 — Task 1 | [`WebDev-L1-LandingPage`](./WebDev-L1-LandingPage/) | HTML5, CSS3 | Responsive static landing page for **Kairo** acoustic workspaces |
-| Level 1 — Task 2 | [`WebDev-L1-PersonalPortfolio`](./WebDev-L1-PersonalPortfolio/) | HTML5, CSS3 | Personal portfolio & digital résumé with smooth navigation |
-| Level 1 — Task 3 | [`WebDev-L1-TemperatureConverter`](./WebDev-L1-TemperatureConverter/) | HTML5, CSS3, Vanilla JS | Interactive Celsius/Fahrenheit/Kelvin converter with validation & absolute-zero checks |
+| Level 1 — Task 1 | [`WebDev-L1-LandingPage`](./WebDev-L1-LandingPage/) | HTML5, CSS3, Vanilla JS, Node.js | **Kairo** acoustic workspace landing page with configurator & REST API |
+| Level 1 — Task 2 | [`WebDev-L1-PersonalPortfolio`](./WebDev-L1-PersonalPortfolio/) | HTML5, CSS3, Vanilla JS | Personal portfolio & digital résumé with theme toggle, filters, and modal |
+| Level 1 — Task 3 | [`WebDev-L1-TemperatureConverter`](./WebDev-L1-TemperatureConverter/) | HTML5, CSS3, Vanilla JS | Interactive Celsius/Fahrenheit/Kelvin converter with thermal gauge & validation |
+
+### Level 2
+| Task | Folder | Tech Stack | Description |
+| :--- | :--- | :--- | :--- |
+| Level 2 — Task 1 | [`WebDev-L2-Calculator`](./WebDev-L2-Calculator/) | HTML5, CSS3, Vanilla JS | CSS Grid calculator with precedence parser (no `eval`), division-by-zero check, & history |
+| Level 2 — Task 2 | [`WebDev-L2-TributePage`](./WebDev-L2-TributePage/) | HTML5, CSS3, Vanilla JS | Editorial tribute to Dr. A. P. J. Abdul Kalam with era timeline & quote switcher |
+| Level 2 — Task 3 | [`WebDev-L2-ToDoApp`](./WebDev-L2-ToDoApp/) | HTML5, CSS3, Vanilla JS | Pending/Completed task manager with inline edit, timestamps, & `localStorage` |
+| Level 2 — Task 4 | [`WebDev-L2-LoginAuth`](./WebDev-L2-LoginAuth/) | HTML5, CSS3, Vanilla JS | Multi-page auth system with SHA-256 hashing, duplicate checks, & protected dashboard |
 
 ## Submission Checklist Reminders
 1. Push this `OIBSIP` folder as the root of a public GitHub repository named **`OIBSIP`** (all caps).

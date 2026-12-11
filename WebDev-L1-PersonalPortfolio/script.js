@@ -154,4 +154,41 @@
     formFeedback.textContent = `Thanks, ${name}! Your message has been prepared for Shaik Mohammad.`;
     contactForm.reset();
   });
+
+  // 8. Scroll-Spy Active Navigation Highlight
+  const navAnchors = document.querySelectorAll(".nav-links a[href^='#']");
+  const sections = Array.from(navAnchors)
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+
+  const scrollBar = document.getElementById("scroll-progress");
+  const backToTopBtn = document.getElementById("back-to-top");
+
+  function updateActiveNav() {
+    const scrollPos = window.scrollY + 120;
+    let currentId = sections[0] ? sections[0].id : "";
+    sections.forEach((sec) => {
+      if (sec.offsetTop <= scrollPos) currentId = sec.id;
+    });
+    navAnchors.forEach((a) => {
+      a.classList.toggle("active-link", a.getAttribute("href") === `#${currentId}`);
+    });
+
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (scrollBar && docHeight > 0) {
+      scrollBar.style.width = `${Math.min(100, (window.scrollY / docHeight) * 100)}%`;
+    }
+    if (backToTopBtn) {
+      backToTopBtn.hidden = window.scrollY < 420;
+    }
+  }
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  window.addEventListener("scroll", updateActiveNav, { passive: true });
+  updateActiveNav();
 })();

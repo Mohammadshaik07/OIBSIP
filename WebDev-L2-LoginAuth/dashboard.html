@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaultAuth Pro — Protected Security Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="dashboard">
+  <main class="dash-shell" id="dashboard-root" hidden>
+    <header class="dash-header">
+      <div class="dash-user-row">
+        <div id="dash-avatar" class="avatar-circle" aria-hidden="true">VA</div>
+        <div>
+          <span class="brand-badge badge-verified">Verified Authorized Session</span>
+          <h1>Welcome, <span id="dash-name">Member</span></h1>
+          <p class="subtitle">Protected Security Center &middot; Salted SHA-256 Authenticated</p>
+        </div>
+      </div>
+      <button type="button" id="logout-btn" class="btn btn-logout">Logout</button>
+    </header>
+
+    <section class="dash-grid" aria-label="Account and Security Overview">
+      <article class="dash-card">
+        <h2>Authorized Identity</h2>
+        <dl class="info-list">
+          <div>
+            <dt>Display Name</dt>
+            <dd id="dash-displayname">—</dd>
+          </div>
+          <div>
+            <dt>Verified Email ID</dt>
+            <dd id="dash-email">—</dd>
+          </div>
+          <div>
+            <dt>Verification Method</dt>
+            <dd id="dash-auth-method">—</dd>
+          </div>
+          <div>
+            <dt>Session Started</dt>
+            <dd id="dash-login-time">—</dd>
+          </div>
+          <div>
+            <dt>Session Remaining</dt>
+            <dd id="dash-session-ttl">—</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="dash-card">
+        <h2>Cryptographic Security</h2>
+        <p class="card-desc">
+          Passwords are stretched through 50 salted SHA-256 rounds and never stored in plain text.
+          Active digest preview:
+        </p>
+        <div class="hash-box" id="dash-hash-preview">—</div>
+        <ul class="security-checklist">
+          <li>&#10003; Fake, disposable &amp; invalid email domains blocked</li>
+          <li>&#10003; 2-Step OTP verification completed at signup</li>
+          <li>&#10003; Route guard redirects direct unauthenticated access</li>
+          <li>&#10003; 5-attempt brute-force lockout protection active</li>
+        </ul>
+      </article>
+
+      <article class="dash-card">
+        <h2>Rotate Password</h2>
+        <p class="card-desc">Update your account password with a fresh random cryptographic salt.</p>
+        <form id="change-pw-form" class="auth-form" novalidate>
+          <div class="field-group">
+            <label for="cp-current">Current Password</label>
+            <input id="cp-current" type="password" placeholder="Enter current password" required />
+          </div>
+          <div class="field-group">
+            <label for="cp-new">New Password</label>
+            <input id="cp-new" type="password" placeholder="8+ chars &amp; 1 number" required />
+          </div>
+          <p id="change-pw-status" class="feedback-msg" role="status" aria-live="polite"></p>
+          <button type="submit" class="btn btn-primary">Rotate Password</button>
+        </form>
+      </article>
+
+      <article class="dash-card">
+        <div class="row-between" style="margin-bottom: 0.9rem;">
+          <h2 style="margin-bottom: 0;">Security Audit Log</h2>
+          <button type="button" id="clear-logs-btn" class="inline-link-btn">Clear Log</button>
+        </div>
+        <p class="card-desc">Recent authentication &amp; security events for your account.</p>
+        <ul id="audit-log-list" class="audit-list"></ul>
+      </article>
+
+      <article class="dash-card dash-card-wide">
+        <h2>Protected Workspace Notes</h2>
+        <p class="card-desc">Private session notes linked exclusively to your verified email ID.</p>
+        <form id="note-form" class="note-form">
+          <textarea id="dash-note-input" rows="3" placeholder="Write a private workspace note..."></textarea>
+          <div class="note-actions">
+            <button type="submit" class="btn btn-primary">Save Note</button>
+            <span id="note-status" class="note-status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

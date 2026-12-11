@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Interactive To-Do Web App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="app-card" aria-labelledby="todo-title">
+      <header class="app-header">
+        <div>
+          <span class="eyebrow">OIBSIP · Level 2 Task 3</span>
+          <h1 id="todo-title">TaskFlow Workspace</h1>
+          <p class="subtitle">Plan daily priorities, edit tasks inline, and track progress automatically in your browser.</p>
+        </div>
+
+        <div class="header-right">
+          <button type="button" id="theme-toggle" class="theme-btn" aria-label="Toggle dark or light theme">☾ Dark</button>
+          <div class="progress-widget" aria-label="Task completion progress">
+            <div class="progress-top">
+              <span>Completion</span>
+              <strong id="progress-percent">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Add Task Form -->
+      <form id="task-form" class="task-form" novalidate>
+        <div class="input-row">
+          <label for="task-input" class="sr-only">Task description</label>
+          <input
+            id="task-input"
+            type="text"
+            placeholder="What needs to get done today?"
+            maxlength="140"
+            autocomplete="off"
+          />
+          <select id="task-priority" aria-label="Task priority">
+            <option value="medium">Medium Priority</option>
+            <option value="high">High Priority</option>
+            <option value="low">Low Priority</option>
+          </select>
+          <select id="task-category" aria-label="Task category">
+            <option value="Work">Work</option>
+            <option value="Study">Study</option>
+            <option value="Personal">Personal</option>
+          </select>
+          <button type="submit" id="add-task-btn" class="btn btn-primary">Add Task</button>
+        </div>
+        <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+      </form>
+
+      <!-- Filter & Search Bar -->
+      <div class="toolbar">
+        <input
+          id="search-input"
+          type="search"
+          class="search-input"
+          placeholder="Search tasks..."
+          aria-label="Search tasks"
+        />
+        <select id="category-filter" class="category-select" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+          <option value="Work">Work</option>
+          <option value="Study">Study</option>
+          <option value="Personal">Personal</option>
+        </select>
+        <div class="filter-chips" role="group" aria-label="Filter by priority">
+          <button type="button" class="chip is-active" data-priority-filter="all">All</button>
+          <button type="button" class="chip" data-priority-filter="high">High</button>
+          <button type="button" class="chip" data-priority-filter="medium">Medium</button>
+          <button type="button" class="chip" data-priority-filter="low">Low</button>
+          <button type="button" id="seed-demo-btn" class="chip">Load Demo</button>
+          <button type="button" id="export-btn" class="chip">Export JSON</button>
+        </div>
+      </div>
+
+      <!-- Pending & Completed Lists -->
+      <div class="lists-grid">
+        <section class="list-panel" aria-labelledby="pending-heading">
+          <div class="list-header">
+            <h2 id="pending-heading">Pending Tasks</h2>
+            <span id="pending-count" class="count-badge">0 pending</span>
+          </div>
+          <ul id="pending-list" class="task-list"></ul>
+          <p id="pending-empty" class="empty-state">
+            All caught up! Add a new task above to get started.
+          </p>
+        </section>
+
+        <section class="list-panel" aria-labelledby="completed-heading">
+          <div class="list-header">
+            <h2 id="completed-heading">Completed Tasks</h2>
+            <div class="completed-meta">
+              <span id="completed-count" class="count-badge count-done">0 completed</span>
+              <button type="button" id="clear-completed-btn" class="text-btn">Clear</button>
+            </div>
+          </div>
+          <ul id="completed-list" class="task-list"></ul>
+          <p id="completed-empty" class="empty-state">
+            No completed tasks yet. Mark a pending task complete to move it here.
+          </p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="todo-toast" class="todo-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

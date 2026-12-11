@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaultAuth Pro — Authorized Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="login">
+  <main class="auth-shell">
+    <section class="auth-card" aria-labelledby="login-title">
+      <div class="auth-brand">
+        <span class="brand-badge">OIBSIP · Level 2 Task 4 · VaultAuth Pro</span>
+        <h1 id="login-title">Authorized Sign In</h1>
+        <p class="subtitle">
+          Only verified original email addresses are accepted. Fake, dummy, or disposable domains
+          are automatically blocked.
+        </p>
+      </div>
+
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="field-group">
+          <label for="login-email">Authorized Email ID <span class="req">*</span></label>
+          <input
+            id="login-email"
+            name="email"
+            type="email"
+            placeholder="e.g. yourname@gmail.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="login-password">Password <span class="req">*</span></label>
+          <div class="password-wrap">
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="toggle-pw" data-target="login-password" aria-label="Show password">
+              Show
+            </button>
+          </div>
+        </div>
+
+        <div class="row-between">
+          <label class="remember-label">
+            <input type="checkbox" id="remember-me" />
+            <span>Keep session for 7 days</span>
+          </label>
+          <button type="button" id="forgot-toggle" class="inline-link-btn">Forgot password?</button>
+        </div>
+
+        <p id="login-error" class="feedback-msg is-error" role="alert" aria-live="polite"></p>
+
+        <button type="submit" id="login-btn" class="btn btn-primary btn-full">Login</button>
+      </form>
+
+      <div class="auth-footer">
+        <p>New to VaultAuth? <a href="register.html">Register with an original email</a></p>
+        <a href="dashboard.html" class="test-guard-link">Test protected dashboard redirect &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Password Recovery Modal -->
+  <div id="reset-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+      <div class="modal-top">
+        <span class="brand-badge">Account Recovery</span>
+        <button type="button" id="reset-close" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <h2 id="reset-title">Reset Password</h2>
+      <p class="subtitle">Enter your registered authorized email address and choose a new password.</p>
+      <form id="reset-form" class="auth-form" novalidate>
+        <div class="field-group">
+          <label for="reset-email">Registered Email ID</label>
+          <input id="reset-email" type="email" placeholder="yourname@gmail.com" required />
+        </div>
+        <div class="field-group">
+          <label for="reset-new-pw">New Password</label>
+          <input id="reset-new-pw" type="password" placeholder="8+ chars &amp; at least 1 number" required />
+        </div>
+        <p id="reset-feedback" class="feedback-msg" role="alert" aria-live="polite"></p>
+        <button type="submit" class="btn btn-primary btn-full">Update Password</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

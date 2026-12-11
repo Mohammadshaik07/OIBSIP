@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Precision Calculator — Oasis Infobyte Level 2 Task 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <div class="calc-workspace">
+      <section class="calculator-card" aria-label="Calculator">
+        <header class="calc-header">
+          <div>
+            <span class="eyebrow">OIBSIP · Level 2 Task 1</span>
+            <h1>Studio Calculator</h1>
+          </div>
+          <div class="header-actions">
+            <button type="button" id="theme-toggle" class="theme-btn" aria-label="Toggle theme">☀ Light</button>
+            <span class="kbd-hint" title="Supports keyboard input">Keyboard Ready</span>
+          </div>
+        </header>
+
+        <!-- Display Screen -->
+        <div class="display-screen" aria-live="polite">
+          <div class="display-top">
+            <div id="expression-display" class="expression-line">0</div>
+            <button type="button" id="copy-result-btn" class="copy-res-btn">Copy</button>
+          </div>
+          <div id="result-display" class="result-line">0</div>
+        </div>
+
+        <!-- Quick Scientific Functions -->
+        <div class="sci-row" role="group" aria-label="Scientific quick functions">
+          <button type="button" class="key key-sci" data-action="square">x&sup2;</button>
+          <button type="button" class="key key-sci" data-action="sqrt">&radic;x</button>
+          <button type="button" class="key key-sci" data-action="reciprocal">1/x</button>
+          <button type="button" class="key key-sci" data-action="pi">&pi;</button>
+        </div>
+
+        <!-- CSS Grid Button Keypad (No inline onclick handlers) -->
+        <div class="keypad-grid" role="group" aria-label="Calculator buttons">
+          <button type="button" class="key key-util" data-action="clear">C</button>
+          <button type="button" class="key key-util" data-action="backspace" aria-label="Backspace">&#9003;</button>
+          <button type="button" class="key key-util" data-action="percent">%</button>
+          <button type="button" class="key key-op" data-operator="/" aria-label="Divide">&divide;</button>
+
+          <button type="button" class="key" data-digit="7">7</button>
+          <button type="button" class="key" data-digit="8">8</button>
+          <button type="button" class="key" data-digit="9">9</button>
+          <button type="button" class="key key-op" data-operator="*" aria-label="Multiply">&times;</button>
+
+          <button type="button" class="key" data-digit="4">4</button>
+          <button type="button" class="key" data-digit="5">5</button>
+          <button type="button" class="key" data-digit="6">6</button>
+          <button type="button" class="key key-op" data-operator="-" aria-label="Subtract">&minus;</button>
+
+          <button type="button" class="key" data-digit="1">1</button>
+          <button type="button" class="key" data-digit="2">2</button>
+          <button type="button" class="key" data-digit="3">3</button>
+          <button type="button" class="key key-op" data-operator="+" aria-label="Add">+</button>
+
+          <button type="button" class="key key-util" data-action="negate" aria-label="Toggle sign">&plusmn;</button>
+          <button type="button" class="key" data-digit="0">0</button>
+          <button type="button" class="key" data-action="decimal">.</button>
+          <button type="button" class="key key-eq" data-action="equals" aria-label="Equals">=</button>
+        </div>
+      </section>
+
+      <!-- Calculation Tape / History Panel -->
+      <aside class="history-card" aria-label="Calculation History">
+        <div class="history-header">
+          <div>
+            <h2>History Tape</h2>
+            <p>Click any past result to reuse it</p>
+          </div>
+          <button type="button" id="clear-history-btn" class="clear-history-btn">Clear</button>
+        </div>
+
+        <ul id="history-list" class="history-list">
+          <li class="history-empty">Evaluate an expression (e.g. 5 + 3 &times; 2) to log it here.</li>
+        </ul>
+
+        <div class="tips-box">
+          <strong>Shortcuts</strong>
+          <ul>
+            <li><code>Enter</code> or <code>=</code> Evaluate</li>
+            <li><code>Backspace</code> Delete last char</li>
+            <li><code>Esc</code> Clear display</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
