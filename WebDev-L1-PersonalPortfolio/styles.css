@@ -324,7 +324,24 @@ section { scroll-margin-top: 72px; }
   width: 100%;
 }
 
-.avatar-svg { width: 100%; height: auto; display: block; border-radius: 14px; }
+.avatar-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  border-radius: 14px;
+}
+
+.avatar-caption {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+}
 
 /* About */
 .about-grid {
