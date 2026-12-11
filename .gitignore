@@ -1,4 +1,6 @@
 node_modules/
 WebDev-L1-LandingPage/data/
+WebDev-L3-PizzaDeliveryApp/data/
+**/.env
 .DS_Store
 Thumbs.db

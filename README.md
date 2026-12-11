@@ -2,7 +2,7 @@
 
 **Intern:** Shaik Mohammad  
 **Reference ID:** `OIB/D2/IP6396`  
-**Track:** Web Development & Designing (Level 1 & Level 2)  
+**Track:** Web Development & Designing (Levels 1, 2 & 3)  
 **GitHub:** https://github.com/Mohammadshaik07 · **LinkedIn:** https://www.linkedin.com/in/shaik-mohammad-3bb760307
 
 ## Completed Projects
@@ -21,6 +21,11 @@
 | Level 2 — Task 2 | [`WebDev-L2-TributePage`](./WebDev-L2-TributePage/) | HTML5, CSS3, Vanilla JS | Editorial tribute to Dr. A. P. J. Abdul Kalam with era timeline & quote switcher |
 | Level 2 — Task 3 | [`WebDev-L2-ToDoApp`](./WebDev-L2-ToDoApp/) | HTML5, CSS3, Vanilla JS | Pending/Completed task manager with inline edit, timestamps, & `localStorage` |
 | Level 2 — Task 4 | [`WebDev-L2-LoginAuth`](./WebDev-L2-LoginAuth/) | HTML5, CSS3, Vanilla JS | Multi-page auth system with SHA-256 hashing, duplicate checks, & protected dashboard |
+
+### Level 3
+| Task | Folder | Tech Stack | Description |
+| :--- | :--- | :--- | :--- |
+| Level 3 — Task 1 | [`WebDev-L3-PizzaDeliveryApp`](./WebDev-L3-PizzaDeliveryApp/) | React 18, Vite, Node.js, Express, MongoDB/Mongoose, Razorpay (Test), `node-cron`, `nodemailer` | Full-stack pizza ordering & kitchen inventory platform with SSE real-time tracking |
 
 ## Submission Checklist Reminders
 1. Push this `OIBSIP` folder as the root of a public GitHub repository named **`OIBSIP`** (all caps).
