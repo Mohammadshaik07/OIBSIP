@@ -4,6 +4,7 @@ import { apiRequest } from "../api";
 const ORDER_STATUSES = ["Order Received", "In Kitchen", "Sent to Delivery"];
 const INV_TABS = [
   { id: "all", label: "All Items" },
+  { id: "low", label: "Low Stock Only" },
   { id: "base", label: "Bases" },
   { id: "sauce", label: "Sauces" },
   { id: "cheese", label: "Cheeses" },
@@ -79,8 +80,9 @@ export default function AdminDashboard({ token, sseEvent }) {
 
   const filteredInventory = useMemo(() => {
     if (invCategory === "all") return inventory;
+    if (invCategory === "low") return inventory.filter((item) => item.stock < threshold);
     return inventory.filter((item) => item.category === invCategory);
-  }, [inventory, invCategory]);
+  }, [inventory, invCategory, threshold]);
 
   async function handleStockUpdate(code, nextStock) {
     setErrorMsg("");
@@ -278,6 +280,7 @@ export default function AdminDashboard({ token, sseEvent }) {
         <div className="inv-grid">
           {filteredInventory.map((item) => {
             const isLow = item.stock < threshold;
+            const healthPct = Math.min(100, Math.round((item.stock / Math.max(40, threshold * 2.5)) * 100));
             return (
               <article key={item.code} className={`inv-card ${isLow ? "is-low" : ""}`}>
                 <div className="option-top">
@@ -286,6 +289,12 @@ export default function AdminDashboard({ token, sseEvent }) {
                 </div>
                 <div className={`stock-tag ${isLow ? "is-low" : ""}`}>
                   {item.stock} units remaining {isLow ? "(LOW STOCK)" : ""}
+                </div>
+                <div className="stock-bar-track" aria-hidden="true">
+                  <span
+                    className={`stock-bar-fill ${isLow ? "is-low" : ""}`}
+                    style={{ width: `${healthPct}%` }}
+                  />
                 </div>
                 <div className="inv-controls">
                   <input

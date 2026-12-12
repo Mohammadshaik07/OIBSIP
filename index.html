@@ -345,6 +345,39 @@
 
     .badge-complete { color: var(--accent-emerald); font-weight: 600; }
 
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .summary-kpi {
+      background: rgba(17, 25, 44, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.9rem 1.15rem;
+      display: grid;
+      gap: 0.18rem;
+    }
+
+    .summary-kpi strong {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent-sky);
+    }
+
+    .summary-kpi span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .summary-kpi.is-l3 strong { color: var(--accent-gold); }
+
+    @media (max-width: 820px) {
+      .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     @media (max-width: 640px) {
       .shell { padding: 1.5rem; }
       .search-box { width: 100%; }
@@ -365,6 +398,25 @@
       </div>
     </header>
 
+    <div class="summary-strip" aria-label="Internship Completion Metrics">
+      <div class="summary-kpi">
+        <strong>3 / 3</strong>
+        <span>Official Levels Completed</span>
+      </div>
+      <div class="summary-kpi">
+        <strong>8 / 8</strong>
+        <span>Interactive Apps Ready</span>
+      </div>
+      <div class="summary-kpi">
+        <strong>HTML · JS · Node</strong>
+        <span>Full Front-End &amp; REST Stack</span>
+      </div>
+      <div class="summary-kpi is-l3">
+        <strong>Pie Pulse</strong>
+        <span>Level 3 Full-Stack Pizza App</span>
+      </div>
+    </div>
+
     <div class="controls-bar">
       <div class="level-tabs" role="group" aria-label="Filter projects by level">
         <button type="button" class="tab-btn is-active" data-level="all">All Projects (8)</button>
@@ -384,6 +436,11 @@
           </div>
           <div class="title">Kairo Acoustic Workspace</div>
           <p class="desc">Architectural pod landing page with finish swatches, acoustic estimator, configurator, and Node.js API.</p>
+          <div class="tech-chips">
+            <span class="tech-chip">HTML5</span>
+            <span class="tech-chip">CSS3</span>
+            <span class="tech-chip">Node.js API</span>
+          </div>
           <div class="card-cta"><span>Launch App</span><span>&rarr;</span></div>
         </a>
 
@@ -393,7 +450,12 @@
             <img src="./WebDev-L1-PersonalPortfolio/profile.jpg" alt="Shaik Mohammad" class="thumb-avatar" />
           </div>
           <div class="title">Personal Portfolio</div>
-          <p class="desc">Digital r&eacute;sum&eacute; with scroll-spy nav, dark/light mode, timeline, filterable skills, and modal.</p>
+          <p class="desc">Digital r&eacute;sum&eacute; showcasing all 8 Oasis Infobyte tasks with level filters, theme toggle, and detail modals.</p>
+          <div class="tech-chips">
+            <span class="tech-chip">HTML5</span>
+            <span class="tech-chip">CSS3</span>
+            <span class="tech-chip">Vanilla JS</span>
+          </div>
           <div class="card-cta"><span>Launch App</span><span>&rarr;</span></div>
         </a>
 
@@ -403,6 +465,11 @@
           </div>
           <div class="title">Temperature Converter</div>
           <p class="desc">Thermal studio converting Celsius, Fahrenheit &amp; Kelvin with live slider, reactive gauge, and history.</p>
+          <div class="tech-chips">
+            <span class="tech-chip">HTML5</span>
+            <span class="tech-chip">CSS3</span>
+            <span class="tech-chip">Validation</span>
+          </div>
           <div class="card-cta"><span>Launch App</span><span>&rarr;</span></div>
         </a>
       </div>
@@ -417,6 +484,11 @@
           </div>
           <div class="title">Studio Calculator</div>
           <p class="desc">CSS Grid calculator with theme switcher, scientific quick keys, precedence parser, and history tape.</p>
+          <div class="tech-chips">
+            <span class="tech-chip">CSS Grid</span>
+            <span class="tech-chip">Parser</span>
+            <span class="tech-chip">No eval()</span>
+          </div>
           <div class="card-cta"><span>Launch App</span><span>&rarr;</span></div>
         </a>
 
@@ -427,6 +499,11 @@
           </div>
           <div class="title">Tribute Page — Dr. Kalam</div>
           <p class="desc">Historical tribute to Dr. A. P. J. Abdul Kalam with portrait, mission pillars, 9-era timeline, and reflection wall.</p>
+          <div class="tech-chips">
+            <span class="tech-chip">Editorial UI</span>
+            <span class="tech-chip">Timeline</span>
+            <span class="tech-chip">Responsive</span>
+          </div>
           <div class="card-cta"><span>Launch App</span><span>&rarr;</span></div>
         </a>
 
@@ -436,6 +513,11 @@
           </div>
           <div class="title">TaskFlow To-Do App</div>
           <p class="desc">Pending &amp; completed lists with dark/light mode, inline edit, demo loader, JSON export, and timestamps.</p>
+          <div class="tech-chips">
+            <span class="tech-chip">DOM CRUD</span>
+            <span class="tech-chip">localStorage</span>
+            <span class="tech-chip">JSON Export</span>
+          </div>
           <div class="card-cta"><span>Launch App</span><span>&rarr;</span></div>
         </a>
 
@@ -444,7 +526,12 @@
             <div class="tag">L2 · Task 4</div>
           </div>
           <div class="title">VaultAuth Login System</div>
-          <p class="desc">Registration with strength meter, SHA-256 hashing, route-guarded dashboard, and workspace notes.</p>
+          <p class="desc">Authorized-email signup with strength meter, SHA-256 hashing, route-guarded dashboard, and workspace notes.</p>
+          <div class="tech-chips">
+            <span class="tech-chip">SHA-256</span>
+            <span class="tech-chip">Auth Guard</span>
+            <span class="tech-chip">Multi-Page</span>
+          </div>
           <div class="card-cta"><span>Launch App</span><span>&rarr;</span></div>
         </a>
       </div>
@@ -459,7 +546,7 @@
             <span class="thumb-avatar" style="display:grid;place-items:center;background:linear-gradient(135deg,#e85d3f,#f59e0b);font-size:1.1rem;" aria-hidden="true">&#127829;</span>
           </div>
           <div class="title">Pie <span class="brand-pulse-inline">Pulse</span> Pizza</div>
-          <p class="desc">Full-stack artisan pizza delivery platform with Customer &amp; Admin portals, 4-step SVG builder, password strength + email verification, Razorpay Test Mode, KPI cards, inventory filter tabs, node-cron stock alerts, and real-time SSE tracking.</p>
+          <p class="desc">Full-stack artisan pizza platform with custom gourmet SVG pie previews, 4-step wood-fired builder, email verification + strength meter, Razorpay Test Mode, Admin KPI + stock health bars + Low Stock filter, node-cron email alerts, and real-time SSE tracking.</p>
           <div class="tech-chips">
             <span class="tech-chip">React 18</span>
             <span class="tech-chip">Express</span>

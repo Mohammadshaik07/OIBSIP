@@ -3,6 +3,58 @@ import { apiRequest } from "../api";
 
 const ORDER_STAGES = ["Order Received", "In Kitchen", "Sent to Delivery"];
 
+function getRecipeColors(recipe = {}) {
+  const crust =
+    recipe.base === "base-wheat"
+      ? "#a47148"
+      : recipe.base === "base-cheeseburst"
+      ? "#e09f3e"
+      : recipe.base === "base-glutenfree"
+      ? "#eab676"
+      : recipe.base === "base-sourdough"
+      ? "#c98b49"
+      : "#d9a05b";
+  const sauce =
+    recipe.sauce === "sauce-alfredo"
+      ? "#f3e8d2"
+      : recipe.sauce === "sauce-pesto"
+      ? "#3f7d3a"
+      : recipe.sauce === "sauce-bbq"
+      ? "#7c2d12"
+      : recipe.sauce === "sauce-periperi"
+      ? "#ea580c"
+      : "#d9483b";
+  const cheese =
+    recipe.cheese === "cheese-cheddar"
+      ? "#fbbf24"
+      : recipe.cheese === "cheese-gouda"
+      ? "#f59e0b"
+      : recipe.cheese === "cheese-vegan"
+      ? "#fef3c7"
+      : "#fde68a";
+  return { crust, sauce, cheese };
+}
+
+function PizzaMiniSvg({ recipe }) {
+  const { crust, sauce, cheese } = getRecipeColors(recipe);
+  const veg = recipe?.vegetables || [];
+  return (
+    <svg viewBox="0 0 90 90" className="pizza-mini-svg" aria-hidden="true">
+      <circle cx="45" cy="45" r="41" fill={crust} stroke="#9c6631" strokeWidth="3.5" />
+      <circle cx="45" cy="45" r="34" fill={sauce} />
+      <circle cx="45" cy="45" r="29" fill={cheese} opacity="0.92" />
+      <circle cx="34" cy="36" r="2" fill="#15803d" opacity="0.7" />
+      <circle cx="55" cy="42" r="2" fill="#15803d" opacity="0.7" />
+      <circle cx="43" cy="57" r="2" fill="#15803d" opacity="0.7" />
+      {veg.includes("veg-peppers") && <circle cx="33" cy="50" r="3.5" fill="#ef4444" />}
+      {veg.includes("veg-olives") && <circle cx="56" cy="34" r="3" fill="#18181b" />}
+      {veg.includes("veg-corn") && <circle cx="50" cy="55" r="3" fill="#f59e0b" />}
+      {veg.includes("veg-jalapenos") && <circle cx="38" cy="30" r="3" fill="#22c55e" />}
+      {veg.includes("veg-mushrooms") && <rect x="44" y="42" width="6" height="5" rx="2" fill="#78350f" />}
+    </svg>
+  );
+}
+
 export default function UserDashboard({ token, user, sseEvent }) {
   const [signatures, setSignatures] = useState([]);
   const [inventory, setInventory] = useState({ bases: [], sauces: [], cheeses: [], vegetables: [] });
@@ -181,34 +233,7 @@ export default function UserDashboard({ token, user, sseEvent }) {
     }
   }
 
-  const crustColor =
-    custom.base === "base-wheat"
-      ? "#a47148"
-      : custom.base === "base-cheeseburst"
-      ? "#e09f3e"
-      : custom.base === "base-glutenfree"
-      ? "#eab676"
-      : "#d9a05b";
-
-  const sauceFill =
-    custom.sauce === "sauce-alfredo"
-      ? "#f3e8d2"
-      : custom.sauce === "sauce-pesto"
-      ? "#3f7d3a"
-      : custom.sauce === "sauce-bbq"
-      ? "#7c2d12"
-      : custom.sauce === "sauce-periperi"
-      ? "#ea580c"
-      : "#d9483b";
-
-  const cheeseFill =
-    custom.cheese === "cheese-cheddar"
-      ? "#fbbf24"
-      : custom.cheese === "cheese-gouda"
-      ? "#f59e0b"
-      : custom.cheese === "cheese-vegan"
-      ? "#fef3c7"
-      : "#fde68a";
+  const { crust: crustColor, sauce: sauceFill, cheese: cheeseFill } = getRecipeColors(custom);
 
   return (
     <div className="container main-workspace">
@@ -266,8 +291,16 @@ export default function UserDashboard({ token, user, sseEvent }) {
                   <span className="pizza-badge">{sig.badge}</span>
                   <span className="pizza-price">&#8377;{sig.price}</span>
                 </div>
+                <div className="pizza-card-visual">
+                  <PizzaMiniSvg recipe={sig.recipe} />
+                  <span className="prep-chip">~20m Oven</span>
+                </div>
                 <h3>{sig.name}</h3>
                 <p className="muted">{sig.tagline}</p>
+                <div className="recipe-tags">
+                  <span className="recipe-tag">{byCode.get(sig.recipe.base)?.name || sig.recipe.base}</span>
+                  <span className="recipe-tag">{byCode.get(sig.recipe.sauce)?.name || sig.recipe.sauce}</span>
+                </div>
                 <button
                   type="button"
                   className={`btn btn-sm ${isSelected ? "btn-primary" : "btn-secondary"}`}
@@ -289,17 +322,33 @@ export default function UserDashboard({ token, user, sseEvent }) {
             <span className="eyebrow">Interactive 4-Step Configurator</span>
             <h2>Custom Pizza Builder</h2>
           </div>
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            onClick={() => {
-              setOrderType("custom");
-              setSelectedSignature(null);
-              showToast("Switched to Custom Builder mode.");
-            }}
-          >
-            {orderType === "custom" ? "✓ Custom Mode Active" : "Switch to Custom Mode"}
-          </button>
+          <div className="tabs-row">
+            {custom.vegetables.length > 0 && (
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => {
+                  setOrderType("custom");
+                  setSelectedSignature(null);
+                  setCustom((p) => ({ ...p, vegetables: [] }));
+                  showToast("Cleared vegetable toppings.");
+                }}
+              >
+                Clear Veggies
+              </button>
+            )}
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => {
+                setOrderType("custom");
+                setSelectedSignature(null);
+                showToast("Switched to Custom Builder mode.");
+              }}
+            >
+              {orderType === "custom" ? "✓ Custom Mode Active" : "Switch to Custom Mode"}
+            </button>
+          </div>
         </div>
 
         <div className="builder-layout">
@@ -456,40 +505,58 @@ export default function UserDashboard({ token, user, sseEvent }) {
               <span className="pizza-badge">{orderType === "signature" ? "Signature" : "Custom"}</span>
             </div>
 
-            <svg viewBox="0 0 180 180" className="pizza-svg" aria-hidden="true">
-              <circle cx="90" cy="90" r="82" fill={crustColor} stroke="#9c6631" strokeWidth="6" />
-              {custom.base === "base-cheeseburst" && (
-                <circle cx="90" cy="90" r="76" fill="none" stroke="#fde68a" strokeWidth="4" strokeDasharray="8 4" />
-              )}
-              <circle cx="90" cy="90" r="68" fill={sauceFill} />
-              <circle cx="90" cy="90" r="60" fill={cheeseFill} opacity="0.9" />
-              {/* Slice guide lines */}
-              <g stroke="#b45309" strokeOpacity="0.18" strokeWidth="1.5">
-                <line x1="90" y1="22" x2="90" y2="158" />
-                <line x1="22" y1="90" x2="158" y2="90" />
-              </g>
-              {custom.vegetables.includes("veg-peppers") && (
-                <g fill="#ef4444"><circle cx="65" cy="70" r="6" /><circle cx="118" cy="82" r="6" /><circle cx="84" cy="122" r="6" /></g>
-              )}
-              {custom.vegetables.includes("veg-onions") && (
-                <g fill="none" stroke="#9333ea" strokeWidth="3"><circle cx="66" cy="108" r="6" /><circle cx="108" cy="60" r="6" /></g>
-              )}
-              {custom.vegetables.includes("veg-olives") && (
-                <g fill="#1e1b18"><circle cx="105" cy="72" r="5" /><circle cx="60" cy="88" r="5" /><circle cx="114" cy="116" r="5" /></g>
-              )}
-              {custom.vegetables.includes("veg-spinach") && (
-                <g fill="#15803d"><ellipse cx="88" cy="66" rx="7" ry="4" /><ellipse cx="76" cy="92" rx="7" ry="4" /><ellipse cx="106" cy="98" rx="7" ry="4" /></g>
-              )}
-              {custom.vegetables.includes("veg-corn") && (
-                <g fill="#f59e0b"><circle cx="92" cy="86" r="4" /><circle cx="72" cy="84" r="4" /><circle cx="98" cy="112" r="4" /></g>
-              )}
-              {custom.vegetables.includes("veg-jalapenos") && (
-                <g fill="#22c55e"><circle cx="116" cy="68" r="4.5" /><circle cx="58" cy="96" r="4.5" /></g>
-              )}
-              {custom.vegetables.includes("veg-mushrooms") && (
-                <g fill="#78350f"><rect x="78" y="106" width="9" height="7" rx="3" /><rect x="112" y="96" width="9" height="7" rx="3" /></g>
-              )}
-            </svg>
+            <div className="pizza-stage">
+              <svg viewBox="0 0 180 180" className="pizza-svg" aria-hidden="true">
+                <circle cx="90" cy="90" r="82" fill={crustColor} stroke="#9c6631" strokeWidth="6" />
+                {/* Wood-fired crust char accents */}
+                <g fill="#5c3a21" opacity="0.45">
+                  <ellipse cx="32" cy="52" rx="4" ry="2.2" transform="rotate(-35 32 52)" />
+                  <ellipse cx="146" cy="48" rx="4.5" ry="2" transform="rotate(28 146 48)" />
+                  <ellipse cx="152" cy="126" rx="4" ry="2.3" transform="rotate(-25 152 126)" />
+                  <ellipse cx="38" cy="136" rx="4.5" ry="2.2" transform="rotate(35 38 136)" />
+                </g>
+                {custom.base === "base-cheeseburst" && (
+                  <circle cx="90" cy="90" r="76" fill="none" stroke="#fde68a" strokeWidth="4" strokeDasharray="8 4" />
+                )}
+                <circle cx="90" cy="90" r="68" fill={sauceFill} />
+                <circle cx="90" cy="90" r="60" fill={cheeseFill} opacity="0.92" />
+                {/* Melted mozzarella & herb flecks */}
+                <g fill="#fffbeb" opacity="0.5">
+                  <circle cx="72" cy="58" r="5" /><circle cx="110" cy="112" r="5.5" /><circle cx="62" cy="100" r="4.5" />
+                </g>
+                <g fill="#15803d" opacity="0.65">
+                  <circle cx="84" cy="78" r="1.8" /><circle cx="102" cy="86" r="1.8" /><circle cx="78" cy="112" r="1.8" /><circle cx="108" cy="64" r="1.8" />
+                </g>
+                {/* Slice guide lines */}
+                <g stroke="#b45309" strokeOpacity="0.18" strokeWidth="1.5">
+                  <line x1="90" y1="22" x2="90" y2="158" />
+                  <line x1="22" y1="90" x2="158" y2="90" />
+                  <line x1="42" y1="42" x2="138" y2="138" />
+                  <line x1="138" y1="42" x2="42" y2="138" />
+                </g>
+                {custom.vegetables.includes("veg-peppers") && (
+                  <g fill="#ef4444"><circle cx="65" cy="70" r="6" /><circle cx="118" cy="82" r="6" /><circle cx="84" cy="122" r="6" /></g>
+                )}
+                {custom.vegetables.includes("veg-onions") && (
+                  <g fill="none" stroke="#9333ea" strokeWidth="3"><circle cx="66" cy="108" r="6" /><circle cx="108" cy="60" r="6" /></g>
+                )}
+                {custom.vegetables.includes("veg-olives") && (
+                  <g fill="#1e1b18"><circle cx="105" cy="72" r="5" /><circle cx="60" cy="88" r="5" /><circle cx="114" cy="116" r="5" /></g>
+                )}
+                {custom.vegetables.includes("veg-spinach") && (
+                  <g fill="#15803d"><ellipse cx="88" cy="66" rx="7" ry="4" /><ellipse cx="76" cy="92" rx="7" ry="4" /><ellipse cx="106" cy="98" rx="7" ry="4" /></g>
+                )}
+                {custom.vegetables.includes("veg-corn") && (
+                  <g fill="#f59e0b"><circle cx="92" cy="86" r="4" /><circle cx="72" cy="84" r="4" /><circle cx="98" cy="112" r="4" /></g>
+                )}
+                {custom.vegetables.includes("veg-jalapenos") && (
+                  <g fill="#22c55e"><circle cx="116" cy="68" r="4.5" /><circle cx="58" cy="96" r="4.5" /></g>
+                )}
+                {custom.vegetables.includes("veg-mushrooms") && (
+                  <g fill="#78350f"><rect x="78" y="106" width="9" height="7" rx="3" /><rect x="112" y="96" width="9" height="7" rx="3" /></g>
+                )}
+              </svg>
+            </div>
 
             <div className="summary-rows">
               <div className="summary-row">
