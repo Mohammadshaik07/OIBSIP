@@ -727,11 +727,25 @@ async function createPizzaApp({ dataDir, enableCron = true } = {}) {
   };
 }
 
+async function writeRuntimePortFile(port) {
+  try {
+    const dataDir = path.join(__dirname, "..", "data");
+    await fs.promises.mkdir(dataDir, { recursive: true });
+    await fs.promises.writeFile(
+      path.join(dataDir, "server-port.json"),
+      JSON.stringify({ port, url: `http://127.0.0.1:${port}/`, updatedAt: new Date().toISOString() }, null, 2)
+    );
+  } catch {
+    // Non-fatal if read-only filesystem
+  }
+}
+
 async function startServer() {
   const port = Number(process.env.PORT) || 4000;
   const ctx = await createPizzaApp();
   const server = ctx.app.listen(port, "127.0.0.1", () => {
     const addr = server.address();
+    writeRuntimePortFile(addr.port);
     console.log(`Pie Pulse Pizza running at http://127.0.0.1:${addr.port}/`);
   });
 
@@ -739,6 +753,7 @@ async function startServer() {
     if (err.code === "EADDRINUSE") {
       const fallback = ctx.app.listen(0, "127.0.0.1", () => {
         const addr = fallback.address();
+        writeRuntimePortFile(addr.port);
         console.log(`Pie Pulse Pizza running at http://127.0.0.1:${addr.port}/`);
       });
     } else {

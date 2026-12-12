@@ -453,7 +453,7 @@
     <section class="level-section" data-section-level="l3" aria-label="Level 3 Full-Stack Project">
       <h2>Level 3 <span class="level-pill l3">Full-Stack · 1 / 1 Complete</span></h2>
       <div class="cards">
-        <a class="card featured-l3" href="http://127.0.0.1:4000/" target="_blank" rel="noopener noreferrer" data-keywords="pie pulse pizza delivery react express mongodb razorpay cron admin fullstack">
+        <a id="l3-live-link" class="card featured-l3" href="http://127.0.0.1:4000/" target="_blank" rel="noopener noreferrer" data-keywords="pie pulse pizza delivery react express mongodb razorpay cron admin fullstack">
           <div class="card-head">
             <div class="tag">L3 · Task 1 (Full-Stack App)</div>
             <span class="thumb-avatar" style="display:grid;place-items:center;background:linear-gradient(135deg,#e85d3f,#f59e0b);font-size:1.1rem;" aria-hidden="true">&#127829;</span>
@@ -467,14 +467,14 @@
             <span class="tech-chip">Razorpay</span>
             <span class="tech-chip">SSE</span>
           </div>
-          <div class="card-cta"><span>Launch Pie Pulse Pizza (Port 4000)</span><span>&nearr;</span></div>
+          <div class="card-cta"><span id="l3-cta-label">Launch Pie Pulse Pizza (Port 4000)</span><span>&nearr;</span></div>
         </a>
       </div>
     </section>
 
     <footer class="footer-strip">
       <span class="badge-complete">&#10003; 8 / 8 Projects Ready (Levels 1, 2 &amp; 3)</span>
-      <span>Served from OIBSIP workspace &middot; Port 4000 for Level 3 Full-Stack Server</span>
+      <span id="l3-port-note">Served from OIBSIP workspace &middot; Port 4000 for Level 3 Full-Stack Server</span>
     </footer>
   </main>
 
@@ -511,6 +511,19 @@
       });
 
       searchBox.addEventListener("input", applyFilters);
+
+      fetch("./WebDev-L3-PizzaDeliveryApp/data/server-port.json", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((info) => {
+          if (!info || !info.url) return;
+          const l3Link = document.getElementById("l3-live-link");
+          const l3Cta = document.getElementById("l3-cta-label");
+          const l3Note = document.getElementById("l3-port-note");
+          if (l3Link) l3Link.href = info.url;
+          if (l3Cta) l3Cta.textContent = `Launch Pie Pulse Pizza (Port ${info.port})`;
+          if (l3Note) l3Note.textContent = `Served from OIBSIP workspace · Level 3 Full-Stack live on Port ${info.port}`;
+        })
+        .catch(() => {});
     })();
   </script>
 </body>
