@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OIBSIP — 2-Second Demo Video Title Cards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,600;1,700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #050811;
+      --panel: #0d1424;
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --emerald: #34d399;
+      --tomato: #e85d3f;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Outfit", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.9rem 1.5rem;
+      background: rgba(13, 20, 36, 0.94);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toolbar.is-hidden { display: none; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+    .btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn.is-active, .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .btn-gold {
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--gold);
+    }
+
+    .stage-wrap {
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+    }
+
+    /* 16:9 Title Card Slide */
+    .title-card {
+      width: min(1160px, 100%);
+      aspect-ratio: 16 / 9;
+      border-radius: 24px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background:
+        radial-gradient(circle at 14% 16%, rgba(56, 189, 248, 0.24), transparent 40%),
+        radial-gradient(circle at 86% 82%, rgba(232, 93, 63, 0.2), transparent 42%),
+        radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+        #070b15;
+      background-size: auto, auto, 28px 28px, auto;
+      padding: clamp(2rem, 5vw, 4.5rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .org-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 1.05rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      font-family: "Syne", sans-serif;
+      font-size: clamp(0.75rem, 1.2vw, 0.95rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .level-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: clamp(0.75rem, 1.15vw, 0.92rem);
+      font-weight: 700;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: var(--gold);
+    }
+
+    .card-center { display: grid; gap: 1rem; }
+
+    .track-line {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(0.9rem, 1.5vw, 1.18rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--emerald);
+    }
+
+    .task-heading {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(2rem, 4.4vw, 3.65rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+
+    .task-sub {
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.15rem, 2.2vw, 1.85rem);
+      background: linear-gradient(135deg, #7dd3fc, #fbbf24 55%, #e85d3f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .intern-name {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+      font-weight: 700;
+    }
+
+    .intern-meta {
+      font-family: "JetBrains Mono", monospace;
+      font-size: clamp(0.8rem, 1.15vw, 0.96rem);
+      color: var(--muted);
+    }
+
+    .timer-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header id="toolbar" class="toolbar">
+    <div id="task-tabs" class="tabs" role="group" aria-label="Select task title card"></div>
+    <div style="display:flex;gap:0.5rem;align-items:center;">
+      <span id="timer-status" class="timer-pill">Hold 2s static at start of video</span>
+      <button type="button" id="hold-2s-btn" class="btn btn-gold">Run 2s Hold Timer</button>
+      <button type="button" id="hide-bar-btn" class="btn">Clean Screen (Recording Mode)</button>
+      <a href="../" class="btn" style="text-decoration:none;">&larr; Showcase</a>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <section class="title-card" aria-label="2-Second Static Video Title Card">
+      <div class="card-top">
+        <span class="org-pill">Oasis Infobyte &middot; OIBSIP Internship</span>
+        <span id="card-badge" class="level-badge">Level 1 · Task 1</span>
+      </div>
+
+      <div class="card-center">
+        <div class="track-line">Track: Web Development and Designing</div>
+        <h1 id="card-title" class="task-heading">Landing Page — Kairo Acoustic Workspace</h1>
+        <p id="card-sub" class="task-sub">Full-Stack Responsive Architectural Pod Landing Page &amp; Configurator</p>
+      </div>
+
+      <div class="card-footer">
+        <div>
+          <div class="intern-meta">INTERN FULL NAME</div>
+          <div class="intern-name">Shaik Mohammad</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="intern-meta">REFERENCE ID: OIB/D2/IP6396</div>
+          <div id="card-stack" class="intern-meta" style="color:#38bdf8;">github.com/Mohammadshaik07/OIBSIP</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TASKS = [
+      { id: "l1-t1", label: "L1·T1", badge: "Level 1 · Task 1", title: "Landing Page — Kairo Acoustic Workspace", sub: "Responsive Architectural Pod Landing Page, Estimator & REST API", stack: "HTML5 · CSS3 · Vanilla JS · Node.js" },
+      { id: "l1-t2", label: "L1·T2", badge: "Level 1 · Task 2", title: "Personal Portfolio — Digital Résumé", sub: "8-Project Internship Showcase with Dark/Light Mode & Modals", stack: "HTML5 · CSS3 · Vanilla JS" },
+      { id: "l1-t3", label: "L1·T3", badge: "Level 1 · Task 3", title: "Temperature Converter Website", sub: "Interactive Celsius, Fahrenheit & Kelvin Converter with Spectrum Gauge", stack: "HTML5 · CSS3 · Vanilla JS" },
+      { id: "l2-t1", label: "L2·T1", badge: "Level 2 · Task 1", title: "Studio Calculator", sub: "CSS Grid Precedence Parser Calculator (No eval) with History Tape", stack: "HTML5 · CSS3 Grid · Vanilla JS" },
+      { id: "l2-t2", label: "L2·T2", badge: "Level 2 · Task 2", title: "Tribute Page — Dr. A. P. J. Abdul Kalam", sub: "Editorial Biography, 9-Era Historical Timeline & Reflection Wall", stack: "HTML5 · CSS3 · Vanilla JS" },
+      { id: "l2-t3", label: "L2·T3", badge: "Level 2 · Task 3", title: "TaskFlow To-Do Web App", sub: "Pending & Completed Lists, Inline Editing, Timestamps & JSON Export", stack: "HTML5 · CSS3 · localStorage" },
+      { id: "l2-t4", label: "L2·T4", badge: "Level 2 · Task 4", title: "VaultAuth Login Authentication System", sub: "Authorized-Email Validation, SHA-256 Hashing & Route-Guarded Dashboard", stack: "HTML5 · CSS3 · Web Crypto SHA-256" },
+      { id: "l3-t1", label: "L3·T1", badge: "Level 3 · Full-Stack", title: "Pie Pulse Pizza — Delivery & Inventory App", sub: "4-Step SVG Builder, Razorpay Test Mode, Cron Stock Alerts & Live SSE", stack: "React 18 · Express · MongoDB · Razorpay" }
+    ];
+
+    const tabsEl = document.getElementById("task-tabs");
+    const badgeEl = document.getElementById("card-badge");
+    const titleEl = document.getElementById("card-title");
+    const subEl = document.getElementById("card-sub");
+    const stackEl = document.getElementById("card-stack");
+    const toolbar = document.getElementById("toolbar");
+    const timerStatus = document.getElementById("timer-status");
+
+    function selectTask(task) {
+      badgeEl.textContent = task.badge;
+      titleEl.textContent = task.title;
+      subEl.textContent = task.sub;
+      stackEl.textContent = `${task.stack} · github.com/Mohammadshaik07/OIBSIP`;
+      tabsEl.querySelectorAll("button").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.id === task.id);
+      });
+    }
+
+    TASKS.forEach((t, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `btn ${idx === 0 ? "is-active" : ""}`;
+      btn.dataset.id = t.id;
+      btn.textContent = t.label;
+      btn.addEventListener("click", () => selectTask(t));
+      tabsEl.appendChild(btn);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialId = params.get("card");
+    const found = TASKS.find((t) => t.id === initialId);
+    if (found) selectTask(found);
+    if (params.get("clean") === "1") toolbar.classList.add("is-hidden");
+
+    document.getElementById("hide-bar-btn").addEventListener("click", () => {
+      toolbar.classList.add("is-hidden");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") toolbar.classList.remove("is-hidden");
+    });
+
+    document.getElementById("hold-2s-btn").addEventListener("click", () => {
+      let left = 2.0;
+      timerStatus.textContent = "Recording hold: 2.0s";
+      const iv = setInterval(() => {
+        left = Math.max(0, left - 0.1);
+        timerStatus.textContent = left > 0 ? `Recording hold: ${left.toFixed(1)}s` : "✓ 2s Done — Switch to Demo App!";
+        if (left <= 0) clearInterval(iv);
+      }, 100);
+    });
+  </script>
+</body>
+</html>
