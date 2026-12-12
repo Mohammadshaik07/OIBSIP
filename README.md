@@ -27,8 +27,7 @@
 | :--- | :--- | :--- | :--- |
 | Level 3 — Task 1 | [`WebDev-L3-PizzaDeliveryApp`](./WebDev-L3-PizzaDeliveryApp/) | React 18, Vite, Node.js, Express, MongoDB/Mongoose, Razorpay (Test), `node-cron`, `nodemailer` | **Pie Pulse Pizza** — Full-stack pizza ordering, 4-step SVG builder, &amp; kitchen inventory platform with SSE real-time tracking |
 
-> **Showcase Launcher:** Open [`index.html`](./index.html) for an interactive portal linking all 8 completed tasks across Levels 1, 2, and 3.  
-> **Submission Kit:** Each task folder includes [`screenshots/title-card.png`](./WebDev-L3-PizzaDeliveryApp/screenshots/title-card.png) and [`screenshots/app-preview.png`](./WebDev-L3-PizzaDeliveryApp/screenshots/app-preview.png), alongside the interactive [`submission-kit/title-cards.html`](./submission-kit/title-cards.html) presenter and [`submission-kit/LINKEDIN_CAPTIONS.md`](./submission-kit/LINKEDIN_CAPTIONS.md).
+> **Showcase Launcher:** Open [`index.html`](./index.html) for an interactive portal linking all 8 completed tasks across Levels 1, 2, and 3.
 
 ## Submission Checklist Reminders
 1. Push this `OIBSIP` folder as the root of a public GitHub repository named **`OIBSIP`** (all caps).
