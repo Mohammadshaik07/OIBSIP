@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,600;1,700&family=Syne:wght@700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -28,6 +28,7 @@
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
+        <a href="../" class="nav-showcase-pill">Showcase &nearr;</a>
       </nav>
 
       <button
@@ -51,7 +52,7 @@
             <span class="status-dot" aria-hidden="true"></span>
             Open to Internships &amp; Front-End Collaborations
           </span>
-          <h1>Shaik Mohammad</h1>
+          <h1>Shaik <span class="name-italic">Mohammad</span></h1>
           <p class="role-title">
             <span id="typed-role">Web Developer &amp; UI Designer</span>
             <span class="cursor" aria-hidden="true">|</span>
@@ -82,12 +83,16 @@
         </div>
 
         <div class="avatar-card">
+          <div class="avatar-glow" aria-hidden="true"></div>
           <img
             src="profile.jpg"
             alt="Shaik Mohammad"
             class="avatar-photo"
           />
-          <p class="avatar-caption">Shaik Mohammad</p>
+          <div class="avatar-meta">
+            <p class="avatar-caption">Shaik Mohammad</p>
+            <span class="avatar-role">OIB/D2/IP6396 · Web Dev &amp; UI</span>
+          </div>
         </div>
       </div>
     </section>
@@ -176,8 +181,9 @@
           </div>
 
           <div class="filter-bar" role="group" aria-label="Filter skills by category">
-            <button type="button" class="filter-btn is-active" data-skill-filter="all">All</button>
+            <button type="button" class="filter-btn is-active" data-skill-filter="all">All (8)</button>
             <button type="button" class="filter-btn" data-skill-filter="frontend">Frontend</button>
+            <button type="button" class="filter-btn" data-skill-filter="backend">Full-Stack</button>
             <button type="button" class="filter-btn" data-skill-filter="design">UI / Design</button>
             <button type="button" class="filter-btn" data-skill-filter="tools">Tools</button>
           </div>
@@ -237,6 +243,24 @@
             <p>Structured repositories, clean commit history, and clear technical READMEs.</p>
             <div class="skill-bar"><span style="width: 82%"></span></div>
           </div>
+
+          <div class="skill-card" data-category="backend">
+            <div class="skill-top">
+              <h3>React 18 &amp; Vite UI</h3>
+              <span>86%</span>
+            </div>
+            <p>Component-driven interfaces, live SVG state previews, hooks, and modular builds.</p>
+            <div class="skill-bar"><span style="width: 86%"></span></div>
+          </div>
+
+          <div class="skill-card" data-category="backend">
+            <div class="skill-top">
+              <h3>Node.js, Express &amp; SSE</h3>
+              <span>85%</span>
+            </div>
+            <p>JWT authentication, MongoDB/Mongoose schemas, cron jobs, and real-time event streams.</p>
+            <div class="skill-bar"><span style="width: 85%"></span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -264,8 +288,11 @@
 
         <div class="projects-grid">
           <!-- Level 1 · Task 1 -->
-          <article class="project-card" data-stack="l1 html-css javascript fullstack">
-            <div class="project-tag">Level 1 · Task 1 · HTML5 &amp; Node.js</div>
+          <article class="project-card is-l1" data-stack="l1 html-css javascript fullstack">
+            <div class="card-top-meta">
+              <div class="project-tag is-l1">Level 1 · Task 1</div>
+              <span class="project-num">01</span>
+            </div>
             <h3>Kairo Acoustic Workspace Landing Page</h3>
             <p>
               Architectural workspace pod landing page with finish colour switcher, live dB acoustic
@@ -293,8 +320,11 @@
           </article>
 
           <!-- Level 1 · Task 2 -->
-          <article class="project-card" data-stack="l1 html-css javascript">
-            <div class="project-tag">Level 1 · Task 2 · Portfolio</div>
+          <article class="project-card is-l1" data-stack="l1 html-css javascript">
+            <div class="card-top-meta">
+              <div class="project-tag is-l1">Level 1 · Task 2</div>
+              <span class="project-num">02</span>
+            </div>
             <h3>Interactive Developer Portfolio</h3>
             <p>
               Personal digital r&eacute;sum&eacute; showcasing all 8 OIBSIP tasks with dark/light theming,
@@ -324,8 +354,11 @@
           </article>
 
           <!-- Level 1 · Task 3 -->
-          <article class="project-card" data-stack="l1 html-css javascript">
-            <div class="project-tag">Level 1 · Task 3 · Vanilla JS</div>
+          <article class="project-card is-l1" data-stack="l1 html-css javascript">
+            <div class="card-top-meta">
+              <div class="project-tag is-l1">Level 1 · Task 3</div>
+              <span class="project-num">03</span>
+            </div>
             <h3>Precision Temperature Converter</h3>
             <p>
               Interactive thermal utility converting Celsius, Fahrenheit, and Kelvin simultaneously
@@ -353,8 +386,11 @@
           </article>
 
           <!-- Level 2 · Task 1 -->
-          <article class="project-card" data-stack="l2 html-css javascript">
-            <div class="project-tag">Level 2 · Task 1 · CSS Grid &amp; Parser</div>
+          <article class="project-card is-l2" data-stack="l2 html-css javascript">
+            <div class="card-top-meta">
+              <div class="project-tag is-l2">Level 2 · Task 1</div>
+              <span class="project-num">04</span>
+            </div>
             <h3>Studio Calculator</h3>
             <p>
               Modern CSS Grid calculator with theme switcher, keyboard &amp; scientific quick keys,
@@ -382,8 +418,11 @@
           </article>
 
           <!-- Level 2 · Task 2 -->
-          <article class="project-card" data-stack="l2 html-css javascript">
-            <div class="project-tag">Level 2 · Task 2 · Editorial UI</div>
+          <article class="project-card is-l2" data-stack="l2 html-css javascript">
+            <div class="card-top-meta">
+              <div class="project-tag is-l2">Level 2 · Task 2</div>
+              <span class="project-num">05</span>
+            </div>
             <h3>Tribute Page — Dr. A. P. J. Abdul Kalam</h3>
             <p>
               Editorial historical tribute dedicated to the Missile Man &amp; People&rsquo;s President with
@@ -411,8 +450,11 @@
           </article>
 
           <!-- Level 2 · Task 3 -->
-          <article class="project-card" data-stack="l2 html-css javascript">
-            <div class="project-tag">Level 2 · Task 3 · Task Manager</div>
+          <article class="project-card is-l2" data-stack="l2 html-css javascript">
+            <div class="card-top-meta">
+              <div class="project-tag is-l2">Level 2 · Task 3</div>
+              <span class="project-num">06</span>
+            </div>
             <h3>TaskFlow To-Do Web App</h3>
             <p>
               Daily productivity manager with Pending &amp; Completed task lists, inline editing,
@@ -440,8 +482,11 @@
           </article>
 
           <!-- Level 2 · Task 4 -->
-          <article class="project-card" data-stack="l2 html-css javascript">
-            <div class="project-tag">Level 2 · Task 4 · SHA-256 Auth</div>
+          <article class="project-card is-l2" data-stack="l2 html-css javascript">
+            <div class="card-top-meta">
+              <div class="project-tag is-l2">Level 2 · Task 4</div>
+              <span class="project-num">07</span>
+            </div>
             <h3>VaultAuth Login Authentication System</h3>
             <p>
               Multi-page registration &amp; login system with authorized-email validation, live
@@ -469,8 +514,11 @@
           </article>
 
           <!-- Level 3 · Task 1 -->
-          <article class="project-card" data-stack="l3 javascript fullstack">
-            <div class="project-tag">Level 3 · Full-Stack · React · Express</div>
+          <article class="project-card is-l3" data-stack="l3 javascript fullstack">
+            <div class="card-top-meta">
+              <div class="project-tag is-l3">Level 3 · Full-Stack Capstone</div>
+              <span class="project-num">08</span>
+            </div>
             <h3>Pie Pulse Pizza Delivery App</h3>
             <p>
               Full-stack artisan pizza ordering &amp; kitchen inventory platform with gourmet SVG
@@ -489,6 +537,7 @@
                 Inspect Details
               </button>
               <a
+                id="portfolio-l3-live"
                 href="https://github.com/Mohammadshaik07/OIBSIP/tree/main/WebDev-L3-PizzaDeliveryApp"
                 class="project-link"
                 target="_blank"

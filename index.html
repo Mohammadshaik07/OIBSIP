@@ -12,13 +12,14 @@
   />
   <style>
     :root {
-      --bg-base: #070b14;
-      --bg-panel: rgba(15, 23, 42, 0.86);
-      --bg-card: rgba(17, 25, 44, 0.94);
+      --bg-base: #060911;
+      --bg-panel: rgba(13, 19, 34, 0.88);
+      --bg-card: rgba(18, 26, 46, 0.94);
       --border: rgba(148, 163, 184, 0.18);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent-sky: #38bdf8;
+      --accent-indigo: #818cf8;
       --accent-emerald: #34d399;
       --accent-gold: #fbbf24;
       --accent-tomato: #e85d3f;
@@ -33,29 +34,31 @@
 
     body {
       font-family: var(--font-sans);
-      background:
-        radial-gradient(circle at 14% 14%, rgba(56, 189, 248, 0.18), transparent 36%),
-        radial-gradient(circle at 86% 18%, rgba(232, 93, 63, 0.14), transparent 38%),
-        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.12), transparent 40%),
-        var(--bg-base);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.2), transparent 36%),
+        radial-gradient(circle at 88% 16%, rgba(232, 93, 63, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.13), transparent 40%),
+        radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: auto, auto, auto, 26px 26px;
       color: var(--text-main);
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 2.25rem 1.25rem;
+      padding: 2rem 1.25rem;
       -webkit-font-smoothing: antialiased;
     }
 
     .shell {
-      width: min(1160px, 100%);
+      width: min(1180px, 100%);
       background: var(--bg-panel);
-      backdrop-filter: blur(18px);
+      backdrop-filter: blur(20px);
       border: 1px solid var(--border);
       border-radius: 28px;
-      padding: 2.4rem;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+      padding: 2.3rem;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
       display: grid;
-      gap: 2rem;
+      gap: 1.85rem;
     }
 
     .topbar {
@@ -64,7 +67,7 @@
       align-items: flex-start;
       gap: 1.5rem;
       flex-wrap: wrap;
-      padding-bottom: 1.5rem;
+      padding-bottom: 1.45rem;
       border-bottom: 1px solid var(--border);
     }
 
@@ -78,11 +81,11 @@
       border: 1px solid rgba(56, 189, 248, 0.3);
       color: var(--accent-sky);
       font-family: var(--font-display);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.75rem;
     }
 
     .live-dot {
@@ -90,22 +93,29 @@
       height: 8px;
       border-radius: 50%;
       background: var(--accent-emerald);
-      box-shadow: 0 0 10px var(--accent-emerald);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65);
+      animation: beacon 2s infinite;
+    }
+
+    @keyframes beacon {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
     }
 
     h1 {
       font-family: var(--font-display);
-      font-size: clamp(1.9rem, 3.6vw, 2.55rem);
+      font-size: clamp(1.95rem, 3.6vw, 2.65rem);
       font-weight: 800;
       letter-spacing: -0.025em;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
     }
 
     .h1-italic {
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 700;
-      background: linear-gradient(135deg, #7dd3fc, #38bdf8 52%, #fbbf24);
+      background: linear-gradient(135deg, #7dd3fc, #38bdf8 48%, #fbbf24);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -113,7 +123,7 @@
 
     h2 {
       font-family: var(--font-display);
-      font-size: 1.22rem;
+      font-size: 1.24rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       margin-bottom: 1rem;
@@ -125,56 +135,119 @@
 
     .level-pill {
       font-family: var(--font-display);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       padding: 0.24rem 0.65rem;
       border-radius: 999px;
       background: rgba(52, 211, 153, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.3);
+      border: 1px solid rgba(52, 211, 153, 0.32);
       color: var(--accent-emerald);
     }
 
     .level-pill.l2 {
       background: rgba(251, 191, 36, 0.12);
-      border-color: rgba(251, 191, 36, 0.3);
+      border-color: rgba(251, 191, 36, 0.32);
       color: var(--accent-gold);
     }
 
     .level-pill.l3 {
       background: rgba(232, 93, 63, 0.16);
-      border-color: rgba(232, 93, 63, 0.4);
+      border-color: rgba(232, 93, 63, 0.42);
       color: #ff9c86;
     }
 
-    .subtitle { color: var(--text-muted); font-size: 0.96rem; }
-    .subtitle code {
+    .subtitle { color: var(--text-muted); font-size: 0.95rem; }
+    .subtitle code, .guide-panel code {
       font-family: var(--font-mono);
-      font-size: 0.86em;
+      font-size: 0.85em;
       color: #e2e8f0;
-      background: rgba(148, 163, 184, 0.14);
-      padding: 0.12rem 0.45rem;
+      background: rgba(148, 163, 184, 0.15);
+      padding: 0.14rem 0.48rem;
       border-radius: 6px;
     }
 
-    .top-links { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; }
+    .top-links { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
 
     .pill-link {
       display: inline-flex;
       align-items: center;
-      padding: 0.55rem 1rem;
+      gap: 0.4rem;
+      padding: 0.52rem 0.98rem;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       border: 1px solid var(--border);
       color: var(--text-main);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
       font-weight: 600;
-      transition: border-color 0.2s ease, color 0.2s ease;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
     }
 
-    .pill-link:hover { border-color: var(--accent-sky); color: var(--accent-sky); }
+    .pill-link:hover { border-color: var(--accent-sky); color: var(--accent-sky); transform: translateY(-1px); }
+    .pill-link.is-guide { border-color: rgba(251, 191, 36, 0.4); color: var(--accent-gold); }
+
+    /* Quick Run & Credentials Guide Drawer */
+    .guide-panel {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px dashed rgba(251, 191, 36, 0.4);
+      border-radius: 18px;
+      padding: 1.25rem 1.45rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .guide-panel[hidden] { display: none; }
+
+    .guide-box { display: grid; gap: 0.4rem; font-size: 0.84rem; color: var(--text-muted); }
+    .guide-box strong { color: var(--text-main); font-family: var(--font-display); font-size: 0.88rem; }
+
+    .copy-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent-sky);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: fit-content;
+    }
+
+    /* Overview KPI Strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.95rem;
+    }
+
+    .summary-kpi {
+      background: linear-gradient(160deg, rgba(22, 32, 56, 0.85), rgba(13, 19, 34, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1rem 1.2rem;
+      display: grid;
+      gap: 0.18rem;
+    }
+
+    .summary-kpi strong {
+      font-family: var(--font-serif);
+      font-size: 1.52rem;
+      font-weight: 700;
+      color: var(--accent-sky);
+    }
+
+    .summary-kpi span { font-size: 0.78rem; color: var(--text-muted); }
+    .summary-kpi.is-l2 strong { color: var(--accent-emerald); }
+    .summary-kpi.is-l3 strong { color: var(--accent-gold); }
 
     /* Controls Bar */
     .controls-bar {
@@ -185,83 +258,137 @@
       gap: 1rem;
     }
 
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .visible-count {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
     .level-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
     .tab-btn {
       padding: 0.5rem 1rem;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.7);
+      background: rgba(15, 23, 42, 0.78);
       color: var(--text-muted);
       font-family: var(--font-sans);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.18s ease;
     }
 
     .tab-btn.is-active, .tab-btn:hover {
       border-color: var(--accent-sky);
       color: var(--accent-sky);
-      background: rgba(56, 189, 248, 0.12);
+      background: rgba(56, 189, 248, 0.14);
     }
 
     .search-box {
-      padding: 0.55rem 1rem;
+      padding: 0.54rem 1rem;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(15, 23, 42, 0.88);
       color: var(--text-main);
       font-family: var(--font-sans);
-      font-size: 0.88rem;
-      min-width: 240px;
+      font-size: 0.87rem;
+      min-width: 235px;
     }
 
     .search-box:focus { outline: none; border-color: var(--accent-sky); }
 
     .level-section[hidden] { display: none; }
 
+    /* Level 1 & Level 2 Cards */
     .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 1.15rem;
     }
 
     a.card {
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      border-radius: 18px;
-      background: var(--bg-card);
+      border-radius: 20px;
+      background: linear-gradient(160deg, rgba(22, 32, 56, 0.94), rgba(14, 21, 38, 0.96));
       border: 1px solid var(--border);
       color: inherit;
       text-decoration: none;
-      padding: 1.35rem;
-      gap: 0.65rem;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      padding: 1.25rem;
+      gap: 0.72rem;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     a.card[hidden] { display: none; }
 
     a.card:hover {
       transform: translateY(-4px);
-      border-color: rgba(56, 189, 248, 0.55);
-      box-shadow: 0 18px 36px rgba(2, 6, 23, 0.45);
+      border-color: rgba(56, 189, 248, 0.6);
+      box-shadow: 0 20px 42px rgba(2, 6, 23, 0.55);
     }
 
-    a.card.featured-l3 {
-      background: linear-gradient(135deg, rgba(232, 93, 63, 0.14), rgba(251, 191, 36, 0.08) 45%, var(--bg-card));
-      border-color: rgba(232, 93, 63, 0.42);
-    }
-
-    a.card.featured-l3:hover {
-      border-color: rgba(251, 191, 36, 0.72);
-      box-shadow: 0 20px 42px rgba(232, 93, 63, 0.18);
-    }
-
-    .card-head {
+    .card-visual {
+      border-radius: 12px;
+      padding: 0.65rem 0.8rem;
+      background: rgba(6, 10, 20, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.14);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.6rem;
+      min-height: 54px;
+    }
+
+    .visual-swatches { display: flex; gap: 0.35rem; align-items: center; }
+    .swatch { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.3); }
+
+    .visual-spectrum {
+      height: 10px;
+      flex: 1;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #34d399, #fbbf24, #ef4444);
+    }
+
+    .visual-keys { display: flex; gap: 0.3rem; }
+    .visual-key {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-gold);
+    }
+
+    .visual-tricolor {
+      height: 10px;
+      width: 68px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f97316 33%, #f8fafc 33% 66%, #16a34a 66%);
+    }
+
+    .visual-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(52, 211, 153, 0.28);
     }
 
     .thumb-avatar {
@@ -270,19 +397,20 @@
       border-radius: 50%;
       object-fit: cover;
       object-position: top center;
-      border: 1.5px solid rgba(251, 191, 36, 0.6);
+      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      flex-shrink: 0;
     }
 
     .tag {
       font-family: var(--font-display);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       color: var(--accent-sky);
       text-transform: uppercase;
       letter-spacing: 0.09em;
     }
 
-    .featured-l3 .tag { color: #ff9c86; }
+    [data-section-level="l2"] .tag { color: var(--accent-gold); }
 
     .title {
       font-family: var(--font-serif);
@@ -299,19 +427,15 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; flex: 1; }
+    .desc { font-size: 0.87rem; color: var(--text-muted); line-height: 1.55; flex: 1; }
 
-    .tech-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
+    .tech-chips { display: flex; flex-wrap: wrap; gap: 0.38rem; }
 
     .tech-chip {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 600;
-      padding: 0.18rem 0.52rem;
+      padding: 0.18rem 0.5rem;
       border-radius: 999px;
       background: rgba(148, 163, 184, 0.1);
       border: 1px solid rgba(148, 163, 184, 0.22);
@@ -319,17 +443,70 @@
     }
 
     .card-cta {
-      margin-top: 0.45rem;
-      padding-top: 0.75rem;
+      margin-top: 0.35rem;
+      padding-top: 0.72rem;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--accent-sky);
     }
 
-    .featured-l3 .card-cta { color: var(--accent-gold); }
+    /* Level 3 Spotlight Card (Split Layout) */
+    a.card.featured-l3 {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.5rem 1.7rem;
+      background: linear-gradient(135deg, rgba(232, 93, 63, 0.17), rgba(251, 191, 36, 0.08) 48%, rgba(16, 22, 40, 0.96));
+      border-color: rgba(232, 93, 63, 0.45);
+    }
+
+    a.card.featured-l3:hover {
+      border-color: rgba(251, 191, 36, 0.75);
+      box-shadow: 0 22px 48px rgba(232, 93, 63, 0.2);
+    }
+
+    .l3-stage {
+      border-radius: 18px;
+      padding: 1.15rem;
+      background: radial-gradient(circle at 50% 45%, rgba(232, 93, 63, 0.25), rgba(10, 12, 18, 0.75) 75%);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      display: grid;
+      place-items: center;
+      gap: 0.65rem;
+      text-align: center;
+    }
+
+    .l3-stage svg {
+      width: 112px;
+      height: 112px;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+      transition: transform 0.3s ease;
+    }
+
+    a.card.featured-l3:hover .l3-stage svg { transform: rotate(10deg) scale(1.04); }
+
+    .l3-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--accent-emerald);
+    }
+
+    .l3-body { display: grid; gap: 0.75rem; }
+    .featured-l3 .tag { color: #ff9c86; }
+    .featured-l3 .title { font-size: 1.5rem; }
+    .featured-l3 .card-cta { color: var(--accent-gold); font-size: 0.92rem; }
 
     .footer-strip {
       display: flex;
@@ -337,7 +514,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 1rem;
-      padding-top: 0.75rem;
+      padding-top: 0.85rem;
       border-top: 1px solid var(--border);
       font-size: 0.84rem;
       color: var(--text-muted);
@@ -345,41 +522,13 @@
 
     .badge-complete { color: var(--accent-emerald); font-weight: 600; }
 
-    .summary-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.9rem;
-    }
-
-    .summary-kpi {
-      background: rgba(17, 25, 44, 0.78);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 0.9rem 1.15rem;
-      display: grid;
-      gap: 0.18rem;
-    }
-
-    .summary-kpi strong {
-      font-family: var(--font-serif);
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--accent-sky);
-    }
-
-    .summary-kpi span {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .summary-kpi.is-l3 strong { color: var(--accent-gold); }
-
     @media (max-width: 820px) {
       .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      a.card.featured-l3 { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
-      .shell { padding: 1.5rem; }
+      .shell { padding: 1.4rem; }
       .search-box { width: 100%; }
     }
   </style>
@@ -390,26 +539,46 @@
       <div>
         <span class="eyebrow"><span class="live-dot"></span> Oasis Infobyte · Web Development &amp; Designing</span>
         <h1>OIBSIP <span class="h1-italic">Showcase</span> Launcher</h1>
-        <p class="subtitle">Shaik Mohammad &middot; Reference ID: <code>OIB/D2/IP6396</code> &middot; 8 Interactive Projects (Levels 1, 2 &amp; 3)</p>
+        <p class="subtitle">Shaik Mohammad &middot; Reference ID: <code>OIB/D2/IP6396</code> &middot; 8 Verified Projects across Levels 1, 2 &amp; 3</p>
       </div>
       <div class="top-links">
-        <a class="pill-link" href="https://github.com/Mohammadshaik07/OIBSIP" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a>
+        <button type="button" id="toggle-guide-btn" class="pill-link is-guide">Run &amp; Demo Guide</button>
+        <a class="pill-link" href="./WebDev-L1-PersonalPortfolio/">Full Portfolio &rarr;</a>
+        <a class="pill-link" href="https://github.com/Mohammadshaik07/OIBSIP" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
         <a class="pill-link" href="https://www.linkedin.com/in/shaik-mohammad-3bb760307" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
       </div>
     </header>
+
+    <section id="quick-guide-panel" class="guide-panel" hidden aria-label="Quick Run and Demo Credentials Guide">
+      <div class="guide-box">
+        <strong>Level 3 — Pie Pulse Pizza Demo Admin</strong>
+        <span>Email: <code>admin@piepulse.local</code> &middot; Pass: <code>AdminPizza#2026</code></span>
+        <button type="button" class="copy-mini" data-copy="admin@piepulse.local">Copy Admin Email</button>
+      </div>
+      <div class="guide-box">
+        <strong>Level 3 — Startup &amp; Integration Tests</strong>
+        <span><code>npm --prefix OIBSIP/WebDev-L3-PizzaDeliveryApp test</code></span>
+        <span>Serve app: <code>npm --prefix OIBSIP/WebDev-L3-PizzaDeliveryApp start</code></span>
+      </div>
+      <div class="guide-box">
+        <strong>Level 1 — Kairo REST API Server</strong>
+        <span><code>npm --prefix OIBSIP/WebDev-L1-LandingPage start</code></span>
+        <span>Automated checks: <code>npm --prefix OIBSIP/WebDev-L1-LandingPage test</code></span>
+      </div>
+    </section>
 
     <div class="summary-strip" aria-label="Internship Completion Metrics">
       <div class="summary-kpi">
         <strong>3 / 3</strong>
         <span>Official Levels Completed</span>
       </div>
-      <div class="summary-kpi">
+      <div class="summary-kpi is-l2">
         <strong>8 / 8</strong>
         <span>Interactive Apps Ready</span>
       </div>
       <div class="summary-kpi">
-        <strong>HTML · JS · Node</strong>
-        <span>Full Front-End &amp; REST Stack</span>
+        <strong>HTML · JS · React</strong>
+        <span>Client + REST + MongoDB</span>
       </div>
       <div class="summary-kpi is-l3">
         <strong>Pie Pulse</strong>
@@ -424,15 +593,23 @@
         <button type="button" class="tab-btn" data-level="l2">Level 2 (4)</button>
         <button type="button" class="tab-btn" data-level="l3">Level 3 (1)</button>
       </div>
-      <input type="search" id="hub-search" class="search-box" placeholder="Search projects..." aria-label="Search projects" />
+      <div class="controls-right">
+        <span id="visible-count" class="visible-count">Showing 8 of 8</span>
+        <input type="search" id="hub-search" class="search-box" placeholder="Search projects, stack, features..." aria-label="Search projects" />
+      </div>
     </div>
 
     <section class="level-section" data-section-level="l1" aria-label="Level 1 Projects">
       <h2>Level 1 <span class="level-pill">3 / 3 Complete</span></h2>
       <div class="cards">
         <a class="card" href="./WebDev-L1-LandingPage/" data-keywords="kairo landing page acoustic configurator nodejs">
-          <div class="card-head">
+          <div class="card-visual">
             <div class="tag">L1 · Task 1</div>
+            <div class="visual-swatches" title="Pod Finishes">
+              <span class="swatch" style="background:#d4a373"></span>
+              <span class="swatch" style="background:#64748b"></span>
+              <span class="swatch" style="background:#b45309"></span>
+            </div>
           </div>
           <div class="title">Kairo Acoustic Workspace</div>
           <p class="desc">Architectural pod landing page with finish swatches, acoustic estimator, configurator, and Node.js API.</p>
@@ -445,7 +622,7 @@
         </a>
 
         <a class="card" href="./WebDev-L1-PersonalPortfolio/" data-keywords="portfolio shaik mohammad resume skills">
-          <div class="card-head">
+          <div class="card-visual">
             <div class="tag">L1 · Task 2</div>
             <img src="./WebDev-L1-PersonalPortfolio/profile.jpg" alt="Shaik Mohammad" class="thumb-avatar" />
           </div>
@@ -460,8 +637,9 @@
         </a>
 
         <a class="card" href="./WebDev-L1-TemperatureConverter/" data-keywords="temperature converter celsius fahrenheit kelvin slider">
-          <div class="card-head">
+          <div class="card-visual">
             <div class="tag">L1 · Task 3</div>
+            <div class="visual-spectrum" title="Thermal Spectrum"></div>
           </div>
           <div class="title">Temperature Converter</div>
           <p class="desc">Thermal studio converting Celsius, Fahrenheit &amp; Kelvin with live slider, reactive gauge, and history.</p>
@@ -479,8 +657,14 @@
       <h2>Level 2 <span class="level-pill l2">4 / 4 Complete</span></h2>
       <div class="cards">
         <a class="card" href="./WebDev-L2-Calculator/" data-keywords="calculator math grid scientific history">
-          <div class="card-head">
+          <div class="card-visual">
             <div class="tag">L2 · Task 1</div>
+            <div class="visual-keys" aria-hidden="true">
+              <span class="visual-key">+</span>
+              <span class="visual-key">&minus;</span>
+              <span class="visual-key">&times;</span>
+              <span class="visual-key">&divide;</span>
+            </div>
           </div>
           <div class="title">Studio Calculator</div>
           <p class="desc">CSS Grid calculator with theme switcher, scientific quick keys, precedence parser, and history tape.</p>
@@ -493,8 +677,9 @@
         </a>
 
         <a class="card" href="./WebDev-L2-TributePage/" data-keywords="tribute apj abdul kalam missile president timeline">
-          <div class="card-head">
+          <div class="card-visual">
             <div class="tag">L2 · Task 2</div>
+            <div class="visual-tricolor" aria-hidden="true"></div>
             <img src="./WebDev-L2-TributePage/abdul-kalam.jpg" alt="Dr. A. P. J. Abdul Kalam" class="thumb-avatar" />
           </div>
           <div class="title">Tribute Page — Dr. Kalam</div>
@@ -508,8 +693,9 @@
         </a>
 
         <a class="card" href="./WebDev-L2-ToDoApp/" data-keywords="todo taskflow tasks pending completed export">
-          <div class="card-head">
+          <div class="card-visual">
             <div class="tag">L2 · Task 3</div>
+            <span class="visual-pill">&#10003; Pending &middot; Done</span>
           </div>
           <div class="title">TaskFlow To-Do App</div>
           <p class="desc">Pending &amp; completed lists with dark/light mode, inline edit, demo loader, JSON export, and timestamps.</p>
@@ -522,8 +708,9 @@
         </a>
 
         <a class="card" href="./WebDev-L2-LoginAuth/" data-keywords="login auth sha256 dashboard security">
-          <div class="card-head">
+          <div class="card-visual">
             <div class="tag">L2 · Task 4</div>
+            <span class="visual-pill">SHA-256 &middot; Guarded</span>
           </div>
           <div class="title">VaultAuth Login System</div>
           <p class="desc">Authorized-email signup with strength meter, SHA-256 hashing, route-guarded dashboard, and workspace notes.</p>
@@ -541,20 +728,38 @@
       <h2>Level 3 <span class="level-pill l3">Full-Stack · 1 / 1 Complete</span></h2>
       <div class="cards">
         <a id="l3-live-link" class="card featured-l3" href="http://127.0.0.1:4000/" target="_blank" rel="noopener noreferrer" data-keywords="pie pulse pizza delivery react express mongodb razorpay cron admin fullstack">
-          <div class="card-head">
-            <div class="tag">L3 · Task 1 (Full-Stack App)</div>
-            <span class="thumb-avatar" style="display:grid;place-items:center;background:linear-gradient(135deg,#e85d3f,#f59e0b);font-size:1.1rem;" aria-hidden="true">&#127829;</span>
+          <div class="l3-stage">
+            <svg viewBox="0 0 180 180" aria-hidden="true">
+              <circle cx="90" cy="90" r="82" fill="#d9a05b" stroke="#9c6631" stroke-width="6" />
+              <circle cx="90" cy="90" r="68" fill="#d9483b" />
+              <circle cx="90" cy="90" r="60" fill="#fde68a" opacity="0.93" />
+              <g stroke="#b45309" stroke-opacity="0.22" stroke-width="1.5">
+                <line x1="90" y1="22" x2="90" y2="158" />
+                <line x1="22" y1="90" x2="158" y2="90" />
+              </g>
+              <circle cx="65" cy="70" r="6.5" fill="#ef4444" />
+              <circle cx="118" cy="82" r="6.5" fill="#ef4444" />
+              <circle cx="105" cy="64" r="5" fill="#18181b" />
+              <circle cx="60" cy="102" r="5" fill="#18181b" />
+              <ellipse cx="90" cy="96" rx="8" ry="4.5" fill="#15803d" />
+              <circle cx="110" cy="116" r="5" fill="#22c55e" />
+            </svg>
+            <span id="l3-live-badge" class="l3-live-badge"><span class="live-dot"></span> Port 4000 Ready</span>
           </div>
-          <div class="title">Pie <span class="brand-pulse-inline">Pulse</span> Pizza</div>
-          <p class="desc">Full-stack artisan pizza platform with custom gourmet SVG pie previews, 4-step wood-fired builder, email verification + strength meter, Razorpay Test Mode, Admin KPI + stock health bars + Low Stock filter, node-cron email alerts, and real-time SSE tracking.</p>
-          <div class="tech-chips">
-            <span class="tech-chip">React 18</span>
-            <span class="tech-chip">Express</span>
-            <span class="tech-chip">MongoDB</span>
-            <span class="tech-chip">Razorpay</span>
-            <span class="tech-chip">SSE</span>
+          <div class="l3-body">
+            <div class="tag">L3 · Task 1 (Full-Stack Spotlight)</div>
+            <div class="title">Pie <span class="brand-pulse-inline">Pulse</span> Pizza</div>
+            <p class="desc">Full-stack artisan pizza platform with custom gourmet SVG pie previews, 4-step wood-fired builder, email verification + strength meter, Razorpay Test Mode, Admin KPI + stock health bars + Low Stock filter, node-cron email alerts, and real-time SSE tracking.</p>
+            <div class="tech-chips">
+              <span class="tech-chip">React 18</span>
+              <span class="tech-chip">Express</span>
+              <span class="tech-chip">MongoDB</span>
+              <span class="tech-chip">Razorpay</span>
+              <span class="tech-chip">node-cron</span>
+              <span class="tech-chip">SSE</span>
+            </div>
+            <div class="card-cta"><span id="l3-cta-label">Launch Pie Pulse Pizza (Port 4000)</span><span>&nearr;</span></div>
           </div>
-          <div class="card-cta"><span id="l3-cta-label">Launch Pie Pulse Pizza (Port 4000)</span><span>&nearr;</span></div>
         </a>
       </div>
     </section>
@@ -570,10 +775,14 @@
       const tabBtns = document.querySelectorAll("[data-level]");
       const sections = document.querySelectorAll("[data-section-level]");
       const searchBox = document.getElementById("hub-search");
+      const visibleCountEl = document.getElementById("visible-count");
+      const toggleGuideBtn = document.getElementById("toggle-guide-btn");
+      const guidePanel = document.getElementById("quick-guide-panel");
       let activeLevel = "all";
 
       function applyFilters() {
         const q = (searchBox.value || "").trim().toLowerCase();
+        let totalShown = 0;
         sections.forEach((sec) => {
           const level = sec.dataset.sectionLevel;
           const levelMatch = activeLevel === "all" || activeLevel === level;
@@ -582,10 +791,14 @@
             const text = (card.textContent + " " + (card.dataset.keywords || "")).toLowerCase();
             const show = levelMatch && (q === "" || text.includes(q));
             card.hidden = !show;
-            if (show) visibleCount += 1;
+            if (show) {
+              visibleCount += 1;
+              totalShown += 1;
+            }
           });
           sec.hidden = !levelMatch || visibleCount === 0;
         });
+        if (visibleCountEl) visibleCountEl.textContent = `Showing ${totalShown} of 8`;
       }
 
       tabBtns.forEach((btn) => {
@@ -599,15 +812,36 @@
 
       searchBox.addEventListener("input", applyFilters);
 
+      if (toggleGuideBtn && guidePanel) {
+        toggleGuideBtn.addEventListener("click", () => {
+          guidePanel.hidden = !guidePanel.hidden;
+        });
+      }
+
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(btn.dataset.copy);
+            const orig = btn.textContent;
+            btn.textContent = "Copied!";
+            setTimeout(() => { btn.textContent = orig; }, 1600);
+          } catch {
+            // ignore
+          }
+        });
+      });
+
       fetch("./WebDev-L3-PizzaDeliveryApp/data/server-port.json", { cache: "no-store" })
         .then((res) => (res.ok ? res.json() : null))
         .then((info) => {
           if (!info || !info.url) return;
           const l3Link = document.getElementById("l3-live-link");
           const l3Cta = document.getElementById("l3-cta-label");
+          const l3Badge = document.getElementById("l3-live-badge");
           const l3Note = document.getElementById("l3-port-note");
           if (l3Link) l3Link.href = info.url;
           if (l3Cta) l3Cta.textContent = `Launch Pie Pulse Pizza (Port ${info.port})`;
+          if (l3Badge) l3Badge.innerHTML = `<span class="live-dot"></span> Port ${info.port} Live`;
           if (l3Note) l3Note.textContent = `Served from OIBSIP workspace · Level 3 Full-Stack live on Port ${info.port}`;
         })
         .catch(() => {});

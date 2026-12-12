@@ -31,9 +31,9 @@
 
   // 2. Subtle Rotating Role Title
   const roles = [
+    "Full-Stack React & Node Developer",
     "Web Developer & UI Designer",
-    "Responsive Front-End Builder",
-    "Oasis Infobyte Intern",
+    "Oasis Infobyte Intern (Levels 1–3)",
   ];
   const typedRoleEl = document.getElementById("typed-role");
   let roleIndex = 0;
@@ -191,4 +191,17 @@
 
   window.addEventListener("scroll", updateActiveNav, { passive: true });
   updateActiveNav();
+
+  // 9. Sync live Level 3 Pie Pulse Pizza port when served locally
+  const portfolioL3Live = document.getElementById("portfolio-l3-live");
+  if (portfolioL3Live) {
+    fetch("../WebDev-L3-PizzaDeliveryApp/data/server-port.json", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((info) => {
+        if (!info || !info.url) return;
+        portfolioL3Live.href = info.url;
+        portfolioL3Live.textContent = "Live App →";
+      })
+      .catch(() => {});
+  }
 })();
